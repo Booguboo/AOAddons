@@ -96,6 +96,12 @@ end
 
 local function OnAuctionSearchResult(params)
 	if not State.running or State.phase ~= "scan" or not State.waitingSearch or not State.currentSearch or not State.searchSent then return end
+	local now = Utils.NowMs()
+	local sentAt = State.currentSearch.lastAttemptMs or 0
+	if now > 0 and sentAt > 0 and (now - sentAt) < Config.SEARCH_RESULT_MIN_DELAY_MS then
+		Log("DRA: ignore stale search result word=[" .. State.currentSearch.word .. "] elapsed=" .. tostring(now - sentAt) .. "ms")
+		return
+	end
 	-- The client emits intermediate SEARCH_RESULT events while a new search is
 	-- still running (often carrying data from the previous page). Only the
 	-- final event, when the search is no longer in progress, is our result.
@@ -130,7 +136,11 @@ local function OnAuctionSearchResult(params)
 		return
 	end
 
-	local lots, pageMin = Auction.EvaluateAuctions()
+	local lots, pageMin, matched, checkable = Auction.EvaluateAuctions(State.currentSearch.word)
+	if lots > 0 and checkable > 0 and matched == 0 then
+		Log("DRA: ignore stale search result word=[" .. State.currentSearch.word .. "] no matching lots out of " .. tostring(lots))
+		return
+	end
 	local pageCount = (params and params.totalPagesCount) or (auction.GetAuctionsPageCount and auction.GetAuctionsPageCount()) or 1
 	if not pageCount or pageCount < 1 then pageCount = 1 end
 	State.currentSearch.totalLots = (State.currentSearch.totalLots or 0) + lots
