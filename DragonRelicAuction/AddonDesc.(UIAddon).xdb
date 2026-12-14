@@ -3,7 +3,13 @@
 	<Name>DragonRelicAuction</Name>
 	<AutoStart>true</AutoStart>
 	<ScriptFileRefs>
-		<Item href="Scripts/LibDnD.lua"/>
+		<Item href="Libs/LibDnD.lua"/>
+		<Item href="Scripts/Core.lua"/>
+		<Item href="Scripts/State.lua"/>
+		<Item href="Scripts/Relics.lua"/>
+		<Item href="Scripts/Auction.lua"/>
+		<Item href="Scripts/UI.lua"/>
+		<Item href="Scripts/Runner.lua"/>
 		<Item href="Scripts/Main.lua"/>
 	</ScriptFileRefs>
 	<Form href="Widgets/MainForm.(WidgetForm).xdb"/>

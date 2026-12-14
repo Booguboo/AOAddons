@@ -1,0 +1,60 @@
+-- DragonRelicAuction
+-- Low-level auction search and result evaluation.
+
+local DRA = DRA
+local Log = DRA.Log
+local Utils = DRA.Utils
+
+local Auction = {}
+
+function Auction.TrySendSearch(search, force)
+	if not search then return false end
+	if not force and (
+		(auction.IsSearchInProgress and auction.IsSearchInProgress())
+		or (auction.IsCreationInProgress and auction.IsCreationInProgress())
+	) then
+		if not search.busySinceMs or search.busySinceMs == 0 then
+			search.busySinceMs = Utils.NowMs()
+		end
+		return false
+	end
+	search.busySinceMs = nil
+
+	local word = search.word
+	local page = search.page or 1
+	local candidate = search.raw and word or ("*" .. word .. "*")
+	local ws = Utils.ToWS(candidate)
+	if (not search.raw) and auction.IsSearchNameValid and not auction.IsSearchNameValid(ws) then
+		Log("DRA: invalid mask, fallback to raw word=[" .. word .. "]")
+		search.raw = true
+		candidate = word
+		ws = Utils.ToWS(candidate)
+	end
+
+	local filter = { name = ws }
+	search.retries = (search.retries or 0) + 1
+	search.lastAttemptMs = Utils.NowMs()
+	Log("DRA: auction.Search word=[" .. word .. "] mask=[" .. candidate .. "] page=" .. tostring(page))
+	auction.Search(filter, AUCTION_ORDERFIELD_BUYOUT, true, page)
+	return true
+end
+
+function Auction.EvaluateAuctions()
+	local lots = 0
+	local minUnit = nil
+	local auctions = (auction.GetAuctions and auction.GetAuctions()) or {}
+	for _, auctionId in pairs(auctions) do
+		lots = lots + 1
+		local a = auction.GetAuctionInfo and auction.GetAuctionInfo(auctionId) or nil
+		if a and a.buyoutPrice and a.buyoutPrice > 0 then
+			local stack = (itemLib.GetStackInfo and itemLib.GetStackInfo(a.itemId)) or nil
+			local count = (stack and stack.count) or 1
+			if count < 1 then count = 1 end
+			local unit = a.buyoutPrice / count
+			if (not minUnit) or unit < minUnit then minUnit = unit end
+		end
+	end
+	return lots, minUnit
+end
+
+DRA.Auction = Auction
