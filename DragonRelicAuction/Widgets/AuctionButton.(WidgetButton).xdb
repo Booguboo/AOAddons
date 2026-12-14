@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Name>AuctionButton</Name>
+	<Priority>1500</Priority>
+	<Header>
+		<Prototype href="/Mods/SampleCommon/Button/ButtonRegular.Prototype.(WidgetButton).xdb#xpointer(/WidgetButton)" />
+	</Header>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_HIGH</Align>
+			<HighPos>16</HighPos>
+			<Size>90</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>10</Pos>
+			<Size>30</Size>
+		</Y>
+	</Placement>
+	<Visible>false</Visible>
+	<Enabled>true</Enabled>
+	<Variants>
+		<Item>
+			<Reaction>DragonRelicAuctionPressed</Reaction>
+			<ReactionOnUp>true</ReactionOnUp>
+			<StateNormal>
+				<FormatFileRef href="ButtonFormatNormal.txt" />
+			</StateNormal>
+			<StateDisabled>
+				<FormatFileRef href="ButtonFormatDisabled.txt" />
+			</StateDisabled>
+		</Item>
+	</Variants>
+</WidgetButton>
