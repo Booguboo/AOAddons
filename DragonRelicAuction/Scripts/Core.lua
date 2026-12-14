@@ -11,6 +11,10 @@ DRA.Config = {
 	MAX_AUCTION_PRICE = 999999999999,
 	SEARCH_RETRY_TIMEOUT_MS = 5000,
 	SEARCH_MAX_RETRIES = 3,
+	-- The client may emit an immediate SEARCH_RESULT for the just-started search
+	-- carrying the previous search's data. Real server responses take much longer.
+	SEARCH_RESULT_MIN_DELAY_MS = 200,
+	MAX_RETRY_PASSES = 1,
 }
 
 function DRA.Log(msg)

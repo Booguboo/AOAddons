@@ -39,13 +39,31 @@ function Auction.TrySendSearch(search, force)
 	return true
 end
 
-function Auction.EvaluateAuctions()
+local function NameMatchesWord(name, word)
+	if not word or word == "" then return true end
+	if string.find(name or "", word, 1, true) then return true end
+	return string.find(Utils.LowerStr(name or ""), Utils.LowerStr(word), 1, true) ~= nil
+end
+
+function Auction.EvaluateAuctions(searchWord)
 	local lots = 0
 	local minUnit = nil
+	local matched = 0
+	local checkable = 0
 	local auctions = (auction.GetAuctions and auction.GetAuctions()) or {}
 	for _, auctionId in pairs(auctions) do
 		lots = lots + 1
 		local a = auction.GetAuctionInfo and auction.GetAuctionInfo(auctionId) or nil
+		if searchWord then
+			local info = a and itemLib.GetItemInfo and itemLib.GetItemInfo(a.itemId) or nil
+			local name = info and info.name and Utils.ToStr(info.name) or ""
+			if name ~= "" then
+				checkable = checkable + 1
+				if NameMatchesWord(name, searchWord) then
+					matched = matched + 1
+				end
+			end
+		end
 		if a and a.buyoutPrice and a.buyoutPrice > 0 then
 			local stack = (itemLib.GetStackInfo and itemLib.GetStackInfo(a.itemId)) or nil
 			local count = (stack and stack.count) or 1
@@ -54,7 +72,7 @@ function Auction.EvaluateAuctions()
 			if (not minUnit) or unit < minUnit then minUnit = unit end
 		end
 	end
-	return lots, minUnit
+	return lots, minUnit, matched, checkable
 end
 
 DRA.Auction = Auction
