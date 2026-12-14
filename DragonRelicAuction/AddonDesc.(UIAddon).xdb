@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UIAddon>
+	<Name>DragonRelicAuction</Name>
+	<AutoStart>true</AutoStart>
+	<ScriptFileRefs>
+		<Item href="Scripts/LibDnD.lua"/>
+		<Item href="Scripts/Main.lua"/>
+	</ScriptFileRefs>
+	<Form href="Widgets/MainForm.(WidgetForm).xdb"/>
+	<addon_name>DragonRelicAuction</addon_name>
+	<localizedNameFileRef href="name.txt"/>
+	<localizedDescFileRef href="desc.txt"/>
+	<userAddonInfo>
+		<name href="name.txt"/>
+		<description href="desc.txt"/>
+		<author>OpenCode</author>
+		<version>1.0</version>
+		<apiVersion>18000000</apiVersion>
+		<buildTime>1797073871</buildTime>
+		<useCommonScripts>true</useCommonScripts>
+	</userAddonInfo>
+</UIAddon>
