@@ -3,7 +3,7 @@
 	<Name>DragonRelicAuction</Name>
 	<AutoStart>true</AutoStart>
 	<ScriptFileRefs>
-		<Item href="Scripts/LibDnD.lua"/>
+		<Item href="Libs/LibDnD.lua"/>
 		<Item href="Scripts/Core.lua"/>
 		<Item href="Scripts/State.lua"/>
 		<Item href="Scripts/Relics.lua"/>
