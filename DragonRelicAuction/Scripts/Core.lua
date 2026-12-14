@@ -14,6 +14,7 @@ DRA.Config = {
 	-- The client may emit an immediate SEARCH_RESULT for the just-started search
 	-- carrying the previous search's data. Real server responses take much longer.
 	SEARCH_RESULT_MIN_DELAY_MS = 200,
+	MAX_RETRY_PASSES = 1,
 }
 
 function DRA.Log(msg)

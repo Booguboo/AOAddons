@@ -42,12 +42,25 @@ local function CaptureInteractor()
 	return State.interactorId
 end
 
+local function ClearReopenState()
+	State.reopeningAuction = false
+	State.reopenCueAttempts = 0
+	if State.reopenCueCall and common.CancelDelayedCall then
+		pcall(common.CancelDelayedCall, State.reopenCueCall)
+	end
+	State.reopenCueCall = nil
+end
+
+local TrySelectAuctionCue
+local ScheduleCueRetry
+
 local function ReopenAuction()
 	local unitId = CaptureInteractor()
 	if not unitId then
 		Log("DRA: cannot reopen auction: NPC interactor not found")
 		return
 	end
+	ClearReopenState()
 	State.reopeningAuction = true
 	State.reopenRequestedMs = Utils.NowMs()
 	Log("DRA: closing and reopening auction interactor=" .. tostring(unitId))
@@ -56,18 +69,11 @@ local function ReopenAuction()
 	if avatar.StartInteract then avatar.StartInteract(unitId) end
 end
 
-local function OnTalkStarted()
-	if not State.reopeningAuction then return end
-	Log("DRA: reopened dialog started, requesting interactions")
-	if avatar.RequestInteractions then avatar.RequestInteractions() end
-end
-
-local function OnInteractionStarted()
-	if not State.reopeningAuction then return end
+TrySelectAuctionCue = function()
+	if not State.reopeningAuction then return true end
 	local info = avatar.GetInteractorInfo and avatar.GetInteractorInfo() or nil
 	local unitId = info and info.interactorId or nil
-	if State.interactorId and unitId and unitId ~= State.interactorId then return end
-	State.reopeningAuction = false
+	if State.interactorId and unitId and unitId ~= State.interactorId then return false end
 
 	local cues = avatar.GetInteractorNextCues and avatar.GetInteractorNextCues() or nil
 	local index, cue = nil, nil
@@ -82,12 +88,48 @@ local function OnInteractionStarted()
 		end
 	end
 	if index == nil then
-		Log("DRA: auction dialog has no cues to select")
-		return
+		Log("DRA: dialog cues not ready yet, retry=" .. tostring(State.reopenCueAttempts))
+		return false
 	end
+	ClearReopenState()
 	local name = cue and cue.name and Utils.ToStr(cue.name) or ""
 	Log("DRA: selecting dialog cue index=" .. tostring(index) .. " name=[" .. name .. "]")
 	avatar.SelectInteractorCue(index)
+	return true
+end
+
+ScheduleCueRetry = function(delayMs)
+	if not State.reopeningAuction then return end
+	if not (common and common.DelayedCall) then return end
+	if State.reopenCueCall and common.CancelDelayedCall then
+		pcall(common.CancelDelayedCall, State.reopenCueCall)
+	end
+	State.reopenCueAttempts = (State.reopenCueAttempts or 0) + 1
+	if State.reopenCueAttempts > 20 then
+		Log("DRA: auction dialog cue selection timed out")
+		ClearReopenState()
+		return
+	end
+	State.reopenCueCall = common.DelayedCall(delayMs or 250, function()
+		State.reopenCueCall = nil
+		if not State.reopeningAuction then return end
+		if not TrySelectAuctionCue() then
+			ScheduleCueRetry(250)
+		end
+	end)
+end
+
+local function OnTalkStarted()
+	if not State.reopeningAuction then return end
+	Log("DRA: reopened dialog started, requesting interactions")
+	if avatar.RequestInteractions then avatar.RequestInteractions() end
+	ScheduleCueRetry(150)
+end
+
+local function OnInteractionStarted()
+	if not State.reopeningAuction then return end
+	if TrySelectAuctionCue() then return end
+	ScheduleCueRetry(200)
 end
 
 local function FinishRun()
@@ -136,6 +178,8 @@ local function BeginFinalRefresh()
 	end
 end
 
+local BeginRetryOrRefresh
+
 local function StartNextCreate()
 	if not State.running or State.phase ~= "create" or State.waitingCreate then return end
 	while true do
@@ -147,10 +191,7 @@ local function StartNextCreate()
 		State.postIndex = State.postIndex + 1
 		local it = State.postQueue[State.postIndex]
 		if not it then
-			-- The built-in auction UI starts its own refresh search after each
-			-- creation. Send a final refresh ourselves and wait for it to finish
-			-- so the auction window is not left in the searching state.
-			BeginFinalRefresh()
+			BeginRetryOrRefresh()
 			return
 		end
 		if auction.CanCreateForItem and not auction.CanCreateForItem(it.itemId) then
@@ -191,6 +232,35 @@ local function StartNextScan()
 	if not TrySendSearch() then
 		Log("DRA: auction search busy, waiting for word=[" .. search.word .. "]")
 	end
+end
+
+BeginRetryOrRefresh = function()
+	if State.retryPass < Config.MAX_RETRY_PASSES then
+		local bagRelics = Relics.Collect()
+		if #bagRelics > 0 then
+			State.retryPass = State.retryPass + 1
+			State.relics = bagRelics
+			State.scanQueue = Relics.BuildScanQueue(bagRelics)
+			Log("DRA: STAGE 4 retry pass=" .. tostring(State.retryPass) .. " remaining relics=" .. tostring(#bagRelics) .. " unique words=" .. tostring(#State.scanQueue))
+			State.scanIndex = 0
+			State.currentSearch = nil
+			State.waitingSearch = false
+			State.searchSent = false
+			State.priceCache = {}
+			State.postQueue = {}
+			State.postIndex = 0
+			State.waitingCreate = false
+			State.pendingCreate = false
+			State.currentPost = nil
+			State.phase = "scan"
+			StartNextScan()
+			return
+		end
+	end
+	-- The built-in auction UI starts its own refresh search after each
+	-- creation. Send a final refresh ourselves and wait for it to finish
+	-- so the auction window is not left in the searching state.
+	BeginFinalRefresh()
 end
 
 local function OnAuctionSearchResult(params)
@@ -325,6 +395,7 @@ end
 local function StartRun()
 	Log("DRA: StartRun")
 	State.priceCache = {}
+	ClearReopenState()
 	State.ResetRun()
 	CaptureInteractor()
 
@@ -360,7 +431,7 @@ local function OnSecondTimer()
 	if State.reopeningAuction then
 		local now = Utils.NowMs()
 		if now > 0 and State.reopenRequestedMs > 0 and (now - State.reopenRequestedMs) > 5000 then
-			State.reopeningAuction = false
+			ClearReopenState()
 			Log("DRA: auction reopen interaction timed out")
 		end
 	end
