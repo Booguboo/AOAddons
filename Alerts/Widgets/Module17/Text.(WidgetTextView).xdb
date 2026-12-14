@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetTextView><Name>RaidText</Name><Priority>10</Priority><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Size>160</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Size>20</Size></Y></Placement><TransparentInput>true</TransparentInput><FormatFileRef href="Text.txt"/></WidgetTextView>

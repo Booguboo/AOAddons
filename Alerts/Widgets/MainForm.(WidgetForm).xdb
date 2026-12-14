@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetForm><Name>Alerts</Name><Priority>5431</Priority><Placement><X><Align>WIDGET_ALIGN_BOTH</Align></X><Y><Align>WIDGET_ALIGN_BOTH</Align></Y></Placement><PickChildrenOnly>true</PickChildrenOnly></WidgetForm>

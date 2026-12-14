@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UITexture>
+  <mipSW>-1</mipSW>
+  <mipsNumber>1</mipsNumber>
+  <generateMipChain>false</generateMipChain>
+  <type>DXT5</type>
+  <width>64</width>
+  <height>64</height>
+  <realWidth>64</realWidth>
+  <realHeight>64</realHeight>
+  <alphaTex>true</alphaTex>
+  <disableLODControl>false</disableLODControl>
+  <binaryFileSize>2206</binaryFileSize>
+  <binaryFileSize2>0</binaryFileSize2>
+  <sourceFileCRC>0</sourceFileCRC>
+  <wrap>false</wrap>
+  <atlasPart>false</atlasPart>
+  <pool>UNDEFINED</pool>
+  <binaryFile href="../../Custom Assets/Module6/Aspects/AspectHealing.bin" />
+  <binaryFile2 href="" />
+  <sourceFile href="" />
+</UITexture>

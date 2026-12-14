@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetPanel>
+	<Name>BBMarkerVisual</Name>
+	<BackLayer href="../../Custom Assets/Module3/MarkerStyles/EmptyLayer.(WidgetLayerSimpleTexture).xdb" />
+	<FrontLayer href="../../Custom Assets/Module3/MarkerStyles/EmptyLayer.(WidgetLayerSimpleTexture).xdb" />
+	<Placement>
+		<X>
+			<Size>96</Size>
+		</X>
+		<Y>
+			<Size>96</Size>
+		</Y>
+	</Placement>
+<TransparentInput>true</TransparentInput></WidgetPanel>

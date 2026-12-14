@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetPanel>
+	<Name>BBWorldMarker</Name>
+	<Priority>0</Priority>
+	<BackLayer href="../../Custom Assets/Module3/MarkerStyles/EmptyLayer.(WidgetLayerSimpleTexture).xdb" />
+	<FrontLayer href="../../Custom Assets/Module3/MarkerStyles/EmptyLayer.(WidgetLayerSimpleTexture).xdb" />
+	<Placement>
+		<X>
+			<Pos>0</Pos>
+			<Size>256</Size>
+		</X>
+		<Y>
+			<Pos>0</Pos>
+			<Size>256</Size>
+		</Y>
+	</Placement>
+	<TransparentInput>true</TransparentInput>
+	<clipContent>false</clipContent>
+</WidgetPanel>

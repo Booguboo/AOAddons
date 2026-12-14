@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<WidgetTextView>
+	<Name>Time</Name>
+	<Priority>2</Priority>
+	<Placement>
+		<X>
+			<Sizing>WIDGET_SIZING_INTERNAL</Sizing>
+			<Align>WIDGET_ALIGN_CENTER</Align>
+		</X>
+		<Y>
+			<Sizing>WIDGET_SIZING_INTERNAL</Sizing>
+			<Align>WIDGET_ALIGN_HIGH</Align>
+			<HighPos>1</HighPos>
+		</Y>
+	</Placement>
+	<TransparentInput>true</TransparentInput>
+	<FormatFileRef href="Time.txt" />
+	<minWidth>5</minWidth>
+	<maxWidth>36</maxWidth>
+	<Visible>false</Visible>
+</WidgetTextView>

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<UIRelatedWidgets><items><Item><name>SizeSlider</name><widget href="Native/Widgets/Settings/Sub/Slider.(WidgetDiscreteSlider).xdb" /></Item><Item><name>Visual</name><widget href="MarkerVisual.(WidgetPanel).xdb" /></Item><Item><name>World</name><widget href="WorldMarker.(WidgetPanel).xdb" /></Item></items></UIRelatedWidgets>

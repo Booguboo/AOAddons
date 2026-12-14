@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel><Name>OptionsSurface</Name><BackLayer href="../Custom Assets/Global/OptionsSurface.(WidgetLayerSimpleTexture).xdb"/><PickChildrenOnly>true</PickChildrenOnly><TransparentInput>true</TransparentInput></WidgetPanel>

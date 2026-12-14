@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Header>
+		<isPrototype>true</isPrototype>
+	</Header>
+	<Name>Checkbox</Name>
+	<Placement>
+		<X>
+			<Size>20</Size>
+		</X>
+		<Y>
+			<Size>20</Size>
+		</Y>
+	</Placement>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<Variants>
+		<Item>
+			<StateNormal>
+				<LayerMain href="../../../Custom Assets/Global/Theme/UI/Checkbox/Textures/CheckboxNoneNormal.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<StatePushed>
+				<LayerMain href="../../../Custom Assets/Global/Theme/UI/Checkbox/Textures/CheckboxNonePressed.(WidgetLayerSimpleTexture).xdb" />
+			</StatePushed>
+			<StateHighlighted>
+				<LayerMain href="../../../Custom Assets/Global/Theme/UI/Checkbox/Textures/CheckboxNoneHover.(WidgetLayerSimpleTexture).xdb" />
+			</StateHighlighted>
+			<StateDisabled>
+				<LayerMain href="../../../Custom Assets/Global/Theme/UI/Checkbox/Textures/CheckboxNoneDisabled.(WidgetLayerSimpleTexture).xdb" />
+			</StateDisabled>
+			<Reaction>bb_click</Reaction>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+		<Item>
+			<StateNormal>
+				<LayerMain href="../../../Custom Assets/Global/Theme/UI/Checkbox/Textures/CheckboxCheckedNormal.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<StatePushed>
+				<LayerMain href="../../../Custom Assets/Global/Theme/UI/Checkbox/Textures/CheckboxCheckedPressed.(WidgetLayerSimpleTexture).xdb" />
+			</StatePushed>
+			<StateHighlighted>
+				<LayerMain href="../../../Custom Assets/Global/Theme/UI/Checkbox/Textures/CheckboxCheckedHover.(WidgetLayerSimpleTexture).xdb" />
+			</StateHighlighted>
+			<StateDisabled>
+				<LayerMain href="../../../Custom Assets/Global/Theme/UI/Checkbox/Textures/CheckboxCheckedDisabled.(WidgetLayerSimpleTexture).xdb" />
+			</StateDisabled>
+			<Reaction>bb_click</Reaction>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+	</Variants>
+</WidgetButton>

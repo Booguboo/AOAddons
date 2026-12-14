@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel><Name>BBWindow</Name><Priority>10</Priority><Placement><X><Align>WIDGET_ALIGN_CENTER</Align><Pos>0</Pos><Size>1000</Size></X><Y><Align>WIDGET_ALIGN_CENTER</Align><Pos>0</Pos><Size>756</Size></Y></Placement><BackLayer href="../Custom Assets/Global/Theme/UI/Window/Textures/WindowBack.(WidgetLayerTiledTexture).xdb"/><Visible>false</Visible><PickChildrenOnly>false</PickChildrenOnly></WidgetPanel>

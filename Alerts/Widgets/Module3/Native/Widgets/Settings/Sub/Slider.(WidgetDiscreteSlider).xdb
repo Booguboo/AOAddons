@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetDiscreteSlider>
+	<Header>
+		<Prototype href="../UI/Slider.Prototype.(WidgetDiscreteSlider).xdb" />
+	</Header>
+	<Name>Slider</Name>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_HIGH</Align>
+			<HighPos>16</HighPos>
+		</X>
+		<Y>
+			<Pos>5</Pos>
+		</Y>
+	</Placement>
+</WidgetDiscreteSlider>

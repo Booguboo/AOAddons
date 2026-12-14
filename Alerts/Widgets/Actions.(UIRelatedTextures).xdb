@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<UIRelatedTextures><Items><Item><name>Reset</name><textureItem href="../Custom Assets/Global/Actions/Reset.(UITextureElement).xdb" /></Item><Item><name>Resize</name><textureItem href="../Custom Assets/Global/Actions/Resize.(UITextureElement).xdb" /></Item><Item><name>ResizeIn</name><textureItem href="../Custom Assets/Global/Actions/ResizeIn.(UITextureElement).xdb" /></Item></Items></UIRelatedTextures>

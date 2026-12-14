@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetButton>
+	<Name>Thumb</Name>
+	<Placement>
+		<X>
+			<Size>22</Size>
+		</X>
+		<Y>
+			<Size>22</Size>
+		</Y>
+	</Placement>
+	<Variants>
+		<Item>
+			<StateNormal>
+				<LayerMain href="../../../../../../../Custom Assets/Module3/Native/Widgets/Settings/UI/Slider/Textures/ThumbNormal.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<StatePushed>
+				<LayerMain href="../../../../../../../Custom Assets/Module3/Native/Widgets/Settings/UI/Slider/Textures/ThumbPressed.(WidgetLayerSimpleTexture).xdb" />
+			</StatePushed>
+			<StateHighlighted>
+				<LayerMain href="../../../../../../../Custom Assets/Module3/Native/Widgets/Settings/UI/Slider/Textures/ThumbHover.(WidgetLayerSimpleTexture).xdb" />
+			</StateHighlighted>
+		</Item>
+	</Variants>
+</WidgetButton>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel><Name>InspectStats</Name><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Size>228</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Size>388</Size></Y></Placement><BackLayer href="../../../Custom Assets/Module13/DeleteRounded.(WidgetLayerTiledTexture).xdb"/><TransparentInput>true</TransparentInput><PickChildrenOnly>true</PickChildrenOnly></WidgetPanel>

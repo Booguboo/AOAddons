@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<WidgetPanel>
+	<Name>MarkerPanel</Name>
+	<Priority>11200</Priority>
+    <Children>
+        <Item href="MarkerAvatar.(WidgetPanel).xdb" />
+    </Children>
+	<Placement>
+		<X>
+            <Align>WIDGET_ALIGN_LOW</Align>
+            <Pos>0</Pos>
+			<Size>32</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_HIGH</Align>
+			<HighPos>0</HighPos>
+			<Size>40</Size>
+		</Y>
+	</Placement>
+	<TransparentInput>true</TransparentInput>
+</WidgetPanel>

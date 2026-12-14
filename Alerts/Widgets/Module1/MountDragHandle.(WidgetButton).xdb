@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetButton>
+  <Name>BBMountDragHandle</Name>
+  <Priority>500</Priority>
+  <Placement>
+    <X><Align>WIDGET_ALIGN_BOTH</Align><Pos>0</Pos><HighPos>0</HighPos></X>
+    <Y><Align>WIDGET_ALIGN_BOTH</Align><Pos>0</Pos><HighPos>0</HighPos></Y>
+  </Placement>
+  <Visible>true</Visible>
+  <Enabled>true</Enabled>
+  <TransparentInput>false</TransparentInput>
+  <PickChildrenOnly>false</PickChildrenOnly>
+  <IgnoreDblClick>true</IgnoreDblClick>
+  <Variants>
+    <Item>
+      <StateNormal/>
+      <StateHighlighted/>
+      <StatePushed/>
+      <StateDisabled/>
+      <Reaction>mount_pressed</Reaction>
+      <ReactionOnUp>true</ReactionOnUp>
+    </Item>
+  </Variants>
+</WidgetButton>

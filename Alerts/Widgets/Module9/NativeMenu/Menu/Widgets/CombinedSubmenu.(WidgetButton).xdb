@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetButton>
+	<Name>CombinedSubmenu</Name>
+	<BackLayer href="../../../../../Custom Assets/Module9/NativeMenu/Menu/Textures/SubmenuArrow.(WidgetLayerTiledTexture).xdb#xpointer(/WidgetLayerTiledTexture)" />
+	<Visible>true</Visible>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>164</Pos>
+			<Size>32</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>32</Size>
+		</Y>
+	</Placement>
+	<Variants>
+		<Item>
+			<LayerHighlight href="../../../../../Custom Assets/Module9/NativeMenu/Menu/Textures/ArrowHighlight.(WidgetLayerTiledTexture).xdb#xpointer(/WidgetLayerSimpleTexture)" />
+			<Reaction>bb_click</Reaction>
+		</Item>
+	</Variants>
+	<reactionOnPointing>bb_hover</reactionOnPointing>
+</WidgetButton>

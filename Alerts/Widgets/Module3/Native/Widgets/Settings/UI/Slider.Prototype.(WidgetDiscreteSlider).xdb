@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetDiscreteSlider>
+	<Header>
+		<isPrototype>true</isPrototype>
+	</Header>
+	<Name>Slider</Name>
+	<BackLayer href="../../../../../../Custom Assets/Module3/Native/Widgets/Settings/UI/Slider/Textures/Slider.(WidgetLayerTiledTexture).xdb" />
+	<Placement>
+		<X>
+			<Size>200</Size>
+		</X>
+		<Y>
+			<Size>22</Size>
+		</Y>
+	</Placement>
+	<stepsCount>9</stepsCount>
+	<sliderButton href="Slider/Thumb.(WidgetButton).xdb" />
+	<moveArrangement>WIDGETS_ARRANGEMENT_L2R</moveArrangement>
+	<reactionChanged>bb_marker_size</reactionChanged>
+</WidgetDiscreteSlider>

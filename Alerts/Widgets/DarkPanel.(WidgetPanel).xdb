@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel><Name>DarkPanel</Name><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>300</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>32</Size></Y></Placement><BackLayer href="../Custom Assets/Global/DarkPanel.(WidgetLayerSimpleTexture).xdb"/><TransparentInput>false</TransparentInput><PickChildrenOnly>true</PickChildrenOnly></WidgetPanel>

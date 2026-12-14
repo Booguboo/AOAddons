@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetPanel>
+	<Name>ClassPanel</Name>
+	<Children>
+		<Item href="InnerPanel.(WidgetPanel).xdb" />
+		<Item href="DragPanel.(WidgetPanel).xdb" />
+	</Children>
+	<Placement>
+		<X>
+			<Size>100</Size>
+		</X>
+		<Y>
+			<Size>100</Size>
+		</Y>
+	</Placement>
+	<Visible>false</Visible>
+	<PickChildrenOnly>true</PickChildrenOnly>
+</WidgetPanel>

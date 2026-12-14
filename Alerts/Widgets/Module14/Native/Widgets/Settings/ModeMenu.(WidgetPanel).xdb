@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetPanel>
+	<Header>
+		<Prototype href="UI/MenuFlyout.Prototype.(WidgetPanel).xdb" />
+	</Header>
+	<Name>ModeMenu</Name>
+	<Priority>10000</Priority>
+	<Children>
+		<Item href="Button1.(WidgetButton).xdb" />
+		<Item href="Button2.(WidgetButton).xdb" />
+		<Item href="Button3.(WidgetButton).xdb" />
+		<Item href="Button4.(WidgetButton).xdb" />
+	</Children>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>300</Pos>
+			<Size>210</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>200</Pos>
+			<Size>170</Size>
+		</Y>
+	</Placement>
+	<Visible>false</Visible>
+</WidgetPanel>

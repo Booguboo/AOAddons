@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel><Name>Icon</Name><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>28</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>28</Size></Y></Placement><BackLayer href="../Custom Assets/Global/Cursor.(WidgetLayerSimpleTexture).xdb"/><TransparentInput>true</TransparentInput></WidgetPanel>

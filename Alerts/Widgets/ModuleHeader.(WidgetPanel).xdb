@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel><Name>ModuleHeader</Name><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>300</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>32</Size></Y></Placement><BackLayer href="../Custom Assets/ModuleHeader.(WidgetLayerSimpleTexture).xdb"/><PickChildrenOnly>true</PickChildrenOnly><TransparentInput>true</TransparentInput></WidgetPanel>

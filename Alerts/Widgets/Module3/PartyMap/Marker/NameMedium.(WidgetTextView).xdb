@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetTextView>
+	<Name>NameMedium</Name>
+	<Placement>
+		<X>
+			<Sizing>WIDGET_SIZING_INTERNAL</Sizing>
+			<Align>WIDGET_ALIGN_CENTER</Align>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>-20</Pos>
+			<Size>19</Size>
+		</Y>
+	</Placement>
+	<FormatFileRef href="NameMedium_format.txt" />
+	<TextStyle>
+		<multiline>false</multiline>
+		<Align>ALIGNY_BOTTOM</Align>
+		<ellipsis>false</ellipsis>
+	</TextStyle>
+	<TransparentInput>true</TransparentInput>
+	<maxWidth>190</maxWidth>
+	<fade>0.9</fade>
+</WidgetTextView>

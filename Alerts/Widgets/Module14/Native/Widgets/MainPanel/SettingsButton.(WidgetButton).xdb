@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetButton>
+	<Name>SettingsButton</Name>
+	<Priority>2</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_HIGH</Align>
+			<Pos>0</Pos>
+			<HighPos>30</HighPos>
+			<Size>18</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>5</Pos>
+			<Size>18</Size>
+		</Y>
+	</Placement>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<Variants>
+		<Item>
+			<LayerHighlight href="../../../../../Custom Assets/Module14/Native/Widgets/MainPanel/Textures/Highlight.(WidgetLayerSimpleTexture).xdb" />
+			<StateNormal>
+				<LayerMain href="../../../../../Custom Assets/Module14/Native/Widgets/MainPanel/Textures/SettingsNormal.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<Reaction>bb_click</Reaction>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+	</Variants>
+</WidgetButton>

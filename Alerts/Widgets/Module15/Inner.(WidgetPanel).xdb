@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetPanel>
+  <Name>Inner</Name>
+  <Priority>4</Priority>
+  <BackLayer href="../../Custom Assets/Module15/Solid.(WidgetLayerSimpleTexture).xdb" />
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>64</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>64</Size>
+    </Y>
+  </Placement>
+  <Visible>true</Visible>
+  <TransparentInput>true</TransparentInput>
+  <PickChildrenOnly>true</PickChildrenOnly>
+</WidgetPanel>

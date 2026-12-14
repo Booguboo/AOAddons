@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetButton>
+	<Header>
+		<Prototype href="Button.Prototype.(WidgetButton).xdb" />
+	</Header>
+	<Name>Button3</Name>
+	<Placement>
+		<Y>
+			<Pos>76</Pos>
+		</Y>
+	</Placement>
+	<Variants>
+		<Item>
+			<TextFileRef href="../../Texts/SelectMode/ModeMobs.txt" />
+		</Item>
+		<Item>
+			<TextFileRef href="../../Texts/SelectMode/ModeMobs.txt" />
+		</Item>
+	</Variants>
+</WidgetButton>

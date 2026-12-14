@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetTextView><Name>StatsClassName</Name><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>300</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>32</Size></Y></Placement><TransparentInput>true</TransparentInput><FormatFileRef href="StatsClassName.txt"/><TextStyle><multiline>false</multiline><wrapText>false</wrapText><Align>ALIGNY_MIDDLE</Align></TextStyle></WidgetTextView>

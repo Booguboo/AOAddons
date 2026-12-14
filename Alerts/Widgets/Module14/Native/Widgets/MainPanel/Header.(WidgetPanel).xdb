@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetPanel>
+	<Name>Header</Name>
+	<Priority>5000</Priority>
+	<Children>
+		<Item href="ModeButton.(WidgetButton).xdb" />
+		<Item href="SettingsButton.(WidgetButton).xdb" />
+		<Item href="ColumnButton.(WidgetButton).xdb" />
+		<Item href="UnitCounter.(WidgetTextView).xdb" />
+		<Item href="PinButton.(WidgetButton).xdb" />
+	</Children>
+	<BackLayer href="../../../../../Custom Assets/Module14/Native/Widgets/MainPanel/Textures/Header.(WidgetLayerSimpleTexture).xdb" />
+	<FrontLayer href="../../../../../Custom Assets/Module14/Native/Widgets/MainPanel/Textures/HeaderFront.(WidgetLayerSimpleTexture).xdb" />
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>191</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>28</Size>
+		</Y>
+	</Placement>
+	</WidgetPanel>

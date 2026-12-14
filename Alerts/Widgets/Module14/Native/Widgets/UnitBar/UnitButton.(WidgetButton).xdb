@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetButton>
+	<Name>UnitButton</Name>
+	<Priority>1000</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<Enabled>true</Enabled>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<TextTag>button_selector</TextTag>
+	<Variants>
+		<Item>
+			<LayerHighlight href="../../../../../Custom Assets/Module14/Native/Widgets/UnitBar/Textures/Highlight.(WidgetLayerTiledTexture).xdb" />
+			<Reaction>bb_click</Reaction>
+		</Item>
+	</Variants>
+</WidgetButton>

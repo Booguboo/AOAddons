@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetPanel>
+	<Name>BuffWidget</Name>
+	<Children>
+		<Item href="Icon.(WidgetPanel).xdb" />
+		<Item href="Time.(WidgetTextView).xdb" />
+		<Item href="Stack.(WidgetTextView).xdb" />
+	</Children>
+	<Placement>
+		<X>
+			<Size>40</Size>
+		</X>
+		<Y>
+			<HighPos>0</HighPos>
+			<Size>60</Size>
+		</Y>
+	</Placement>
+	<Visible>false</Visible>
+	<TransparentInput>true</TransparentInput>
+</WidgetPanel>

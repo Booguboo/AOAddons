@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetTextView><Name>LauncherText</Name><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>28</Size><Sizing>WIDGET_SIZING_DEFAULT</Sizing></X><Y><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>28</Size><Sizing>WIDGET_SIZING_DEFAULT</Sizing></Y></Placement><TransparentInput>true</TransparentInput><FormatFileRef href="LauncherText.txt"/><TextStyle><multiline>false</multiline><wrapText>false</wrapText><Align>ALIGNY_MIDDLE</Align></TextStyle></WidgetTextView>

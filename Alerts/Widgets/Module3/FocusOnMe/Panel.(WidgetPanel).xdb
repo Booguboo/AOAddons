@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel><Name>FocusPanel</Name><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>240</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>60</Size></Y></Placement><BackLayer href="../../../Custom Assets/Global/Theme/UI/Window/Textures/WindowBack.(WidgetLayerTiledTexture).xdb"/><TransparentInput>true</TransparentInput><PickChildrenOnly>true</PickChildrenOnly></WidgetPanel>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetTextView>
+    <Name>PlacementCaption</Name>
+    <Placement>
+        <X><Align>WIDGET_ALIGN_CENTER</Align><Sizing>WIDGET_SIZING_INTERNAL</Sizing><Pos>0</Pos></X>
+        <Y><Align>WIDGET_ALIGN_CENTER</Align><Sizing>WIDGET_SIZING_INTERNAL</Sizing><Pos>0</Pos></Y>
+    </Placement>
+    <TransparentInput>true</TransparentInput>
+    <PickChildrenOnly>true</PickChildrenOnly>
+    <FormatFileRef href="PlacementCaption.txt"/>
+    <TextStyle><multiline>false</multiline><wrapText>false</wrapText><lineSpacing>20</lineSpacing><Align>ALIGNY_MIDDLE</Align></TextStyle>
+</WidgetTextView>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel><Name>RaidFill</Name><BackLayer href="../../Custom Assets/Module17/Fill.(WidgetLayerSimpleTexture).xdb"/><TransparentInput>true</TransparentInput><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Size>160</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Size>46</Size></Y></Placement></WidgetPanel>

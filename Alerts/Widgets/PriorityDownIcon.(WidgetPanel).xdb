@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel><Name>PriorityDownIcon</Name><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Pos>3</Pos><Size>18</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Pos>4</Pos><Size>24</Size></Y></Placement><BackLayer href="../Custom Assets/Global/PriorityDown.(WidgetLayerSimpleTexture).xdb"/><TransparentInput>true</TransparentInput><PickChildrenOnly>true</PickChildrenOnly></WidgetPanel>

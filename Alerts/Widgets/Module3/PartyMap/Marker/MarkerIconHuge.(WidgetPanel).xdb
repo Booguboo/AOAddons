@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<WidgetPanel>
+	<Name>Icon</Name>
+	<BackLayer href="../../../../Custom Assets/Module3/PartyMap/Textures/MarkerIcon.(WidgetLayerSimpleTexture).xdb"/>
+    <Placement>
+        <X>
+            <Align>WIDGET_ALIGN_CENTER</Align>
+            <Size>24</Size>
+        </X>
+        <Y>
+            <Align>WIDGET_ALIGN_CENTER</Align>
+            <Pos>-6</Pos>
+            <Size>24</Size>
+        </Y>
+    </Placement>
+	<TransparentInput>true</TransparentInput>
+</WidgetPanel>

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetButton><Name>RaidRow</Name><Priority>1</Priority><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Size>160</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Size>46</Size></Y></Placement><reactionOnPointing>bb_hover</reactionOnPointing><IgnoreDblClick>true</IgnoreDblClick><Variants><Item><StateNormal /><StateHighlighted /><StatePushed /><StateDisabled /><Reaction>bb_click</Reaction><ReactionOnUp>true</ReactionOnUp><ReactionRightClick>bb_feature_right_click</ReactionRightClick></Item></Variants></WidgetButton>

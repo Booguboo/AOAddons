@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetPanel>
+	<Name>UnitBar</Name>
+	<Priority>10</Priority>
+	<Children>
+		<Item href="Background.(WidgetPanel).xdb" />
+		<Item href="Foreground.(WidgetPanel).xdb" />
+		<Item href="Bubble.(WidgetPanel).xdb" />
+		<Item href="Name.(WidgetTextView).xdb" />
+		<Item href="Absorb.(WidgetPanel).xdb" />
+		<Item href="Icon.(WidgetPanel).xdb" />
+		<Item href="Level.(WidgetTextView).xdb" />
+		<Item href="Plate.(WidgetPanel).xdb" />
+		<Item href="UnitButton.(WidgetButton).xdb" />
+	</Children>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>120</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>20</Size>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<PickChildrenOnly>true</PickChildrenOnly>
+</WidgetPanel>

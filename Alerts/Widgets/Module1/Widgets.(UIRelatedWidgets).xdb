@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item><name>FPSMeter</name><widget href="FPSMeter/FPSMeter.(WidgetTextView).xdb"/></Item>
+    <Item><name>ClassPanel</name><widget href="ClassPanel.(WidgetPanel).xdb"/></Item>
+    <Item><name>DepositeBackground</name><widget href="DepositeBackground.(WidgetPanel).xdb"/></Item>
+    <Item><name>MountDragHandle</name><widget href="MountDragHandle.(WidgetButton).xdb"/></Item>
+    <Item><name>OwnMountDragHandle</name><widget href="OwnMountDragHandle.(WidgetPanel).xdb"/></Item>
+    <Item><name>TargetMountText</name><widget href="TargetMountText.(WidgetTextView).xdb"/></Item>
+  </items>
+</UIRelatedWidgets>

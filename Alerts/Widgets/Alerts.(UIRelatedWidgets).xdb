@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<UIRelatedWidgets><items>
+<Item><name>Panel</name><widget href="Panel.(WidgetPanel).xdb" /></Item>
+<Item><name>Window</name><widget href="Window.(WidgetPanel).xdb" /></Item>
+<Item><name>Modal</name><widget href="Modal.(WidgetPanel).xdb" /></Item>
+<Item><name>Header</name><widget href="Header.(WidgetPanel).xdb" /></Item>
+<Item><name>DarkPanel</name><widget href="DarkPanel.(WidgetPanel).xdb" /></Item>
+<Item><name>RoundedDarkPanel</name><widget href="RoundedDarkPanel.(WidgetPanel).xdb" /></Item>
+<Item><name>Divider</name><widget href="Divider.(WidgetPanel).xdb" /></Item>
+<Item><name>Inset</name><widget href="Inset.(WidgetPanel).xdb" /></Item>
+<Item><name>Icon</name><widget href="Icon.(WidgetPanel).xdb" /></Item>
+<Item><name>AlertRow</name><widget href="AlertRow.(WidgetPanel).xdb" /></Item>
+<Item><name>AlertText</name><widget href="AlertText.(WidgetTextView).xdb" /></Item>
+<Item><name>Text</name><widget href="Text.(WidgetTextView).xdb" /></Item>
+<Item><name>Title</name><widget href="Title.(WidgetTextView).xdb" /></Item>
+<Item><name>Section</name><widget href="Section.(WidgetTextView).xdb" /></Item>
+<Item><name>Heading</name><widget href="Heading.(WidgetTextView).xdb" /></Item>
+<Item><name>CenterText</name><widget href="CenterText.(WidgetTextView).xdb" /></Item>
+<Item><name>Button</name><widget href="Button.(WidgetButton).xdb" /></Item>
+<Item><name>BlackGoldButton</name><widget href="BlackGoldButton.(WidgetButton).xdb" /></Item>
+<Item><name>GoldButton</name><widget href="GoldButton.(WidgetButton).xdb" /></Item>
+<Item><name>GoldCenterText</name><widget href="GoldCenterText.(WidgetTextView).xdb" /></Item>
+<Item><name>RowButton</name><widget href="RowButton.(WidgetButton).xdb" /></Item>
+<Item><name>DoubleClickRow</name><widget href="DoubleClickRow.(WidgetButton).xdb" /></Item>
+<Item><name>Accordion</name><widget href="Accordion.(WidgetButton).xdb" /></Item>
+<Item><name>Checkbox</name><widget href="Checkbox.(WidgetButton).xdb" /></Item>
+<Item><name>Input</name><widget href="Input.(WidgetEditLine).xdb" /></Item>
+<Item><name>Scroll</name><widget href="Scroll.(WidgetScrollableContainer).xdb" /></Item>
+<Item><name>Close</name><widget href="Close.(WidgetButton).xdb" /></Item>
+<Item><name>Context</name><widget href="Module13/Context.(WidgetPanel).xdb" /></Item>
+</items></UIRelatedWidgets>

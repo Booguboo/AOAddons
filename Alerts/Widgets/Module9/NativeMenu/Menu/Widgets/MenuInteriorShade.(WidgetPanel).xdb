@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetPanel><Name>StatsMenuShade</Name><Priority>0</Priority><BackLayer href="../../../../../Custom Assets/Module9/NativeMenu/Menu/Textures/MenuInteriorShade.(WidgetLayerSimpleTexture).xdb"/><TransparentInput>true</TransparentInput><PickChildrenOnly>true</PickChildrenOnly><Visible>true</Visible></WidgetPanel>

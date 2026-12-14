@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetButton><Header><Prototype href="Theme/UI/Checkbox.Prototype.(WidgetButton).xdb"/></Header><Name>Checkbox</Name><reactionOnPointing>bb_hover</reactionOnPointing><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>20</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>20</Size></Y></Placement></WidgetButton>

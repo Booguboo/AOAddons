@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetButton>
+	<Name>ItemTemplate</Name>
+	<Visible>false</Visible>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>16</Pos>
+			<Size>200</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>10000</Pos>
+			<Size>32</Size>
+		</Y>
+	</Placement>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<TextTag>value</TextTag>
+	<TextStyle>
+		<ellipsis>false</ellipsis>
+		<Align>ALIGNY_MIDDLE</Align>
+	</TextStyle>
+	<Variants>
+		<Item>
+			<ReactionOnUp>true</ReactionOnUp>
+			<Reaction>bb_click</Reaction>
+
+			<TextFileRef href="MenuItemText.txt" />
+			<StateNormal>
+				<LayerMain href="../../../../../Custom Assets/Module13/DeleteRounded.(WidgetLayerTiledTexture).xdb" /><FormatFileRef href="../../../../Module13/Delete.txt" /></StateNormal>
+		<StateHighlighted><LayerMain href="../../../../../Custom Assets/Global/Hover.(WidgetLayerSimpleTexture).xdb" /><FormatFileRef href="../../../../Button.txt" /></StateHighlighted><StatePushed><LayerMain href="../../../../../Custom Assets/Module13/DeleteRounded.(WidgetLayerTiledTexture).xdb" /><FormatFileRef href="../../../../Module13/Delete.txt" /></StatePushed><StateDisabled><LayerMain href="../../../../../Custom Assets/Module13/DeleteRounded.(WidgetLayerTiledTexture).xdb" /><FormatFileRef href="../../../../Module13/DeleteDisabled.txt" /></StateDisabled></Item>
+	</Variants>
+	<reactionOnPointing>bb_hover</reactionOnPointing>
+</WidgetButton>

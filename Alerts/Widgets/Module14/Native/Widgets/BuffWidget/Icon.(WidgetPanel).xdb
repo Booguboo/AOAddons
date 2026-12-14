@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetPanel>
+	<Name>Icon</Name>
+	<Priority>0</Priority>
+	<Children>
+		<Item href="Blink.(WidgetPanel).xdb" />
+	</Children>
+	<BackLayer href="../../../../../Custom Assets/Module14/Native/Widgets/Textures/Empty.(WidgetLayerSimpleTexture).xdb" />
+	<FrontLayer href="../../../../../Custom Assets/Module14/Native/Widgets/BuffWidget/Textures/Highlighted.(WidgetLayerSimpleTexture).xdb" />
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>40</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>20</Pos>
+			<Size>40</Size>
+		</Y>
+	</Placement>
+</WidgetPanel>

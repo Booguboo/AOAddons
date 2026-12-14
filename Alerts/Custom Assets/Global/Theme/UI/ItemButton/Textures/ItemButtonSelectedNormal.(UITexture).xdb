@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UITexture>
+  <mipSW>-1</mipSW>
+  <mipsNumber>1</mipsNumber>
+  <generateMipChain>false</generateMipChain>
+  <type>DXT5</type>
+  <width>64</width>
+  <height>64</height>
+  <realWidth>40</realWidth>
+  <realHeight>48</realHeight>
+  <disableLODControl>false</disableLODControl>
+  <alphaTex>true</alphaTex>
+  <binaryFileSize>94</binaryFileSize>
+  <binaryFile href="ItemButtonSelectedNormal.(UITexture).bin" />
+  <binaryFileSize2>0</binaryFileSize2>
+  <binaryFile2 href="" />
+  <sourceFile href="ItemButtonSelectedNormal.tga" />
+  <sourceFileCRC>0</sourceFileCRC>
+  <wrap>false</wrap>
+  <atlasPart>true</atlasPart>
+  <pool>UNDEFINED</pool>
+</UITexture>

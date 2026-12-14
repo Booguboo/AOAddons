@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetPanel>
+	<Name>Bubble</Name>
+	<Priority>25</Priority>
+	<BackLayer href="../../../../../Custom Assets/Module14/Native/Widgets/UnitBar/Textures/ForeHealth.(WidgetLayerSimpleTexture).xdb" />
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+			<Pos>0</Pos>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+			<Pos>0</Pos>
+		</Y>
+	</Placement>
+	<TransparentInput>true</TransparentInput>
+</WidgetPanel>

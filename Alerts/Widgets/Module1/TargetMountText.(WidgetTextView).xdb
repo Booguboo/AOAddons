@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetTextView>
+  <Name>Text</Name><Priority>100</Priority>
+  <Placement><X><Align>WIDGET_ALIGN_LOW</Align><Sizing>WIDGET_SIZING_DEFAULT</Sizing><Pos>0</Pos><Size>133</Size></X>
+  <Y><Align>WIDGET_ALIGN_LOW</Align><Sizing>WIDGET_SIZING_DEFAULT</Sizing><Pos>0</Pos><Size>20</Size></Y></Placement>
+  <TransparentInput>true</TransparentInput><Visible>true</Visible>
+  <FormatFileRef href="TargetMountText.txt"/><DefaultTag>value</DefaultTag>
+  <TextStyle><multiline>false</multiline><wrapText>false</wrapText><ellipsis>false</ellipsis><showClippedSymbol>true</showClippedSymbol><showClippedLine>true</showClippedLine></TextStyle>
+</WidgetTextView>

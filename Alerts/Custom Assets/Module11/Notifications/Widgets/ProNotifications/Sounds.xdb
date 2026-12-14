@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='utf-8'?>
+<UIRelatedSounds>
+  <Items>
+    <Item>
+      <name>CustomAhhh</name>
+      <resource>
+        <project href="CustomSounds/ahhh.xdb" />
+        <name>BKAlert01/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomAlert</name>
+      <resource>
+        <project href="CustomSounds/alert.xdb" />
+        <name>BKAlert04/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomAlert1</name>
+      <resource>
+        <project href="CustomSounds/alert1.xdb" />
+        <name>BKAlert05/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomDing</name>
+      <resource>
+        <project href="CustomSounds/ding.xdb" />
+        <name>BKAlert11/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomMagic</name>
+      <resource>
+        <project href="CustomSounds/magic.xdb" />
+        <name>BKAlert15/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomMeow</name>
+      <resource>
+        <project href="CustomSounds/meow.xdb" />
+        <name>BKAlert16/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomMeow1</name>
+      <resource>
+        <project href="CustomSounds/meow1.xdb" />
+        <name>BKAlert17/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomMsn</name>
+      <resource>
+        <project href="CustomSounds/msn.xdb" />
+        <name>BKAlert18/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomNani</name>
+      <resource>
+        <project href="CustomSounds/nani.xdb" />
+        <name>BKAlert19/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomPay</name>
+      <resource>
+        <project href="CustomSounds/pay.xdb" />
+        <name>BKAlert20/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomTacobell</name>
+      <resource>
+        <project href="CustomSounds/TacoBell.xdb" />
+        <name>BKAlert40/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomBurst</name>
+      <resource>
+        <project href="AddedSounds/Burst.xdb" />
+        <name>BBAlert01/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomCountdownRussian</name>
+      <resource>
+        <project href="AddedSounds/CountdownRussian.xdb" />
+        <name>BBAlert02/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomCountdownEnglish</name>
+      <resource>
+        <project href="AddedSounds/CountdownEnglish.xdb" />
+        <name>BBAlert03/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomDeath</name>
+      <resource>
+        <project href="AddedSounds/Death.xdb" />
+        <name>BBAlert04/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomDispel</name>
+      <resource>
+        <project href="AddedSounds/Dispel.xdb" />
+        <name>BBAlert05/Alert0</name>
+      </resource>
+    </Item>
+    <Item>
+      <name>CustomCountdownGirl</name>
+      <resource>
+        <project href="AddedSounds/CountdownGirl.xdb" />
+        <name>BBAlert06/Alert0</name>
+      </resource>
+    </Item>
+  </Items>
+</UIRelatedSounds>

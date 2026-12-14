@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetPanel>
+	<Name>Blink</Name>
+	<BackLayer href="../../../../../Custom Assets/Module14/Native/Widgets/Textures/Blink.(WidgetLayerSimpleTexture).xdb" />
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+		</Y>
+	</Placement>
+	<Visible>false</Visible>
+	<TransparentInput>true</TransparentInput>
+</WidgetPanel>

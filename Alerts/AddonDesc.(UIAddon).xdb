@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UIAddon>
+  <Name>Alerts</Name>
+  <AutoStart>true</AutoStart>
+  <Form href="Widgets/MainForm.(WidgetForm).xdb" />
+  <ScriptFileRefs>
+    <Item href="Libs/LibDnD.lua" />
+    <Item href="Scripts/Options.lua" />
+    <Item href="Scripts/Locale.lua" />
+    <Item href="Scripts/Utils.lua" />
+    <Item href="Scripts/Model.lua" />
+    <Item href="Scripts/Display.lua" />
+    <Item href="Scripts/Runtime.lua" />
+    <Item href="Scripts/UI.lua" />
+    <Item href="Scripts/Main.lua" />
+  </ScriptFileRefs>
+  <widgetGroups>
+    <Item>
+      <groupName>Alerts</groupName>
+      <widgets href="Widgets/Alerts.(UIRelatedWidgets).xdb" />
+    </Item>
+  </widgetGroups>
+  <texturesGroups>
+    <Item>
+      <groupName>AlertsIcons</groupName>
+      <textures href="Widgets/Actions.(UIRelatedTextures).xdb" />
+    </Item>
+  </texturesGroups>
+  <soundsGroups>
+    <Item>
+      <groupName>AlertsSounds</groupName>
+      <sounds href="Custom Assets/Module11/Notifications/Widgets/ProNotifications/Sounds.xdb" />
+    </Item>
+  </soundsGroups>
+  <textsGroups>
+    <Item>
+      <groupName>AlertsEncoding</groupName>
+      <texts href="Localizations/Encoding/Encoding.(UIRelatedTexts).xdb" />
+    </Item>
+  </textsGroups>
+  <styleSheets>
+    <Item href="Widgets/Styles.(WidgetCss).xdb" />
+  </styleSheets>
+  <localizedNameFileRef href="name.txt" />
+  <localizedDescFileRef href="desc.txt" />
+  <addon_name>Alerts</addon_name>
+  <userAddonInfo>
+    <name href="name.txt" />
+    <description href="desc.txt" />
+    <author>Alerts</author>
+    <version>1.0.0</version>
+    <apiVersion>-1</apiVersion>
+    <useCommonScripts>false</useCommonScripts>
+  </userAddonInfo>
+</UIAddon>

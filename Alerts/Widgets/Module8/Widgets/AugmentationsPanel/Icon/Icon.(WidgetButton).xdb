@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<WidgetButton>
+	<Name>Icon</Name>
+	<BackLayer href="../../../../../Custom Assets/Module8/Widgets/Textures/PlaceholderOrange.(WidgetLayerSimpleTexture).xdb" />
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+		</Y>
+	</Placement>
+    <IgnoreDblClick>true</IgnoreDblClick>
+    <Variants>
+        <Item>
+		<LayerHighlight href="../../../../../Custom Assets/Module8/Widgets/Textures/IconHighlight.(WidgetLayerTiledTexture).xdb" />
+            <TextFileRef href="" />
+            <StateNormal>
+                <FormatFileRef href="" />
+            </StateNormal>
+            <ReactionOnUp>true</ReactionOnUp>
+            <Reaction>bb_click</Reaction>
+        </Item>
+    </Variants>
+    <TextStyle>
+        <Align>ALIGNY_MIDDLE</Align>
+    </TextStyle>
+</WidgetButton>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<WidgetPanel>
+	<Name>Track</Name>
+    <Priority>-1</Priority>
+    <Children>
+        <Item href="TrackReadyIcon.(WidgetPanel).xdb" />
+        <Item href="TrackCooldownIcon.(WidgetPanel).xdb" />
+        <Item href="TrackTime.(WidgetTextView).xdb" />
+    </Children>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_CENTER</Align>
+			<Pos>0</Pos>
+			<Size>0</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_CENTER</Align>
+			<Pos>0</Pos>
+            <Size>0</Size>
+		</Y>
+	</Placement>
+    <TransparentInput>true</TransparentInput>
+    <clipContent>false</clipContent>
+</WidgetPanel>

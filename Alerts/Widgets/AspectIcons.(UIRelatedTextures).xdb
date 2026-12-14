@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedTextures><Items><Item><name>assault</name><textureItem href="Aspects/AspectDamageElement.xdb"/></Item><Item><name>support</name><textureItem href="Aspects/AspectSupportElement.xdb"/></Item><Item><name>healing</name><textureItem href="Aspects/AspectHealingElement.xdb"/></Item><Item><name>defense</name><textureItem href="Aspects/AspectTankElement.xdb"/></Item></Items></UIRelatedTextures>

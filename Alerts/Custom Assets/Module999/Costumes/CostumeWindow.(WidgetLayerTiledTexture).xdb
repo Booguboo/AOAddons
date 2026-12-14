@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetLayerTiledTexture><Color>0xffffffff</Color><BlendEffect>BLEND_EFFECT_ALPHABLND</BlendEffect><textureItem href="CostumeWindow.(UISingleTexture).xdb"/><Layout><LeftX>8</LeftX><MiddleX>16</MiddleX><RightX>8</RightX><TopY>8</TopY><MiddleY>16</MiddleY><BottomY>8</BottomY></Layout><layoutTypeX>WIDGET_LAYER_TILED_LAYOUT_TYPE_SCALED</layoutTypeX><layoutTypeY>WIDGET_LAYER_TILED_LAYOUT_TYPE_SCALED</layoutTypeY></WidgetLayerTiledTexture>

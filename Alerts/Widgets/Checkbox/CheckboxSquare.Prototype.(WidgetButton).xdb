@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<WidgetButton>
+	<Header>
+		<isPrototype>true</isPrototype>
+	</Header>
+	<Placement>
+		<X>
+			<Size>22</Size>
+		</X>
+		<Y>
+			<Size>22</Size>
+		</Y>
+	</Placement>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<Variants>
+		<Item>
+			<LayerHighlight href="../../Custom Assets/Global/Checkbox/CheckboxHighlight.(WidgetLayerSimpleTexture).xdb#xpointer(/WidgetLayerSimpleTexture)" />
+			<StateNormal>
+				<LayerMain href="../../Custom Assets/Global/Checkbox/CheckBox.(WidgetLayerSimpleTexture).xdb#xpointer(/WidgetLayerSimpleTexture)" />
+			</StateNormal>
+			<ReactionOnUp>false</ReactionOnUp>
+			<Reaction>bb_click</Reaction>
+		</Item>
+		<Item>
+			<LayerHighlight href="../../Custom Assets/Global/Checkbox/CheckboxHighlight.(WidgetLayerSimpleTexture).xdb#xpointer(/WidgetLayerSimpleTexture)" />
+			<StateNormal>
+				<LayerMain href="../../Custom Assets/Global/Checkbox/CheckboxChecked.(WidgetLayerSimpleTexture).xdb#xpointer(/WidgetLayerSimpleTexture)" />
+			</StateNormal>			
+			<ReactionOnUp>false</ReactionOnUp>
+			<Reaction>bb_click</Reaction>
+		</Item>
+	</Variants>
+</WidgetButton>

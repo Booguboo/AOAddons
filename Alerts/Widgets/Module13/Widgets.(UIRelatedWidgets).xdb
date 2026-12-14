@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<UIRelatedWidgets><items><Item><name>ClassName</name><widget href="ClassName.(WidgetTextView).xdb" /></Item><Item><name>Entry</name><widget href="Entry.(WidgetButton).xdb" /></Item><Item><name>Context</name><widget href="Context.(WidgetPanel).xdb" /></Item><Item><name>Delete</name><widget href="Delete.(WidgetButton).xdb" /></Item></items></UIRelatedWidgets>
