@@ -1,0 +1,268 @@
+-- DragonRelicAuction
+-- Workflow state machine: scans prices and creates auctions.
+
+local DRA = DRA
+local State = DRA.State
+local Config = DRA.Config
+local Log = DRA.Log
+local Utils = DRA.Utils
+local Relics = DRA.Relics
+local Auction = DRA.Auction
+local UI = DRA.UI
+
+local Runner = {}
+
+local function TrySendSearch(force)
+	if not State.currentSearch then return false end
+	local sent = Auction.TrySendSearch(State.currentSearch, force)
+	if sent then State.searchSent = true end
+	return sent
+end
+
+local function BuildPostQueue()
+	local queue, skipped = Relics.BuildPostQueue(State.priceCache)
+	State.postQueue = queue
+	State.skippedCount = State.skippedCount + skipped
+end
+
+local function FinishRun()
+	State.running = false
+	State.phase = ""
+	State.waitingSearch = false
+	State.searchSent = false
+	State.currentSearch = nil
+	State.waitingCreate = false
+	State.pendingCreate = false
+	State.currentPost = nil
+	UI.SetButtonEnabled(true)
+
+	Log("DRA: finish created=" .. tostring(State.createdCount) .. " failed=" .. tostring(State.failedCount) .. " skipped=" .. tostring(State.skippedCount))
+	UI.SetButtonLabel(Config.DEFAULT_LABEL)
+end
+
+local function StartNextCreate()
+	if not State.running or State.phase ~= "create" or State.waitingCreate then return end
+	while true do
+		if auction.IsCreationInProgress and auction.IsCreationInProgress() then
+			State.pendingCreate = true
+			Log("DRA: creation busy, waiting...")
+			return
+		end
+		State.postIndex = State.postIndex + 1
+		local it = State.postQueue[State.postIndex]
+		if not it then
+			FinishRun()
+			return
+		end
+		if auction.CanCreateForItem and not auction.CanCreateForItem(it.itemId) then
+			State.skippedCount = State.skippedCount + 1
+			Log("DRA: skip at create item=[" .. it.name .. "] CanCreateForItem=false")
+		else
+			State.waitingCreate = true
+			State.pendingCreate = false
+			State.currentPost = it
+			Log("DRA: CreateForItem item=[" .. it.name .. "] unit=" .. Utils.FormatMoney(it.unitPrice) .. " total=" .. Utils.FormatMoney(it.totalPrice) .. " count=" .. tostring(it.count))
+			auction.CreateForItem(it.itemId, it.totalPrice, it.totalPrice, AUCTION_CREATETIME_HOURS24)
+			return
+		end
+	end
+end
+
+local function StartNextScan()
+	if not State.running or State.phase ~= "scan" or State.waitingSearch then return end
+	State.scanIndex = State.scanIndex + 1
+	local entry = State.scanQueue[State.scanIndex]
+	if not entry then
+		State.phase = "create"
+		BuildPostQueue()
+		StartNextCreate()
+		return
+	end
+	local search = entry
+	State.currentSearch = search
+	search.page = 1
+	search.minUnit = nil
+	search.totalLots = 0
+	search.retries = 0
+	search.lastAttemptMs = 0
+	search.notBeforeMs = 0
+	search.busySinceMs = 0
+	State.waitingSearch = true
+	State.searchSent = false
+	if not TrySendSearch() then
+		Log("DRA: auction search busy, waiting for word=[" .. search.word .. "]")
+	end
+end
+
+local function OnAuctionSearchResult(params)
+	if not State.running or State.phase ~= "scan" or not State.waitingSearch or not State.currentSearch or not State.searchSent then return end
+	-- The client emits intermediate SEARCH_RESULT events while a new search is
+	-- still running (often carrying data from the previous page). Only the
+	-- final event, when the search is no longer in progress, is our result.
+	if auction.IsSearchInProgress and auction.IsSearchInProgress() then
+		return
+	end
+	local sysResult = params and params.sysResult and Utils.ToStr(params.sysResult) or ""
+	local actualPage = (auction.GetAuctionsPage and auction.GetAuctionsPage()) or 0
+	local wantedPage = State.currentSearch.page or 1
+	if actualPage ~= 0 and actualPage ~= wantedPage then
+		return
+	end
+	Log("DRA: search result word=[" .. State.currentSearch.word .. "] raw=" .. tostring(State.currentSearch.raw) .. " page=" .. tostring(wantedPage) .. " sysResult=[" .. sysResult .. "]")
+
+	if sysResult ~= "" and not Utils.IsSuccessResult(sysResult) then
+		if not State.currentSearch.raw then
+			State.currentSearch.raw = true
+			State.currentSearch.page = 1
+			State.currentSearch.minUnit = nil
+			State.currentSearch.totalLots = 0
+			State.currentSearch.retries = 0
+			State.searchSent = false
+			State.currentSearch.notBeforeMs = Utils.NowMs() + 1200
+			Log("DRA: search failed, retry raw word=[" .. State.currentSearch.word .. "]")
+			return
+		end
+		Log("DRA: search failed for word=[" .. State.currentSearch.word .. "]")
+		State.waitingSearch = false
+		State.searchSent = false
+		State.currentSearch = nil
+		StartNextScan()
+		return
+	end
+
+	local lots, pageMin = Auction.EvaluateAuctions()
+	local pageCount = (params and params.totalPagesCount) or (auction.GetAuctionsPageCount and auction.GetAuctionsPageCount()) or 1
+	if not pageCount or pageCount < 1 then pageCount = 1 end
+	State.currentSearch.totalLots = (State.currentSearch.totalLots or 0) + lots
+	if pageMin and ((not State.currentSearch.minUnit) or pageMin < State.currentSearch.minUnit) then
+		State.currentSearch.minUnit = pageMin
+	end
+	Log("DRA: page " .. tostring(wantedPage) .. "/" .. tostring(pageCount) .. " lots=" .. tostring(lots) .. " pageMin=" .. tostring(pageMin) .. " wordMin=" .. tostring(State.currentSearch.minUnit))
+
+	-- Only the first page is needed: the search is ordered by buyout ascending,
+	-- so the minimum price is on page 1.
+
+	if (State.currentSearch.totalLots or 0) == 0 and not State.currentSearch.raw then
+		State.currentSearch.raw = true
+		State.currentSearch.page = 1
+		State.currentSearch.minUnit = nil
+		State.currentSearch.totalLots = 0
+		State.currentSearch.retries = 0
+		State.searchSent = false
+		State.currentSearch.notBeforeMs = Utils.NowMs() + 1200
+		Log("DRA: empty result, retry raw word=[" .. State.currentSearch.word .. "]")
+		return
+	end
+
+	State.priceCache[State.currentSearch.key] = State.currentSearch.minUnit
+	if State.currentSearch.minUnit then
+		Log("DRA: cached word=[" .. State.currentSearch.word .. "] min=" .. Utils.FormatMoney(State.currentSearch.minUnit) .. " pages=" .. tostring(pageCount))
+	else
+		Log("DRA: no price for word=[" .. State.currentSearch.word .. "]")
+	end
+
+	State.waitingSearch = false
+	State.searchSent = false
+	State.currentSearch = nil
+	StartNextScan()
+end
+
+local function OnAuctionCreationResult(params)
+	if not State.running or State.phase ~= "create" or not State.waitingCreate then return end
+	local sysResult = params and params.sysResult and Utils.ToStr(params.sysResult) or ""
+	local ok = Utils.IsSuccessResult(sysResult)
+	Log("DRA: creation result sysResult=[" .. sysResult .. "] ok=" .. tostring(ok))
+	if ok then
+		State.createdCount = State.createdCount + 1
+	else
+		State.failedCount = State.failedCount + 1
+	end
+	State.waitingCreate = false
+	State.currentPost = nil
+	StartNextCreate()
+end
+
+local function StartRun()
+	Log("DRA: StartRun")
+	State.priceCache = {}
+	State.ResetRun()
+
+	Log("DRA: STAGE 1 collect dragon relics in bag")
+	State.relics = Relics.Collect()
+	if #State.relics == 0 then
+		Log("DRA: no relics in bag")
+		UI.SetButtonLabel(Config.DEFAULT_LABEL)
+		return
+	end
+
+	State.scanQueue = Relics.BuildScanQueue(State.relics)
+	Log("DRA: STAGE 2 search prices for unique words=" .. tostring(#State.scanQueue))
+	State.running = true
+	State.phase = "scan"
+	State.labelResetTicks = 0
+	UI.SetButtonEnabled(false)
+	UI.SetButtonLabel(Config.DEFAULT_LABEL)
+	StartNextScan()
+end
+
+local function OnButtonPressed()
+	if UI.IsDragging() then
+		Log("DRA: button click ignored while dragging")
+		return
+	end
+	Log("DRA: button pressed running=" .. tostring(State.running))
+	if State.running then return end
+	StartRun()
+end
+
+local function OnSecondTimer()
+	if State.running then
+		if State.phase == "scan" and State.waitingSearch and State.currentSearch then
+			if not State.searchSent then
+				local now = Utils.NowMs()
+				local busySince = State.currentSearch.busySinceMs or 0
+				local notBefore = State.currentSearch.notBeforeMs or 0
+				if now > 0 and busySince > 0 and (now - busySince) > 3000 then
+					Log("DRA: auction busy too long, forcing search word=[" .. State.currentSearch.word .. "] page=" .. tostring(State.currentSearch.page or 1))
+					TrySendSearch(true)
+				elseif now == 0 or now >= notBefore then
+					TrySendSearch()
+				end
+			else
+				local now = Utils.NowMs()
+				local last = State.currentSearch.lastAttemptMs or 0
+				if now > 0 and last > 0 and (now - last) > Config.SEARCH_RETRY_TIMEOUT_MS then
+					if (State.currentSearch.retries or 0) >= Config.SEARCH_MAX_RETRIES then
+						Log("DRA: search watchdog timeout, skip word=[" .. State.currentSearch.word .. "] page=" .. tostring(State.currentSearch.page or 1))
+						State.priceCache[State.currentSearch.key] = State.currentSearch.minUnit
+						State.waitingSearch = false
+						State.searchSent = false
+						State.currentSearch = nil
+						StartNextScan()
+					else
+						Log("DRA: search watchdog retry word=[" .. State.currentSearch.word .. "] page=" .. tostring(State.currentSearch.page or 1))
+						State.searchSent = false
+						TrySendSearch()
+					end
+				end
+			end
+		elseif State.phase == "create" and State.pendingCreate and not State.waitingCreate then
+			State.pendingCreate = false
+			StartNextCreate()
+		end
+	elseif State.labelResetTicks > 0 then
+		State.labelResetTicks = State.labelResetTicks - 1
+		if State.labelResetTicks == 0 then
+			UI.SetButtonLabel(Config.DEFAULT_LABEL)
+		end
+	end
+
+	UI.EnsureAttached()
+end
+
+Runner.OnButtonPressed = OnButtonPressed
+Runner.OnAuctionSearchResult = OnAuctionSearchResult
+Runner.OnAuctionCreationResult = OnAuctionCreationResult
+Runner.OnSecondTimer = OnSecondTimer
+
+DRA.Runner = Runner

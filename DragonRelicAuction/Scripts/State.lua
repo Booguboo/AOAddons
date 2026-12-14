@@ -1,0 +1,53 @@
+-- DragonRelicAuction
+-- Shared mutable addon state and run-state reset.
+
+local DRA = DRA
+
+local State = {
+	button = nil,
+	auctionMain = nil,
+	lastAuctionVisible = false,
+
+	running = false,
+	phase = "", -- "scan" or "create"
+	labelResetTicks = 0,
+
+	relics = {},
+	priceCache = {},
+
+	scanQueue = {},
+	scanIndex = 0,
+	currentSearch = nil,
+	waitingSearch = false,
+	searchSent = false,
+
+	postQueue = {},
+	postIndex = 0,
+	waitingCreate = false,
+	pendingCreate = false,
+	currentPost = nil,
+
+	createdCount = 0,
+	failedCount = 0,
+	skippedCount = 0,
+
+	dndInited = false,
+}
+
+function State.ResetRun()
+	State.scanQueue = {}
+	State.scanIndex = 0
+	State.currentSearch = nil
+	State.waitingSearch = false
+	State.searchSent = false
+	State.postQueue = {}
+	State.postIndex = 0
+	State.waitingCreate = false
+	State.pendingCreate = false
+	State.currentPost = nil
+	State.createdCount = 0
+	State.failedCount = 0
+	State.skippedCount = 0
+end
+
+DRA.State = State
