@@ -25,117 +25,10 @@ local function BuildPostQueue()
 	State.skippedCount = State.skippedCount + skipped
 end
 
-local function CaptureInteractor()
-	local info = avatar.GetInteractorInfo and avatar.GetInteractorInfo() or nil
-	if info and info.interactorId then
-		State.interactorId = info.interactorId
-		return info.interactorId
-	end
-	local target = avatar.GetTarget and avatar.GetTarget() or nil
-	if target and object.GetInteractorInfo then
-		local tinfo = object.GetInteractorInfo(target)
-		if tinfo and tinfo.interactorId then
-			State.interactorId = tinfo.interactorId
-			return tinfo.interactorId
-		end
-	end
-	return State.interactorId
-end
-
-local function ClearReopenState()
-	State.reopeningAuction = false
-	State.reopenCueAttempts = 0
-	if State.reopenCueCall and common.CancelDelayedCall then
-		pcall(common.CancelDelayedCall, State.reopenCueCall)
-	end
-	State.reopenCueCall = nil
-end
-
-local TrySelectAuctionCue
-local ScheduleCueRetry
-
-local function ReopenAuction()
-	local unitId = CaptureInteractor()
-	if not unitId then
-		Log("DRA: cannot reopen auction: NPC interactor not found")
-		return
-	end
-	ClearReopenState()
-	State.reopeningAuction = true
-	State.reopenRequestedMs = Utils.NowMs()
-	Log("DRA: closing and reopening auction interactor=" .. tostring(unitId))
+local function CloseAuctionWindow()
+	Log("DRA: closing auction window")
 	if auction.Close then pcall(auction.Close) end
-	if avatar.StopInteract then avatar.StopInteract() end
-	if avatar.StartInteract then avatar.StartInteract(unitId) end
-end
-
-TrySelectAuctionCue = function()
-	if not State.reopeningAuction then return true end
-	local info = avatar.GetInteractorInfo and avatar.GetInteractorInfo() or nil
-	local unitId = info and info.interactorId or nil
-	if State.interactorId and unitId and unitId ~= State.interactorId then return false end
-
-	local ok, cues = pcall(function()
-		return avatar.GetInteractorNextCues and avatar.GetInteractorNextCues() or nil
-	end)
-	if not ok then cues = nil end
-	local index, cue = nil, nil
-	if type(cues) == "table" then
-		if cues[0] then
-			index, cue = 0, cues[0]
-		else
-			for i, c in pairs(cues) do
-				index, cue = i, c
-				break
-			end
-		end
-	end
-	if index == nil then
-		local okCue, currentCue = pcall(function()
-			return avatar.GetInteractorCue and avatar.GetInteractorCue() or nil
-		end)
-		local cueName = okCue and currentCue and currentCue.name and Utils.ToStr(currentCue.name) or ""
-		Log("DRA: dialog cues not ready yet, retry=" .. tostring(State.reopenCueAttempts) .. " interactor=" .. tostring(unitId) .. " cue=[" .. cueName .. "]")
-		return false
-	end
-	ClearReopenState()
-	local name = cue and cue.name and Utils.ToStr(cue.name) or ""
-	Log("DRA: selecting dialog cue index=" .. tostring(index) .. " name=[" .. name .. "]")
-	avatar.SelectInteractorCue(index)
-	return true
-end
-
-ScheduleCueRetry = function(delayMs)
-	if not State.reopeningAuction then return end
-	if not (common and common.DelayedCall) then return end
-	if State.reopenCueCall and common.CancelDelayedCall then
-		pcall(common.CancelDelayedCall, State.reopenCueCall)
-	end
-	State.reopenCueAttempts = (State.reopenCueAttempts or 0) + 1
-	if State.reopenCueAttempts > 20 then
-		Log("DRA: auction dialog cue selection timed out")
-		ClearReopenState()
-		return
-	end
-	State.reopenCueCall = common.DelayedCall(delayMs or 250, function()
-		State.reopenCueCall = nil
-		if not State.reopeningAuction then return end
-		if not TrySelectAuctionCue() then
-			ScheduleCueRetry(250)
-		end
-	end)
-end
-
-local function OnTalkStarted()
-	if not State.reopeningAuction then return end
-	Log("DRA: reopened dialog started")
-	ScheduleCueRetry(150)
-end
-
-local function OnInteractionStarted()
-	if not State.reopeningAuction then return end
-	if TrySelectAuctionCue() then return end
-	ScheduleCueRetry(200)
+	if avatar.StopInteract then pcall(avatar.StopInteract) end
 end
 
 local function FinishRun()
@@ -156,7 +49,7 @@ local function FinishRun()
 
 	Log("DRA: finish created=" .. tostring(State.createdCount) .. " failed=" .. tostring(State.failedCount) .. " skipped=" .. tostring(State.skippedCount))
 	UI.SetButtonLabel(Config.DEFAULT_LABEL)
-	ReopenAuction()
+	CloseAuctionWindow()
 end
 
 local function TrySendFinalRefresh()
@@ -404,9 +297,7 @@ end
 local function StartRun()
 	Log("DRA: StartRun")
 	State.priceCache = {}
-	ClearReopenState()
 	State.ResetRun()
-	CaptureInteractor()
 
 	Log("DRA: STAGE 1 collect dragon relics in bag")
 	State.relics = Relics.Collect()
@@ -437,13 +328,6 @@ local function OnButtonPressed()
 end
 
 local function OnSecondTimer()
-	if State.reopeningAuction then
-		local now = Utils.NowMs()
-		if now > 0 and State.reopenRequestedMs > 0 and (now - State.reopenRequestedMs) > 5000 then
-			ClearReopenState()
-			Log("DRA: auction reopen interaction timed out")
-		end
-	end
 	if State.running then
 		if State.phase == "refresh" then
 			local searchBusy = auction.IsSearchInProgress and auction.IsSearchInProgress() or false
@@ -509,8 +393,6 @@ end
 Runner.OnButtonPressed = OnButtonPressed
 Runner.OnAuctionSearchResult = OnAuctionSearchResult
 Runner.OnAuctionCreationResult = OnAuctionCreationResult
-Runner.OnTalkStarted = OnTalkStarted
-Runner.OnInteractionStarted = OnInteractionStarted
 Runner.OnSecondTimer = OnSecondTimer
 
 DRA.Runner = Runner
