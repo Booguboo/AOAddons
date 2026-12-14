@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetButton>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_HIGH</Align>
+			<HighPos>0</HighPos>
+			<Size>32</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>32</Size>
+		</Y>
+	</Placement>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<Variants>
+		<Item>
+			<LayerHighlight href="../../../../../Custom Assets/Module9/NativeMenu/SaveBuildControl/ActivateItemButton/ActivateItemButtonHighlight.(WidgetLayerTiledTexture).xdb#xpointer(/WidgetLayerSimpleTexture)" />
+			<PushedOffset x="-2" y="2" />
+			<StateNormal>
+				<LayerMain href="../../../../../Custom Assets/Module9/NativeMenu/SaveBuildControl/ActivateItemButton/ActivateItemButtonNormal.(WidgetLayerTiledTexture).xdb#xpointer(/WidgetLayerTiledTexture)" />
+			</StateNormal>
+			<StatePushed>
+				<LayerMain href="../../../../../Custom Assets/Module9/NativeMenu/SaveBuildControl/ActivateItemButton/ActivateItemButtonPressed.(WidgetLayerTiledTexture).xdb#xpointer(/WidgetLayerTiledTexture)" />
+			</StatePushed>
+			<ReactionOnUp>true</ReactionOnUp>
+			<Reaction>bb_click</Reaction>
+		</Item>
+	</Variants>
+	<reactionOnPointing>bb_hover</reactionOnPointing>
+</WidgetButton>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetGlideScrollBar>
+	<Header>
+		<Prototype href="../ScrollBar.Prototype.(WidgetGlideScrollBar).xdb" />
+	</Header>
+	<Name>ScrollBar</Name>
+</WidgetGlideScrollBar>

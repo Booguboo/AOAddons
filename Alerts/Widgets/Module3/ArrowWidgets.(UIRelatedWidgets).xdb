@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<UIRelatedWidgets><items><Item><name>Arrow</name><widget href="Native/Widgets/Arrow.(WidgetPanel).xdb" /></Item><Item><name>ArrowText</name><widget href="Native/Widgets/ArrowText.(WidgetTextView).xdb" /></Item></items></UIRelatedWidgets>

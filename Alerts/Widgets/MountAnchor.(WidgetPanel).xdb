@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel><Name>MountAnchor</Name><Priority>1</Priority><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>30</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>30</Size></Y></Placement><BackLayer href="../Custom Assets/Global/Launcher/AddonButtonNormal.(WidgetLayerTiledTexture).xdb"/><TransparentInput>false</TransparentInput><PickChildrenOnly>false</PickChildrenOnly><Children><Item href="MountAnchorFace.(WidgetPanel).xdb"/><Item href="MountAnchorHorse.(WidgetPanel).xdb"/></Children></WidgetPanel>

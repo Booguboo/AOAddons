@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel><Name>SpellContext</Name><BackLayer href="../../Custom Assets/Module13/ContextFill.(WidgetLayerSimpleTexture).xdb"/><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Size>102</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Size>116</Size></Y></Placement><TransparentInput>false</TransparentInput><PickChildrenOnly>false</PickChildrenOnly></WidgetPanel>

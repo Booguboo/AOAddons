@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>ModulesPanel</name>
+      <widget href="Widgets/ModulesPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ModuleIcon</name>
+      <widget href="Widgets/ModulesPanel/ModuleIcon.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>AugmentationsPanel</name>
+      <widget href="Widgets/AugmentationsPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>AugmentationSelected</name>
+      <widget href="Widgets/AugmentationsPanel/AugmentationSelected.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>AugmentationDropDown</name>
+      <widget href="Widgets/AugmentationsPanel/AugmentationDropDown.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>Time</name>
+      <widget href="Widgets/ModulesPanel/Time/Time.(WidgetTextView).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

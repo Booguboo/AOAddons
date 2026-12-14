@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetTextView>
+	<Name>Name</Name>
+	<Priority>30</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+			<Pos>23</Pos>
+			<HighPos>3</HighPos>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+		</Y>
+	</Placement>
+	<TransparentInput>true</TransparentInput>
+	<FormatFileRef href="Name.txt" />
+</WidgetTextView>

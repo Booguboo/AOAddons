@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetTextView>
+  <Name>RaidPercentage</Name><Priority>10</Priority>
+  <Placement>
+    <X><Align>WIDGET_ALIGN_LOW</Align><Sizing>WIDGET_SIZING_INTERNAL</Sizing><Size>0</Size></X>
+    <Y><Align>WIDGET_ALIGN_LOW</Align><Size>18</Size></Y>
+  </Placement>
+  <TransparentInput>true</TransparentInput><FormatFileRef href="Text.txt"/>
+  <TextStyle><multiline>false</multiline><wrapText>false</wrapText><showClippedSymbol>true</showClippedSymbol><showClippedLine>true</showClippedLine><ellipsis>false</ellipsis><Align>ALIGNY_MIDDLE</Align></TextStyle>
+</WidgetTextView>

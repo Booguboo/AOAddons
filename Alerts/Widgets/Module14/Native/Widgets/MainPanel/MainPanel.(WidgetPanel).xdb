@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetPanel>
+	<Name>MainPanel</Name>
+	<Priority>100</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>200</Pos>
+			<Size>191</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>200</Pos>
+			<Size>61</Size>
+		</Y>
+	</Placement>
+	<PickChildrenOnly>true</PickChildrenOnly>
+	<clipContent>false</clipContent>
+</WidgetPanel>

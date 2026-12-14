@@ -1,0 +1,845 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedTexts>
+  <items>
+    <Item>
+      <name>U00A0</name>
+      <resource href="U00A0.txt" />
+    </Item>
+    <Item>
+      <name>U00A1</name>
+      <resource href="U00A1.txt" />
+    </Item>
+    <Item>
+      <name>U00A2</name>
+      <resource href="U00A2.txt" />
+    </Item>
+    <Item>
+      <name>U00A3</name>
+      <resource href="U00A3.txt" />
+    </Item>
+    <Item>
+      <name>U00A4</name>
+      <resource href="U00A4.txt" />
+    </Item>
+    <Item>
+      <name>U00A5</name>
+      <resource href="U00A5.txt" />
+    </Item>
+    <Item>
+      <name>U00A6</name>
+      <resource href="U00A6.txt" />
+    </Item>
+    <Item>
+      <name>U00A7</name>
+      <resource href="U00A7.txt" />
+    </Item>
+    <Item>
+      <name>U00A8</name>
+      <resource href="U00A8.txt" />
+    </Item>
+    <Item>
+      <name>U00A9</name>
+      <resource href="U00A9.txt" />
+    </Item>
+    <Item>
+      <name>U00AA</name>
+      <resource href="U00AA.txt" />
+    </Item>
+    <Item>
+      <name>U00AB</name>
+      <resource href="U00AB.txt" />
+    </Item>
+    <Item>
+      <name>U00AC</name>
+      <resource href="U00AC.txt" />
+    </Item>
+    <Item>
+      <name>U00AD</name>
+      <resource href="U00AD.txt" />
+    </Item>
+    <Item>
+      <name>U00AE</name>
+      <resource href="U00AE.txt" />
+    </Item>
+    <Item>
+      <name>U00AF</name>
+      <resource href="U00AF.txt" />
+    </Item>
+    <Item>
+      <name>U00B0</name>
+      <resource href="U00B0.txt" />
+    </Item>
+    <Item>
+      <name>U00B1</name>
+      <resource href="U00B1.txt" />
+    </Item>
+    <Item>
+      <name>U00B2</name>
+      <resource href="U00B2.txt" />
+    </Item>
+    <Item>
+      <name>U00B3</name>
+      <resource href="U00B3.txt" />
+    </Item>
+    <Item>
+      <name>U00B4</name>
+      <resource href="U00B4.txt" />
+    </Item>
+    <Item>
+      <name>U00B5</name>
+      <resource href="U00B5.txt" />
+    </Item>
+    <Item>
+      <name>U00B6</name>
+      <resource href="U00B6.txt" />
+    </Item>
+    <Item>
+      <name>U00B7</name>
+      <resource href="U00B7.txt" />
+    </Item>
+    <Item>
+      <name>U00B8</name>
+      <resource href="U00B8.txt" />
+    </Item>
+    <Item>
+      <name>U00B9</name>
+      <resource href="U00B9.txt" />
+    </Item>
+    <Item>
+      <name>U00BA</name>
+      <resource href="U00BA.txt" />
+    </Item>
+    <Item>
+      <name>U00BB</name>
+      <resource href="U00BB.txt" />
+    </Item>
+    <Item>
+      <name>U00BC</name>
+      <resource href="U00BC.txt" />
+    </Item>
+    <Item>
+      <name>U00BD</name>
+      <resource href="U00BD.txt" />
+    </Item>
+    <Item>
+      <name>U00BE</name>
+      <resource href="U00BE.txt" />
+    </Item>
+    <Item>
+      <name>U00BF</name>
+      <resource href="U00BF.txt" />
+    </Item>
+    <Item>
+      <name>U00C0</name>
+      <resource href="U00C0.txt" />
+    </Item>
+    <Item>
+      <name>U00C1</name>
+      <resource href="U00C1.txt" />
+    </Item>
+    <Item>
+      <name>U00C2</name>
+      <resource href="U00C2.txt" />
+    </Item>
+    <Item>
+      <name>U00C3</name>
+      <resource href="U00C3.txt" />
+    </Item>
+    <Item>
+      <name>U00C4</name>
+      <resource href="U00C4.txt" />
+    </Item>
+    <Item>
+      <name>U00C5</name>
+      <resource href="U00C5.txt" />
+    </Item>
+    <Item>
+      <name>U00C6</name>
+      <resource href="U00C6.txt" />
+    </Item>
+    <Item>
+      <name>U00C7</name>
+      <resource href="U00C7.txt" />
+    </Item>
+    <Item>
+      <name>U00C8</name>
+      <resource href="U00C8.txt" />
+    </Item>
+    <Item>
+      <name>U00C9</name>
+      <resource href="U00C9.txt" />
+    </Item>
+    <Item>
+      <name>U00CA</name>
+      <resource href="U00CA.txt" />
+    </Item>
+    <Item>
+      <name>U00CB</name>
+      <resource href="U00CB.txt" />
+    </Item>
+    <Item>
+      <name>U00CC</name>
+      <resource href="U00CC.txt" />
+    </Item>
+    <Item>
+      <name>U00CD</name>
+      <resource href="U00CD.txt" />
+    </Item>
+    <Item>
+      <name>U00CE</name>
+      <resource href="U00CE.txt" />
+    </Item>
+    <Item>
+      <name>U00CF</name>
+      <resource href="U00CF.txt" />
+    </Item>
+    <Item>
+      <name>U00D0</name>
+      <resource href="U00D0.txt" />
+    </Item>
+    <Item>
+      <name>U00D1</name>
+      <resource href="U00D1.txt" />
+    </Item>
+    <Item>
+      <name>U00D2</name>
+      <resource href="U00D2.txt" />
+    </Item>
+    <Item>
+      <name>U00D3</name>
+      <resource href="U00D3.txt" />
+    </Item>
+    <Item>
+      <name>U00D4</name>
+      <resource href="U00D4.txt" />
+    </Item>
+    <Item>
+      <name>U00D5</name>
+      <resource href="U00D5.txt" />
+    </Item>
+    <Item>
+      <name>U00D6</name>
+      <resource href="U00D6.txt" />
+    </Item>
+    <Item>
+      <name>U00D7</name>
+      <resource href="U00D7.txt" />
+    </Item>
+    <Item>
+      <name>U00D8</name>
+      <resource href="U00D8.txt" />
+    </Item>
+    <Item>
+      <name>U00D9</name>
+      <resource href="U00D9.txt" />
+    </Item>
+    <Item>
+      <name>U00DA</name>
+      <resource href="U00DA.txt" />
+    </Item>
+    <Item>
+      <name>U00DB</name>
+      <resource href="U00DB.txt" />
+    </Item>
+    <Item>
+      <name>U00DC</name>
+      <resource href="U00DC.txt" />
+    </Item>
+    <Item>
+      <name>U00DD</name>
+      <resource href="U00DD.txt" />
+    </Item>
+    <Item>
+      <name>U00DE</name>
+      <resource href="U00DE.txt" />
+    </Item>
+    <Item>
+      <name>U00DF</name>
+      <resource href="U00DF.txt" />
+    </Item>
+    <Item>
+      <name>U00E0</name>
+      <resource href="U00E0.txt" />
+    </Item>
+    <Item>
+      <name>U00E1</name>
+      <resource href="U00E1.txt" />
+    </Item>
+    <Item>
+      <name>U00E2</name>
+      <resource href="U00E2.txt" />
+    </Item>
+    <Item>
+      <name>U00E3</name>
+      <resource href="U00E3.txt" />
+    </Item>
+    <Item>
+      <name>U00E4</name>
+      <resource href="U00E4.txt" />
+    </Item>
+    <Item>
+      <name>U00E5</name>
+      <resource href="U00E5.txt" />
+    </Item>
+    <Item>
+      <name>U00E6</name>
+      <resource href="U00E6.txt" />
+    </Item>
+    <Item>
+      <name>U00E7</name>
+      <resource href="U00E7.txt" />
+    </Item>
+    <Item>
+      <name>U00E8</name>
+      <resource href="U00E8.txt" />
+    </Item>
+    <Item>
+      <name>U00E9</name>
+      <resource href="U00E9.txt" />
+    </Item>
+    <Item>
+      <name>U00EA</name>
+      <resource href="U00EA.txt" />
+    </Item>
+    <Item>
+      <name>U00EB</name>
+      <resource href="U00EB.txt" />
+    </Item>
+    <Item>
+      <name>U00EC</name>
+      <resource href="U00EC.txt" />
+    </Item>
+    <Item>
+      <name>U00ED</name>
+      <resource href="U00ED.txt" />
+    </Item>
+    <Item>
+      <name>U00EE</name>
+      <resource href="U00EE.txt" />
+    </Item>
+    <Item>
+      <name>U00EF</name>
+      <resource href="U00EF.txt" />
+    </Item>
+    <Item>
+      <name>U00F0</name>
+      <resource href="U00F0.txt" />
+    </Item>
+    <Item>
+      <name>U00F1</name>
+      <resource href="U00F1.txt" />
+    </Item>
+    <Item>
+      <name>U00F2</name>
+      <resource href="U00F2.txt" />
+    </Item>
+    <Item>
+      <name>U00F3</name>
+      <resource href="U00F3.txt" />
+    </Item>
+    <Item>
+      <name>U00F4</name>
+      <resource href="U00F4.txt" />
+    </Item>
+    <Item>
+      <name>U00F5</name>
+      <resource href="U00F5.txt" />
+    </Item>
+    <Item>
+      <name>U00F6</name>
+      <resource href="U00F6.txt" />
+    </Item>
+    <Item>
+      <name>U00F7</name>
+      <resource href="U00F7.txt" />
+    </Item>
+    <Item>
+      <name>U00F8</name>
+      <resource href="U00F8.txt" />
+    </Item>
+    <Item>
+      <name>U00F9</name>
+      <resource href="U00F9.txt" />
+    </Item>
+    <Item>
+      <name>U00FA</name>
+      <resource href="U00FA.txt" />
+    </Item>
+    <Item>
+      <name>U00FB</name>
+      <resource href="U00FB.txt" />
+    </Item>
+    <Item>
+      <name>U00FC</name>
+      <resource href="U00FC.txt" />
+    </Item>
+    <Item>
+      <name>U00FD</name>
+      <resource href="U00FD.txt" />
+    </Item>
+    <Item>
+      <name>U00FE</name>
+      <resource href="U00FE.txt" />
+    </Item>
+    <Item>
+      <name>U00FF</name>
+      <resource href="U00FF.txt" />
+    </Item>
+    <Item>
+      <name>U0131</name>
+      <resource href="U0131.txt" />
+    </Item>
+    <Item>
+      <name>U0401</name>
+      <resource href="U0401.txt" />
+    </Item>
+    <Item>
+      <name>U0402</name>
+      <resource href="U0402.txt" />
+    </Item>
+    <Item>
+      <name>U0403</name>
+      <resource href="U0403.txt" />
+    </Item>
+    <Item>
+      <name>U0404</name>
+      <resource href="U0404.txt" />
+    </Item>
+    <Item>
+      <name>U0405</name>
+      <resource href="U0405.txt" />
+    </Item>
+    <Item>
+      <name>U0406</name>
+      <resource href="U0406.txt" />
+    </Item>
+    <Item>
+      <name>U0407</name>
+      <resource href="U0407.txt" />
+    </Item>
+    <Item>
+      <name>U0408</name>
+      <resource href="U0408.txt" />
+    </Item>
+    <Item>
+      <name>U0409</name>
+      <resource href="U0409.txt" />
+    </Item>
+    <Item>
+      <name>U040A</name>
+      <resource href="U040A.txt" />
+    </Item>
+    <Item>
+      <name>U040B</name>
+      <resource href="U040B.txt" />
+    </Item>
+    <Item>
+      <name>U040C</name>
+      <resource href="U040C.txt" />
+    </Item>
+    <Item>
+      <name>U040E</name>
+      <resource href="U040E.txt" />
+    </Item>
+    <Item>
+      <name>U040F</name>
+      <resource href="U040F.txt" />
+    </Item>
+    <Item>
+      <name>U0410</name>
+      <resource href="U0410.txt" />
+    </Item>
+    <Item>
+      <name>U0411</name>
+      <resource href="U0411.txt" />
+    </Item>
+    <Item>
+      <name>U0412</name>
+      <resource href="U0412.txt" />
+    </Item>
+    <Item>
+      <name>U0413</name>
+      <resource href="U0413.txt" />
+    </Item>
+    <Item>
+      <name>U0414</name>
+      <resource href="U0414.txt" />
+    </Item>
+    <Item>
+      <name>U0415</name>
+      <resource href="U0415.txt" />
+    </Item>
+    <Item>
+      <name>U0416</name>
+      <resource href="U0416.txt" />
+    </Item>
+    <Item>
+      <name>U0417</name>
+      <resource href="U0417.txt" />
+    </Item>
+    <Item>
+      <name>U0418</name>
+      <resource href="U0418.txt" />
+    </Item>
+    <Item>
+      <name>U0419</name>
+      <resource href="U0419.txt" />
+    </Item>
+    <Item>
+      <name>U041A</name>
+      <resource href="U041A.txt" />
+    </Item>
+    <Item>
+      <name>U041B</name>
+      <resource href="U041B.txt" />
+    </Item>
+    <Item>
+      <name>U041C</name>
+      <resource href="U041C.txt" />
+    </Item>
+    <Item>
+      <name>U041D</name>
+      <resource href="U041D.txt" />
+    </Item>
+    <Item>
+      <name>U041E</name>
+      <resource href="U041E.txt" />
+    </Item>
+    <Item>
+      <name>U041F</name>
+      <resource href="U041F.txt" />
+    </Item>
+    <Item>
+      <name>U0420</name>
+      <resource href="U0420.txt" />
+    </Item>
+    <Item>
+      <name>U0421</name>
+      <resource href="U0421.txt" />
+    </Item>
+    <Item>
+      <name>U0422</name>
+      <resource href="U0422.txt" />
+    </Item>
+    <Item>
+      <name>U0423</name>
+      <resource href="U0423.txt" />
+    </Item>
+    <Item>
+      <name>U0424</name>
+      <resource href="U0424.txt" />
+    </Item>
+    <Item>
+      <name>U0425</name>
+      <resource href="U0425.txt" />
+    </Item>
+    <Item>
+      <name>U0426</name>
+      <resource href="U0426.txt" />
+    </Item>
+    <Item>
+      <name>U0427</name>
+      <resource href="U0427.txt" />
+    </Item>
+    <Item>
+      <name>U0428</name>
+      <resource href="U0428.txt" />
+    </Item>
+    <Item>
+      <name>U0429</name>
+      <resource href="U0429.txt" />
+    </Item>
+    <Item>
+      <name>U042A</name>
+      <resource href="U042A.txt" />
+    </Item>
+    <Item>
+      <name>U042B</name>
+      <resource href="U042B.txt" />
+    </Item>
+    <Item>
+      <name>U042C</name>
+      <resource href="U042C.txt" />
+    </Item>
+    <Item>
+      <name>U042D</name>
+      <resource href="U042D.txt" />
+    </Item>
+    <Item>
+      <name>U042E</name>
+      <resource href="U042E.txt" />
+    </Item>
+    <Item>
+      <name>U042F</name>
+      <resource href="U042F.txt" />
+    </Item>
+    <Item>
+      <name>U0430</name>
+      <resource href="U0430.txt" />
+    </Item>
+    <Item>
+      <name>U0431</name>
+      <resource href="U0431.txt" />
+    </Item>
+    <Item>
+      <name>U0432</name>
+      <resource href="U0432.txt" />
+    </Item>
+    <Item>
+      <name>U0433</name>
+      <resource href="U0433.txt" />
+    </Item>
+    <Item>
+      <name>U0434</name>
+      <resource href="U0434.txt" />
+    </Item>
+    <Item>
+      <name>U0435</name>
+      <resource href="U0435.txt" />
+    </Item>
+    <Item>
+      <name>U0436</name>
+      <resource href="U0436.txt" />
+    </Item>
+    <Item>
+      <name>U0437</name>
+      <resource href="U0437.txt" />
+    </Item>
+    <Item>
+      <name>U0438</name>
+      <resource href="U0438.txt" />
+    </Item>
+    <Item>
+      <name>U0439</name>
+      <resource href="U0439.txt" />
+    </Item>
+    <Item>
+      <name>U043A</name>
+      <resource href="U043A.txt" />
+    </Item>
+    <Item>
+      <name>U043B</name>
+      <resource href="U043B.txt" />
+    </Item>
+    <Item>
+      <name>U043C</name>
+      <resource href="U043C.txt" />
+    </Item>
+    <Item>
+      <name>U043D</name>
+      <resource href="U043D.txt" />
+    </Item>
+    <Item>
+      <name>U043E</name>
+      <resource href="U043E.txt" />
+    </Item>
+    <Item>
+      <name>U043F</name>
+      <resource href="U043F.txt" />
+    </Item>
+    <Item>
+      <name>U0440</name>
+      <resource href="U0440.txt" />
+    </Item>
+    <Item>
+      <name>U0441</name>
+      <resource href="U0441.txt" />
+    </Item>
+    <Item>
+      <name>U0442</name>
+      <resource href="U0442.txt" />
+    </Item>
+    <Item>
+      <name>U0443</name>
+      <resource href="U0443.txt" />
+    </Item>
+    <Item>
+      <name>U0444</name>
+      <resource href="U0444.txt" />
+    </Item>
+    <Item>
+      <name>U0445</name>
+      <resource href="U0445.txt" />
+    </Item>
+    <Item>
+      <name>U0446</name>
+      <resource href="U0446.txt" />
+    </Item>
+    <Item>
+      <name>U0447</name>
+      <resource href="U0447.txt" />
+    </Item>
+    <Item>
+      <name>U0448</name>
+      <resource href="U0448.txt" />
+    </Item>
+    <Item>
+      <name>U0449</name>
+      <resource href="U0449.txt" />
+    </Item>
+    <Item>
+      <name>U044A</name>
+      <resource href="U044A.txt" />
+    </Item>
+    <Item>
+      <name>U044B</name>
+      <resource href="U044B.txt" />
+    </Item>
+    <Item>
+      <name>U044C</name>
+      <resource href="U044C.txt" />
+    </Item>
+    <Item>
+      <name>U044D</name>
+      <resource href="U044D.txt" />
+    </Item>
+    <Item>
+      <name>U044E</name>
+      <resource href="U044E.txt" />
+    </Item>
+    <Item>
+      <name>U044F</name>
+      <resource href="U044F.txt" />
+    </Item>
+    <Item>
+      <name>U0451</name>
+      <resource href="U0451.txt" />
+    </Item>
+    <Item>
+      <name>U0452</name>
+      <resource href="U0452.txt" />
+    </Item>
+    <Item>
+      <name>U0453</name>
+      <resource href="U0453.txt" />
+    </Item>
+    <Item>
+      <name>U0454</name>
+      <resource href="U0454.txt" />
+    </Item>
+    <Item>
+      <name>U0455</name>
+      <resource href="U0455.txt" />
+    </Item>
+    <Item>
+      <name>U0456</name>
+      <resource href="U0456.txt" />
+    </Item>
+    <Item>
+      <name>U0457</name>
+      <resource href="U0457.txt" />
+    </Item>
+    <Item>
+      <name>U0458</name>
+      <resource href="U0458.txt" />
+    </Item>
+    <Item>
+      <name>U0459</name>
+      <resource href="U0459.txt" />
+    </Item>
+    <Item>
+      <name>U045A</name>
+      <resource href="U045A.txt" />
+    </Item>
+    <Item>
+      <name>U045B</name>
+      <resource href="U045B.txt" />
+    </Item>
+    <Item>
+      <name>U045C</name>
+      <resource href="U045C.txt" />
+    </Item>
+    <Item>
+      <name>U045E</name>
+      <resource href="U045E.txt" />
+    </Item>
+    <Item>
+      <name>U045F</name>
+      <resource href="U045F.txt" />
+    </Item>
+    <Item>
+      <name>U0490</name>
+      <resource href="U0490.txt" />
+    </Item>
+    <Item>
+      <name>U0491</name>
+      <resource href="U0491.txt" />
+    </Item>
+    <Item>
+      <name>U2013</name>
+      <resource href="U2013.txt" />
+    </Item>
+    <Item>
+      <name>U2014</name>
+      <resource href="U2014.txt" />
+    </Item>
+    <Item>
+      <name>U2018</name>
+      <resource href="U2018.txt" />
+    </Item>
+    <Item>
+      <name>U2019</name>
+      <resource href="U2019.txt" />
+    </Item>
+    <Item>
+      <name>U201A</name>
+      <resource href="U201A.txt" />
+    </Item>
+    <Item>
+      <name>U201C</name>
+      <resource href="U201C.txt" />
+    </Item>
+    <Item>
+      <name>U201D</name>
+      <resource href="U201D.txt" />
+    </Item>
+    <Item>
+      <name>U201E</name>
+      <resource href="U201E.txt" />
+    </Item>
+    <Item>
+      <name>U2020</name>
+      <resource href="U2020.txt" />
+    </Item>
+    <Item>
+      <name>U2021</name>
+      <resource href="U2021.txt" />
+    </Item>
+    <Item>
+      <name>U2022</name>
+      <resource href="U2022.txt" />
+    </Item>
+    <Item>
+      <name>U2026</name>
+      <resource href="U2026.txt" />
+    </Item>
+    <Item>
+      <name>U2030</name>
+      <resource href="U2030.txt" />
+    </Item>
+    <Item>
+      <name>U2039</name>
+      <resource href="U2039.txt" />
+    </Item>
+    <Item>
+      <name>U203A</name>
+      <resource href="U203A.txt" />
+    </Item>
+    <Item>
+      <name>U20AC</name>
+      <resource href="U20AC.txt" />
+    </Item>
+    <Item>
+      <name>U2116</name>
+      <resource href="U2116.txt" />
+    </Item>
+    <Item>
+      <name>U2122</name>
+      <resource href="U2122.txt" />
+    </Item>
+    <Item>
+      <name>U2212</name>
+      <resource href="U2212.txt" />
+    </Item>
+  </items>
+</UIRelatedTexts>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel><Name>Header</Name><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>1000</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>35</Size></Y></Placement><BackLayer href="../Custom Assets/Global/Theme/UI/Window/Textures/TitleBarBack.(WidgetLayerTiledTexture).xdb"/><PickChildrenOnly>false</PickChildrenOnly></WidgetPanel>

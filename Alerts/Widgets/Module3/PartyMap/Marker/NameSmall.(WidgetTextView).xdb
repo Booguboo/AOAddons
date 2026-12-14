@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetTextView>
+	<Name>NameSmall</Name>
+	<Placement>
+		<X>
+			<Sizing>WIDGET_SIZING_INTERNAL</Sizing>
+			<Align>WIDGET_ALIGN_CENTER</Align>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>-13</Pos>
+			<Size>15</Size>
+		</Y>
+	</Placement>
+	<FormatFileRef href="NameSmall_format.txt" />
+	<TextStyle>
+		<multiline>false</multiline>
+		<Align>ALIGNY_BOTTOM</Align>
+		<ellipsis>false</ellipsis>
+	</TextStyle>
+	<TransparentInput>true</TransparentInput>
+	<maxWidth>140</maxWidth>
+	<fade>0.95</fade>
+</WidgetTextView>

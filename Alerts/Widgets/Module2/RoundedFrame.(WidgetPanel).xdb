@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetPanel><Name>MemorizerRoundedFrame</Name><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Size>32</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Size>32</Size></Y></Placement><BackLayer href="../../Custom Assets/Module2/Memorizer/RoundedFrame.(WidgetLayerTiledTexture).xdb" /><TransparentInput>true</TransparentInput><PickChildrenOnly>true</PickChildrenOnly></WidgetPanel>

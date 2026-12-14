@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel><Name>RoundedDarkPanel</Name><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Size>520</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Size>124</Size></Y></Placement><BackLayer href="../Custom Assets/Module999/Costumes/CostumeWindow.(WidgetLayerTiledTexture).xdb"/><TransparentInput>false</TransparentInput><PickChildrenOnly>true</PickChildrenOnly></WidgetPanel>

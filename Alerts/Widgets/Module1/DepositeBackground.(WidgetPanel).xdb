@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetPanel>
+	<Name>DepositeBackground</Name>
+	<Priority>100</Priority>
+	<BackLayer href="../../Custom Assets/Module1/CleanerTextures/DepositeBackground.(WidgetLayerTiledTexture).xdb" />
+	<Placement>
+		<X>
+			<Pos>-16</Pos>
+			<Size>16</Size>
+		</X>
+		<Y>
+			<Pos>-16</Pos>
+			<Size>16</Size>
+		</Y>
+	</Placement>
+	<Visible>false</Visible>
+</WidgetPanel>

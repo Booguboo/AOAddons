@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetTextView>
+	<Name>Stack</Name>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+			<HighPos>-2</HighPos>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+			<HighPos>-4</HighPos>
+		</Y>
+	</Placement>
+	<Visible>false</Visible>
+	<TransparentInput>true</TransparentInput>
+	<FormatFileRef href="Stack.txt" />
+</WidgetTextView>

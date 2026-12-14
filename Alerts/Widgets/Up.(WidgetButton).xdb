@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetButton><Name>Up</Name><Priority>53</Priority><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>12</Size></X><Y><Align>WIDGET_ALIGN_LOW</Align><Pos>0</Pos><Size>16</Size></Y></Placement><TransparentInput>false</TransparentInput><PickChildrenOnly>false</PickChildrenOnly><IgnoreDblClick>true</IgnoreDblClick><Variants><Item><StateNormal><LayerMain href="../Custom Assets/Global/Theme/UI/ScrollBar/Textures/DecButtonNormal.(WidgetLayerSimpleTexture).xdb"/></StateNormal></Item></Variants></WidgetButton>

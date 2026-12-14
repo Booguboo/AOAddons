@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetTextView><Name>TrackTime</Name><Priority>1</Priority>
+<Placement><X><Align>WIDGET_ALIGN_CENTER</Align><Sizing>WIDGET_SIZING_DEFAULT</Sizing><Pos>0</Pos><HighPos>0</HighPos><Size>48</Size></X>
+<Y><Align>WIDGET_ALIGN_CENTER</Align><Sizing>WIDGET_SIZING_DEFAULT</Sizing><Pos>0</Pos><HighPos>0</HighPos><Size>20</Size></Y></Placement>
+<Visible>true</Visible><Enabled>true</Enabled><TransparentInput>true</TransparentInput><FormatFileRef href="TrackTime.txt"/><TextValues/>
+<TextStyle><multiline>false</multiline><wrapText>false</wrapText><showClippedSymbol>true</showClippedSymbol><showClippedLine>true</showClippedLine><ellipsis>false</ellipsis><Align>ALIGNY_BOTTOM</Align></TextStyle>
+<minWidth>0</minWidth><maxWidth>0</maxWidth></WidgetTextView>

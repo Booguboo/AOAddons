@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<WidgetPanel>
+	<Name>MarkerAvatar</Name>
+	<Priority>11200</Priority>
+    <Children>
+        <Item href="MarkerIcon.(WidgetPanel).xdb" />
+    </Children>
+	<BackLayer href="../../../../Custom Assets/Module3/Pointer/Markers/MarkerAvatar.(WidgetLayerSimpleTexture).xdb"/>
+	<Placement>
+		<X>
+            <Align>WIDGET_ALIGN_LOW</Align>
+            <Pos>0</Pos>
+			<Size>32</Size>
+		</X>
+		<Y>
+            <Align>WIDGET_ALIGN_HIGH</Align>
+            <HighPos>0</HighPos>
+			<Size>32</Size>
+		</Y>
+	</Placement>
+	<TransparentInput>true</TransparentInput>
+</WidgetPanel>

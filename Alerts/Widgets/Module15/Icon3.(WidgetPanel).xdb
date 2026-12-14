@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetPanel>
+  <Name>Icon3</Name>
+  <Priority>7</Priority>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>64</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>64</Size>
+    </Y>
+  </Placement>
+  <Visible>true</Visible>
+  <TransparentInput>true</TransparentInput>
+  <PickChildrenOnly>true</PickChildrenOnly>
+  <clipContent>true</clipContent>
+  <textureMask href="../../Custom Assets/Module15/Textures/Shape3.(UISingleTexture).xdb#xpointer(/UISingleTexture)" />
+  <Children>
+    <Item href="Artwork.(WidgetPanel).xdb" />
+  </Children>
+</WidgetPanel>

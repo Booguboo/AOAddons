@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel><Name>AlertRow</Name><Children><Item href="Icon.(WidgetPanel).xdb"/><Item href="AlertText.(WidgetTextView).xdb"/></Children><Placement><sizingWidgets><Item href="AlertText.(WidgetTextView).xdb"/></sizingWidgets><X><Align>WIDGET_ALIGN_CENTER</Align><Sizing>WIDGET_SIZING_CHILDREN</Sizing></X><Y><Size>36</Size></Y></Placement><TransparentInput>true</TransparentInput></WidgetPanel>

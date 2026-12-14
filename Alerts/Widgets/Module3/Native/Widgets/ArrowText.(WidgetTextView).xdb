@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetTextView>
+	<Name>ArrowText</Name>
+	<Priority>1</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_CENTER</Align>
+			<Pos>0</Pos>
+			<Size>100</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_CENTER</Align>
+			<Pos>0</Pos>
+			<Size>100</Size>
+		</Y>
+	</Placement>
+	<TransparentInput>true</TransparentInput>
+	<PickChildrenOnly>true</PickChildrenOnly>
+	<FormatFileRef href="ArrowText.txt" />
+</WidgetTextView>

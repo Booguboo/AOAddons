@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetPanel>
+  <Name>FrameAlert</Name>
+  <Priority>26</Priority>
+  <BackLayer href="../../Custom Assets/Module14/Native/Widgets/UnitBar/Textures/Simple.(WidgetLayerSimpleTexture).xdb" />
+  <Placement>
+    <X><Align>WIDGET_ALIGN_BOTH</Align></X>
+    <Y><Align>WIDGET_ALIGN_BOTH</Align></Y>
+  </Placement>
+  <Visible>false</Visible>
+  <TransparentInput>true</TransparentInput>
+</WidgetPanel>

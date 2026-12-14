@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<UIRelatedTextures>
+	<Items>
+        <Item><name>BARD</name><textureItem href="../../../Custom Assets/Module3/PartyMap/Classes/Bard.(UITextureElement).xdb" /></Item>
+        <Item><name>DRUID</name><textureItem href="../../../Custom Assets/Module3/PartyMap/Classes/Druid.(UITextureElement).xdb" /></Item>
+        <Item><name>ENGINEER</name><textureItem href="../../../Custom Assets/Module3/PartyMap/Classes/Engineer.(UITextureElement).xdb" /></Item>
+        <Item><name>MAGE</name><textureItem href="../../../Custom Assets/Module3/PartyMap/Classes/Mage.(UITextureElement).xdb" /></Item>
+        <Item><name>NECROMANCER</name><textureItem href="../../../Custom Assets/Module3/PartyMap/Classes/Necromancer.(UITextureElement).xdb" /></Item>
+        <Item><name>PALADIN</name><textureItem href="../../../Custom Assets/Module3/PartyMap/Classes/Paladin.(UITextureElement).xdb" /></Item>
+        <Item><name>PRIEST</name><textureItem href="../../../Custom Assets/Module3/PartyMap/Classes/Priest.(UITextureElement).xdb" /></Item>
+        <Item><name>PSIONIC</name><textureItem href="../../../Custom Assets/Module3/PartyMap/Classes/Psionic.(UITextureElement).xdb" /></Item>
+        <Item><name>STALKER</name><textureItem href="../../../Custom Assets/Module3/PartyMap/Classes/Stalker.(UITextureElement).xdb" /></Item>
+        <Item><name>WARRIOR</name><textureItem href="../../../Custom Assets/Module3/PartyMap/Classes/Warrior.(UITextureElement).xdb" /></Item>
+        <Item><name>WARLOCK</name><textureItem href="../../../Custom Assets/Module3/PartyMap/Classes/Warlock.(UITextureElement).xdb" /></Item>
+        <Item><name>MOB</name><textureItem href="../../../Custom Assets/Module3/PartyMap/Classes/Silver.(UITextureElement).xdb" /></Item>
+	<Item><name>0</name><textureItem href="../../../Custom Assets/Module3/Pointer/Monsters/gray.(UITextureElement).xdb" /></Item>
+        <Item><name>1</name><textureItem href="../../../Custom Assets/Module3/Pointer/Monsters/silver.(UITextureElement).xdb" /></Item>
+        <Item><name>2</name><textureItem href="../../../Custom Assets/Module3/Pointer/Monsters/gold.(UITextureElement).xdb" /></Item>
+        <Item><name>3</name><textureItem href="../../../Custom Assets/Module3/Pointer/Monsters/copper.(UITextureElement).xdb" /></Item>
+        <Item><name>4</name><textureItem href="../../../Custom Assets/Module3/Pointer/Monsters/red.(UITextureElement).xdb" /></Item>
+        <Item><name>5</name><textureItem href="../../../Custom Assets/Module3/Pointer/Monsters/red.(UITextureElement).xdb" /></Item>
+        <Item><name>6</name><textureItem href="../../../Custom Assets/Module3/Pointer/Monsters/silver.(UITextureElement).xdb" /></Item>
+        <Item><name>7</name><textureItem href="../../../Custom Assets/Module3/Pointer/Monsters/critter.(UITextureElement).xdb" /></Item>
+	</Items>
+</UIRelatedTextures>

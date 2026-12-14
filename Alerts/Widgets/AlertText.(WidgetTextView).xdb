@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetTextView><Name>Text</Name><FormatFileRef href="AlertText.txt"/><Placement><X><Align>WIDGET_ALIGN_LOW</Align><Sizing>WIDGET_SIZING_INTERNAL</Sizing></X><Y><Align>WIDGET_ALIGN_BOTH</Align></Y></Placement><TransparentInput>true</TransparentInput></WidgetTextView>

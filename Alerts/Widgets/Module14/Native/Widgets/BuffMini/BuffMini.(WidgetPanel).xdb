@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WidgetPanel>
+	<Name>BuffMini</Name>
+	<Children>
+		<Item href="Blink.(WidgetPanel).xdb" />
+		<Item href="Time.(WidgetTextView).xdb" />
+		<Item href="Stack.(WidgetTextView).xdb" />
+	</Children>
+	<BackLayer href="../../../../../Custom Assets/Module14/Native/Widgets/Textures/Empty.(WidgetLayerSimpleTexture).xdb" />
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_HIGH</Align>
+			<Pos>0</Pos>
+			<Size>18</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_HIGH</Align>
+			<Pos>0</Pos>
+			<Size>18</Size>
+		</Y>
+	</Placement>
+	<Visible>false</Visible>
+	<TransparentInput>true</TransparentInput>
+	<clipContent>false</clipContent>
+</WidgetPanel>

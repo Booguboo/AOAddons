@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets><items><Item><name>Panel</name><widget href="Panel.(WidgetPanel).xdb"/></Item><Item><name>Header</name><widget href="Header.(WidgetPanel).xdb"/></Item><Item><name>Row</name><widget href="Row.(WidgetButton).xdb"/></Item><Item><name>Name</name><widget href="Name.(WidgetTextView).xdb"/></Item><Item><name>Count</name><widget href="Count.(WidgetTextView).xdb"/></Item><Item><name>Timer</name><widget href="Timer.(WidgetTextView).xdb"/></Item></items></UIRelatedWidgets>

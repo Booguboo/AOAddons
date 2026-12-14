@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedTextures>
+  <Items>
+    <Item><name>Exo</name><textureItem href="../../Custom Assets/Module1/MountTextures/MountExoPlateFrame.(UISingleTexture).xdb"/></Item>
+    <Item><name>Mount</name><textureItem href="../../Custom Assets/Module1/MountTextures/MountPlateFrame.(UISingleTexture).xdb"/></Item>
+  </Items>
+</UIRelatedTextures>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UIRelatedTextures>
+	<Items>
+		<Item>
+			<name>Empty</name>
+			<textureItem href="../../../Custom Assets/Module1/CleanerTextures/Empty.(UISingleTexture).xdb" />
+		</Item>
+		<Item>
+			<name>ShelfFrame</name>
+			<textureItem href="../../../Custom Assets/Module1/CleanerTextures/ShelfFrame.(UISingleTexture).xdb" />
+		</Item>
+		<Item>
+			<name>Solid</name>
+			<textureItem href="../../../Custom Assets/Module1/CleanerTextures/Solid.(UISingleTexture).xdb" />
+		</Item>
+		<Item>
+			<name>SlotCooldown</name>
+			<textureItem href="../../../Custom Assets/Module1/CleanerTextures/SlotCooldown.(UISingleTexture).xdb" />
+		</Item>
+		<Item>
+			<name>SlotQualityDown</name>
+			<textureItem href="../../../Custom Assets/Module1/CleanerTextures/SlotQualityDown.(UISingleTexture).xdb" />
+		</Item>
+		<Item>
+			<name>SlotQualityUp</name>
+			<textureItem href="../../../Custom Assets/Module1/CleanerTextures/SlotQualityUp.(UISingleTexture).xdb" />
+		</Item>
+		<Item>
+			<name>SlotBlink</name>
+			<textureItem href="../../../Custom Assets/Module1/CleanerTextures/SlotBlink.(UISingleTexture).xdb" />
+		</Item>
+	</Items>
+</UIRelatedTextures>
