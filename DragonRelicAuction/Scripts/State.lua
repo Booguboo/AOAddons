@@ -9,8 +9,10 @@ local State = {
 	lastAuctionVisible = false,
 
 	running = false,
-	phase = "", -- "scan" or "create"
+	phase = "", -- "scan", "create" or "refresh"
 	labelResetTicks = 0,
+	refreshStartedMs = 0,
+	refreshWaitLogged = false,
 
 	relics = {},
 	priceCache = {},
@@ -48,6 +50,8 @@ function State.ResetRun()
 	State.createdCount = 0
 	State.failedCount = 0
 	State.skippedCount = 0
+	State.refreshStartedMs = 0
+	State.refreshWaitLogged = false
 end
 
 DRA.State = State
