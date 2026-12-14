@@ -25,6 +25,35 @@ local function BuildPostQueue()
 	State.skippedCount = State.skippedCount + skipped
 end
 
+local function CaptureInteractor()
+	local info = avatar.GetInteractorInfo and avatar.GetInteractorInfo() or nil
+	if info and info.interactorId then
+		State.interactorId = info.interactorId
+		return info.interactorId
+	end
+	local target = avatar.GetTarget and avatar.GetTarget() or nil
+	if target and object.GetInteractorInfo then
+		local tinfo = object.GetInteractorInfo(target)
+		if tinfo and tinfo.interactorId then
+			State.interactorId = tinfo.interactorId
+			return tinfo.interactorId
+		end
+	end
+	return State.interactorId
+end
+
+local function ReopenAuction()
+	local unitId = CaptureInteractor()
+	if not unitId then
+		Log("DRA: cannot reopen auction: NPC interactor not found")
+		return
+	end
+	Log("DRA: closing and reopening auction interactor=" .. tostring(unitId))
+	if auction.Close then pcall(auction.Close) end
+	if avatar.StopInteract then avatar.StopInteract() end
+	if avatar.StartInteract then avatar.StartInteract(unitId) end
+end
+
 local function FinishRun()
 	State.running = false
 	State.lastFinishMs = Utils.NowMs()
@@ -43,6 +72,7 @@ local function FinishRun()
 
 	Log("DRA: finish created=" .. tostring(State.createdCount) .. " failed=" .. tostring(State.failedCount) .. " skipped=" .. tostring(State.skippedCount))
 	UI.SetButtonLabel(Config.DEFAULT_LABEL)
+	ReopenAuction()
 end
 
 local function TrySendFinalRefresh()
@@ -260,6 +290,7 @@ local function StartRun()
 	Log("DRA: StartRun")
 	State.priceCache = {}
 	State.ResetRun()
+	CaptureInteractor()
 
 	Log("DRA: STAGE 1 collect dragon relics in bag")
 	State.relics = Relics.Collect()

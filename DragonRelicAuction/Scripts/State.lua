@@ -7,6 +7,7 @@ local State = {
 	button = nil,
 	auctionMain = nil,
 	lastAuctionVisible = false,
+	interactorId = nil,
 
 	running = false,
 	phase = "", -- "scan", "create" or "refresh"
