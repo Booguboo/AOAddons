@@ -27,6 +27,7 @@ end
 
 local function FinishRun()
 	State.running = false
+	State.lastFinishMs = Utils.NowMs()
 	State.phase = ""
 	State.waitingSearch = false
 	State.searchSent = false
@@ -35,11 +36,38 @@ local function FinishRun()
 	State.pendingCreate = false
 	State.currentPost = nil
 	State.refreshStartedMs = 0
+	State.refreshSent = false
+	State.refreshRequestedMs = 0
 	State.refreshWaitLogged = false
 	UI.SetButtonEnabled(true)
 
 	Log("DRA: finish created=" .. tostring(State.createdCount) .. " failed=" .. tostring(State.failedCount) .. " skipped=" .. tostring(State.skippedCount))
 	UI.SetButtonLabel(Config.DEFAULT_LABEL)
+end
+
+local function TrySendFinalRefresh()
+	if not State.running or State.phase ~= "refresh" or State.refreshSent then return false end
+	if (auction.IsSearchInProgress and auction.IsSearchInProgress())
+		or (auction.IsCreationInProgress and auction.IsCreationInProgress()) then
+		return false
+	end
+	State.refreshSent = true
+	State.refreshRequestedMs = Utils.NowMs()
+	Log("DRA: refreshing auction to finish")
+	auction.Search({}, AUCTION_ORDERFIELD_NONE, true, 1)
+	return true
+end
+
+local function BeginFinalRefresh()
+	State.phase = "refresh"
+	State.refreshStartedMs = Utils.NowMs()
+	State.refreshSent = false
+	State.refreshRequestedMs = 0
+	State.refreshWaitLogged = false
+	Log("DRA: waiting for auction refresh search to finish")
+	if not TrySendFinalRefresh() then
+		Log("DRA: auction is busy, final refresh will be sent when it stops")
+	end
 end
 
 local function StartNextCreate()
@@ -53,13 +81,10 @@ local function StartNextCreate()
 		State.postIndex = State.postIndex + 1
 		local it = State.postQueue[State.postIndex]
 		if not it then
-			-- The built-in auction UI refreshes its list with a new search after
-			-- creations. Wait for that search to finish so the auction is not
-			-- left searching after the addon completes.
-			State.phase = "refresh"
-			State.refreshStartedMs = Utils.NowMs()
-			State.refreshWaitLogged = false
-			Log("DRA: waiting for auction refresh search to finish")
+			-- The built-in auction UI starts its own refresh search after each
+			-- creation. Send a final refresh ourselves and wait for it to finish
+			-- so the auction window is not left in the searching state.
+			BeginFinalRefresh()
 			return
 		end
 		if auction.CanCreateForItem and not auction.CanCreateForItem(it.itemId) then
@@ -103,14 +128,31 @@ local function StartNextScan()
 end
 
 local function OnAuctionSearchResult(params)
-	if not State.running then return end
+	if not State.running then
+		local now = Utils.NowMs()
+		if now > 0 and State.lastFinishMs > 0 and (now - State.lastFinishMs) <= 5000 then
+			local sysResult = params and params.sysResult and Utils.ToStr(params.sysResult) or ""
+			local inProgress = auction.IsSearchInProgress and auction.IsSearchInProgress() or false
+			Log("DRA: late search result sysResult=[" .. sysResult .. "] inProgress=" .. tostring(inProgress))
+		end
+		return
+	end
 	if State.phase == "refresh" then
 		if auction.IsSearchInProgress and auction.IsSearchInProgress() then
 			return
 		end
 		local now = Utils.NowMs()
-		local started = State.refreshStartedMs or 0
-		if now > 0 and started > 0 and (now - started) < Config.SEARCH_RESULT_MIN_DELAY_MS then
+		if not State.refreshSent then
+			local started = State.refreshStartedMs or 0
+			if now > 0 and started > 0 and (now - started) < Config.SEARCH_RESULT_MIN_DELAY_MS then
+				return
+			end
+			Log("DRA: previous refresh search finished")
+			TrySendFinalRefresh()
+			return
+		end
+		local sentAt = State.refreshRequestedMs or 0
+		if now > 0 and sentAt > 0 and (now - sentAt) < Config.SEARCH_RESULT_MIN_DELAY_MS then
 			return
 		end
 		Log("DRA: auction refresh search finished")
@@ -252,12 +294,20 @@ local function OnSecondTimer()
 		if State.phase == "refresh" then
 			local searchBusy = auction.IsSearchInProgress and auction.IsSearchInProgress() or false
 			local creationBusy = auction.IsCreationInProgress and auction.IsCreationInProgress() or false
-			if not searchBusy and not creationBusy then
-				Log("DRA: auction refresh search stopped")
-				FinishRun()
-			elseif not State.refreshWaitLogged then
-				State.refreshWaitLogged = true
-				Log("DRA: auction refresh still in progress, waiting")
+			if not State.refreshSent then
+				if not searchBusy and not creationBusy then
+					TrySendFinalRefresh()
+				elseif not State.refreshWaitLogged then
+					State.refreshWaitLogged = true
+					Log("DRA: auction refresh still in progress, waiting")
+				end
+			elseif not searchBusy and not creationBusy then
+				local now = Utils.NowMs()
+				local sentAt = State.refreshRequestedMs or 0
+				if now == 0 or sentAt == 0 or (now - sentAt) >= Config.SEARCH_RESULT_MIN_DELAY_MS then
+					Log("DRA: auction refresh search stopped")
+					FinishRun()
+				end
 			end
 		elseif State.phase == "scan" and State.waitingSearch and State.currentSearch then
 			if not State.searchSent then
