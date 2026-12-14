@@ -8,6 +8,8 @@ local State = {
 	auctionMain = nil,
 	lastAuctionVisible = false,
 	interactorId = nil,
+	reopeningAuction = false,
+	reopenRequestedMs = 0,
 
 	running = false,
 	phase = "", -- "scan", "create" or "refresh"

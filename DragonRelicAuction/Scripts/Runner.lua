@@ -48,10 +48,46 @@ local function ReopenAuction()
 		Log("DRA: cannot reopen auction: NPC interactor not found")
 		return
 	end
+	State.reopeningAuction = true
+	State.reopenRequestedMs = Utils.NowMs()
 	Log("DRA: closing and reopening auction interactor=" .. tostring(unitId))
 	if auction.Close then pcall(auction.Close) end
 	if avatar.StopInteract then avatar.StopInteract() end
 	if avatar.StartInteract then avatar.StartInteract(unitId) end
+end
+
+local function OnTalkStarted()
+	if not State.reopeningAuction then return end
+	Log("DRA: reopened dialog started, requesting interactions")
+	if avatar.RequestInteractions then avatar.RequestInteractions() end
+end
+
+local function OnInteractionStarted()
+	if not State.reopeningAuction then return end
+	local info = avatar.GetInteractorInfo and avatar.GetInteractorInfo() or nil
+	local unitId = info and info.interactorId or nil
+	if State.interactorId and unitId and unitId ~= State.interactorId then return end
+	State.reopeningAuction = false
+
+	local cues = avatar.GetInteractorNextCues and avatar.GetInteractorNextCues() or nil
+	local index, cue = nil, nil
+	if cues then
+		if cues[0] then
+			index, cue = 0, cues[0]
+		else
+			for i, c in pairs(cues) do
+				index, cue = i, c
+				break
+			end
+		end
+	end
+	if index == nil then
+		Log("DRA: auction dialog has no cues to select")
+		return
+	end
+	local name = cue and cue.name and Utils.ToStr(cue.name) or ""
+	Log("DRA: selecting dialog cue index=" .. tostring(index) .. " name=[" .. name .. "]")
+	avatar.SelectInteractorCue(index)
 end
 
 local function FinishRun()
@@ -321,6 +357,13 @@ local function OnButtonPressed()
 end
 
 local function OnSecondTimer()
+	if State.reopeningAuction then
+		local now = Utils.NowMs()
+		if now > 0 and State.reopenRequestedMs > 0 and (now - State.reopenRequestedMs) > 5000 then
+			State.reopeningAuction = false
+			Log("DRA: auction reopen interaction timed out")
+		end
+	end
 	if State.running then
 		if State.phase == "refresh" then
 			local searchBusy = auction.IsSearchInProgress and auction.IsSearchInProgress() or false
@@ -386,6 +429,8 @@ end
 Runner.OnButtonPressed = OnButtonPressed
 Runner.OnAuctionSearchResult = OnAuctionSearchResult
 Runner.OnAuctionCreationResult = OnAuctionCreationResult
+Runner.OnTalkStarted = OnTalkStarted
+Runner.OnInteractionStarted = OnInteractionStarted
 Runner.OnSecondTimer = OnSecondTimer
 
 DRA.Runner = Runner
