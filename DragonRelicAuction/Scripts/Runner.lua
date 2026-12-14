@@ -75,9 +75,12 @@ TrySelectAuctionCue = function()
 	local unitId = info and info.interactorId or nil
 	if State.interactorId and unitId and unitId ~= State.interactorId then return false end
 
-	local cues = avatar.GetInteractorNextCues and avatar.GetInteractorNextCues() or nil
+	local ok, cues = pcall(function()
+		return avatar.GetInteractorNextCues and avatar.GetInteractorNextCues() or nil
+	end)
+	if not ok then cues = nil end
 	local index, cue = nil, nil
-	if cues then
+	if type(cues) == "table" then
 		if cues[0] then
 			index, cue = 0, cues[0]
 		else
@@ -88,7 +91,11 @@ TrySelectAuctionCue = function()
 		end
 	end
 	if index == nil then
-		Log("DRA: dialog cues not ready yet, retry=" .. tostring(State.reopenCueAttempts))
+		local okCue, currentCue = pcall(function()
+			return avatar.GetInteractorCue and avatar.GetInteractorCue() or nil
+		end)
+		local cueName = okCue and currentCue and currentCue.name and Utils.ToStr(currentCue.name) or ""
+		Log("DRA: dialog cues not ready yet, retry=" .. tostring(State.reopenCueAttempts) .. " interactor=" .. tostring(unitId) .. " cue=[" .. cueName .. "]")
 		return false
 	end
 	ClearReopenState()
@@ -121,8 +128,7 @@ end
 
 local function OnTalkStarted()
 	if not State.reopeningAuction then return end
-	Log("DRA: reopened dialog started, requesting interactions")
-	if avatar.RequestInteractions then avatar.RequestInteractions() end
+	Log("DRA: reopened dialog started")
 	ScheduleCueRetry(150)
 end
 
@@ -268,7 +274,10 @@ local function OnAuctionSearchResult(params)
 		local now = Utils.NowMs()
 		if now > 0 and State.lastFinishMs > 0 and (now - State.lastFinishMs) <= 5000 then
 			local sysResult = params and params.sysResult and Utils.ToStr(params.sysResult) or ""
-			local inProgress = auction.IsSearchInProgress and auction.IsSearchInProgress() or false
+			local ok, inProgress = pcall(function()
+				return auction.IsSearchInProgress and auction.IsSearchInProgress() or false
+			end)
+			if not ok then inProgress = false end
 			Log("DRA: late search result sysResult=[" .. sysResult .. "] inProgress=" .. tostring(inProgress))
 		end
 		return
