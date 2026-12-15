@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIAddon>
+	<Name>BossMarkers</Name>
+	<AutoStart>true</AutoStart>
+	<ScriptFileRefs>
+		<Item href="Scripts/Main.lua" />
+	</ScriptFileRefs>
+	<Form href="Widgets/MainForm.(WidgetForm).xdb" />
+	<localizedNameFileRef href="name.txt" />
+	<localizedDescFileRef href="desc.txt" />
+	<userAddonInfo>
+		<name href="name.txt" />
+		<description href="desc.txt" />
+		<author>boogu</author>
+		<version>1.0.0</version>
+		<apiVersion>18000000</apiVersion>
+		<buildTime>0</buildTime>
+		<useCommonScripts>false</useCommonScripts>
+	</userAddonInfo>
+</UIAddon>
