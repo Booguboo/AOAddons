@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedTexts>
+  <items>
+    <Item><name>BossName</name><resource href="BossName.txt" /></Item>
+    <Item><name>SoulSpell</name><resource href="SoulSpell.txt" /></Item>
+    <Item><name>WeeperName</name><resource href="WeeperName.txt" /></Item>
+    <Item><name>WeeperSpell</name><resource href="WeeperSpell.txt" /></Item>
+    <Item><name>SinnerName</name><resource href="SinnerName.txt" /></Item>
+    <Item><name>SinnerSpell</name><resource href="SinnerSpell.txt" /></Item>
+    <Item><name>AspectBuff</name><resource href="AspectBuff.txt" /></Item>
+    <Item><name>Count3</name><resource href="Count3.txt" /></Item>
+    <Item><name>Count2</name><resource href="Count2.txt" /></Item>
+    <Item><name>Count1</name><resource href="Count1.txt" /></Item>
+    <Item><name>Def</name><resource href="Def.txt" /></Item>
+    <Item><name>Kick</name><resource href="Kick.txt" /></Item>
+    <Item><name>MsgOn</name><resource href="MsgOn.txt" /></Item>
+    <Item><name>MsgOff</name><resource href="MsgOff.txt" /></Item>
+    <Item><name>MsgDebugOn</name><resource href="MsgDebugOn.txt" /></Item>
+    <Item><name>MsgDebugOff</name><resource href="MsgDebugOff.txt" /></Item>
+    <Item><name>MsgTest</name><resource href="MsgTest.txt" /></Item>
+    <Item><name>MsgReset</name><resource href="MsgReset.txt" /></Item>
+    <Item><name>MsgDisabled</name><resource href="MsgDisabled.txt" /></Item>
+    <Item><name>MsgHelp</name><resource href="MsgHelp.txt" /></Item>
+  </items>
+</UIRelatedTexts>
