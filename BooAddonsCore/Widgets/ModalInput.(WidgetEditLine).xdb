@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetEditLine>
+  <Name>ModalInput</Name>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>300</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>40</Size>
+    </Y>
+  </Placement>
+  <Visible>true</Visible>
+  <Enabled>true</Enabled>
+  <TransparentInput>false</TransparentInput>
+  <PickChildrenOnly>false</PickChildrenOnly>
+  <BackLayer href="../Assets/UI/TextBox/Textures/TextBoxNormal.(WidgetLayerTiledTexture).xdb" />
+  <Cursor1Layer href="../Assets/UI/EditLine/Cursor1.(WidgetLayerSimpleTexture).xdb" />
+  <Cursor2Layer href="../Assets/UI/EditLine/Cursor2.(WidgetLayerSimpleTexture).xdb" />
+  <CursorWidth>1</CursorWidth>
+  <CursorChangeTimeMs>500</CursorChangeTimeMs>
+  <selectionLayer href="../Assets/UI/EditLine/Selection.(WidgetLayerSimpleTexture).xdb" />
+  <maxSymbolsCount>240</maxSymbolsCount>
+  <globalClassName>BooCoreTextGlobal</globalClassName>
+  <selectionClassName>BooCoreTextSelection</selectionClassName>
+  <ReactionChanged>boo_input_changed</ReactionChanged>
+  <ReactionEnter>boo_input_enter</ReactionEnter>
+  <ReactionEsc>boo_input_esc</ReactionEsc>
+  <reactionFocusChanged>boo_input_focus</reactionFocusChanged>
+  <TextStyle>
+    <Align>ALIGNY_MIDDLE</Align>
+  </TextStyle>
+</WidgetEditLine>

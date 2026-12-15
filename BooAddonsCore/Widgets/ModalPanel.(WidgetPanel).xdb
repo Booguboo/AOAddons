@@ -15,5 +15,5 @@
   </Placement>
   <BackLayer href="../Assets/UI/Window/Textures/WindowBack.(WidgetLayerTiledTexture).xdb" />
   <TransparentInput>false</TransparentInput>
-  <PickChildrenOnly>false</PickChildrenOnly>
+  <PickChildrenOnly>true</PickChildrenOnly>
 </WidgetPanel>
