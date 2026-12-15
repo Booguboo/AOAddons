@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetScrollableContainer>
+  <Name>Scroll</Name>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>300</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>200</Size>
+    </Y>
+  </Placement>
+  <TransparentInput>false</TransparentInput>
+  <PickChildrenOnly>false</PickChildrenOnly>
+  <border href="Scroll/Border.(WidgetPanel).xdb" />
+  <scrollBar href="Scroll/ScrollBar.(WidgetGlideScrollBar).xdb" />
+  <widgetsArrangement>WIDGETS_ARRANGEMENT_T2B</widgetsArrangement>
+  <elementsInterval>2</elementsInterval>
+</WidgetScrollableContainer>

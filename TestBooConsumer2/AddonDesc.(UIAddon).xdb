@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIAddon>
+  <Name>TestBooConsumer2</Name>
+  <AutoStart>true</AutoStart>
+  <localizedNameFileRef href="name.txt" />
+  <localizedDescFileRef href="desc.txt" />
+  <Form href="Widgets/MainForm.(WidgetForm).xdb" />
+  <ScriptFileRefs>
+    <Item href="/Mods/Addons/BooAddonsCore/Lib/Core.lua" />
+    <Item href="Scripts/Main.lua" />
+  </ScriptFileRefs>
+  <widgetGroups>
+    <Item>
+      <groupName>BooCoreWidgets</groupName>
+      <widgets href="/Mods/Addons/BooAddonsCore/Widgets/Templates.(UIRelatedWidgets).xdb" />
+    </Item>
+  </widgetGroups>
+  <userAddonInfo>
+    <name href="name.txt" />
+    <description href="desc.txt" />
+    <author>boogu</author>
+    <version>0.1.0</version>
+    <apiVersion>18000000</apiVersion>
+    <buildTime>0</buildTime>
+    <useCommonScripts>false</useCommonScripts>
+  </userAddonInfo>
+</UIAddon>

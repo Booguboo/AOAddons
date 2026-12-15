@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIAddon>
+  <Name>TestBooConsumer</Name>
+  <AutoStart>true</AutoStart>
+  <localizedNameFileRef href="name.txt" />
+  <localizedDescFileRef href="desc.txt" />
+  <Form href="Widgets/MainForm.(WidgetForm).xdb" />
+  <ScriptFileRefs>
+    <Item href="/Mods/Addons/BooAddonsCore/Lib/Core.lua" />
+    <Item href="Scripts/Main.lua" />
+  </ScriptFileRefs>
+  <widgetGroups>
+    <Item>
+      <groupName>BooCoreWidgets</groupName>
+      <widgets href="/Mods/Addons/BooAddonsCore/Widgets/Templates.(UIRelatedWidgets).xdb" />
+    </Item>
+  </widgetGroups>
+  <texturesGroups>
+    <Item>
+      <groupName>BooCoreTextures</groupName>
+      <textures href="/Mods/Addons/BooAddonsCore/Textures/Icons.(UIRelatedTextures).xdb" />
+    </Item>
+  </texturesGroups>
+  <textsGroups>
+    <Item>
+      <groupName>BooCoreTexts</groupName>
+      <texts href="/Mods/Addons/BooAddonsCore/Texts/Common.(UIRelatedTexts).xdb" />
+    </Item>
+  </textsGroups>
+  <soundsGroups>
+    <Item>
+      <groupName>BooCoreSounds</groupName>
+      <sounds href="/Mods/Addons/BooAddonsCore/Sounds/Sounds.(UIRelatedSounds).xdb" />
+    </Item>
+  </soundsGroups>
+  <userAddonInfo>
+    <name href="name.txt" />
+    <description href="desc.txt" />
+    <author>boogu</author>
+    <version>0.1.0</version>
+    <apiVersion>18000000</apiVersion>
+    <buildTime>0</buildTime>
+    <useCommonScripts>false</useCommonScripts>
+  </userAddonInfo>
+</UIAddon>

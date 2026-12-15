@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Name>Chevron</Name>
+	<Placement>
+		<X>
+			<Pos>18</Pos>
+			<Size>12</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_CENTER</Align>
+			<Size>12</Size>
+		</Y>
+	</Placement>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<Variants>
+		<Item>
+			<StateNormal>
+				<LayerMain href="Textures/ChevronRightNormal.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<Reaction>item_expand</Reaction>
+		</Item>
+		<Item>
+			<StateNormal>
+				<LayerMain href="Textures/ChevronDownNormal.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<Reaction>item_expand</Reaction>
+		</Item>
+	</Variants>
+</WidgetButton>

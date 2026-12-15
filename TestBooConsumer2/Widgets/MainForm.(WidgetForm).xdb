@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetForm>
+  <Name>TestBooConsumer2</Name>
+  <Priority>9010</Priority>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_BOTH</Align>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_BOTH</Align>
+    </Y>
+  </Placement>
+  <Visible>true</Visible>
+  <TransparentInput>false</TransparentInput>
+  <PickChildrenOnly>true</PickChildrenOnly>
+</WidgetForm>

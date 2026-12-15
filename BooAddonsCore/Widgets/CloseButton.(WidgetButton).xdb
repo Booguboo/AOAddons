@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetButton>
+  <Name>CoreClose</Name>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>953</Pos>
+      <Size>46</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>1</Pos>
+      <Size>33</Size>
+    </Y>
+  </Placement>
+  <reactionOnPointing>boo_hover</reactionOnPointing>
+  <IgnoreDblClick>true</IgnoreDblClick>
+  <Variants>
+    <Item>
+      <StateNormal>
+        <LayerMain href="../Assets/UI/Window/Textures/CloseButtonNormal.(WidgetLayerSimpleTexture).xdb" />
+      </StateNormal>
+      <StatePushed>
+        <LayerMain href="../Assets/UI/Window/Textures/CloseButtonPressed.(WidgetLayerSimpleTexture).xdb" />
+      </StatePushed>
+      <StateHighlighted>
+        <LayerMain href="../Assets/UI/Window/Textures/CloseButtonHover.(WidgetLayerSimpleTexture).xdb" />
+      </StateHighlighted>
+      <StateDisabled>
+        <LayerMain href="../Assets/UI/Window/Textures/CloseButtonDisabled.(WidgetLayerSimpleTexture).xdb" />
+      </StateDisabled>
+      <Reaction>boo_close_click</Reaction>
+      <ReactionOnUp>true</ReactionOnUp>
+    </Item>
+  </Variants>
+</WidgetButton>

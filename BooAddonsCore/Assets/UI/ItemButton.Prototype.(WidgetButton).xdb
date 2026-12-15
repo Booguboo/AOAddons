@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Header>
+		<isPrototype>true</isPrototype>
+	</Header>
+	<Name>ItemButton</Name>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+		</Y>
+	</Placement>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<Variants>
+		<Item>
+			<StatePushed>
+				<LayerMain href="ItemButton/Textures/ItemButtonPressed.(WidgetLayerTiledTexture).xdb" />
+			</StatePushed>
+			<StateHighlighted>
+				<LayerMain href="ItemButton/Textures/ItemButtonHover.(WidgetLayerTiledTexture).xdb" />
+			</StateHighlighted>
+			<Reaction>item_click</Reaction>
+			<ReactionRightClick>item_right_click</ReactionRightClick>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+		<Item>
+			<StateNormal>
+				<LayerMain href="ItemButton/Textures/ItemButtonSelectedNormal.(WidgetLayerTiledTexture).xdb" />
+			</StateNormal>
+			<StatePushed>
+				<LayerMain href="ItemButton/Textures/ItemButtonSelectedPressed.(WidgetLayerTiledTexture).xdb" />
+			</StatePushed>
+			<StateHighlighted>
+				<LayerMain href="ItemButton/Textures/ItemButtonSelectedHover.(WidgetLayerTiledTexture).xdb" />
+			</StateHighlighted>
+			<Reaction>item_click</Reaction>
+			<ReactionRightClick>item_right_click</ReactionRightClick>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+	</Variants>
+</WidgetButton>

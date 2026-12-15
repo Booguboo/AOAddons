@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel>
+  <Name>ComponentBackground</Name>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_BOTH</Align>
+      <Pos>8</Pos>
+      <HighPos>8</HighPos>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_BOTH</Align>
+      <Pos>8</Pos>
+      <HighPos>8</HighPos>
+    </Y>
+  </Placement>
+  <BackLayer href="../Assets/UI/Panel/Textures/Panel.(WidgetLayerTiledTexture).xdb" />
+  <TransparentInput>true</TransparentInput>
+  <PickChildrenOnly>true</PickChildrenOnly>
+</WidgetPanel>

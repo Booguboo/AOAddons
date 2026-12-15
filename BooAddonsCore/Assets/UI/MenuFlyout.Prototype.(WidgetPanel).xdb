@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetPanel>
+	<Name>MenuFlyout</Name>
+	<BackLayer href="MenuFlyout/Textures/MenuFlyout.(WidgetLayerTiledTexture).xdb" />
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW_ABS</Align>
+			<Size>128</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW_ABS</Align>
+			<Size>128</Size>
+		</Y>
+	</Placement>
+</WidgetPanel>

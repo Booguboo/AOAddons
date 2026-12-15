@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetButton>
+  <Name>Checkbox</Name>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>20</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>20</Size>
+    </Y>
+  </Placement>
+  <reactionOnPointing>boo_hover</reactionOnPointing>
+  <IgnoreDblClick>true</IgnoreDblClick>
+  <Variants>
+    <Item>
+      <StateNormal>
+        <LayerMain href="../Assets/UI/Checkbox/Textures/CheckboxNoneNormal.(WidgetLayerSimpleTexture).xdb" />
+      </StateNormal>
+      <StatePushed>
+        <LayerMain href="../Assets/UI/Checkbox/Textures/CheckboxNonePressed.(WidgetLayerSimpleTexture).xdb" />
+      </StatePushed>
+      <StateHighlighted>
+        <LayerMain href="../Assets/UI/Checkbox/Textures/CheckboxNoneHover.(WidgetLayerSimpleTexture).xdb" />
+      </StateHighlighted>
+      <StateDisabled>
+        <LayerMain href="../Assets/UI/Checkbox/Textures/CheckboxNoneDisabled.(WidgetLayerSimpleTexture).xdb" />
+      </StateDisabled>
+      <Reaction>boo_checkbox_click</Reaction>
+      <ReactionOnUp>true</ReactionOnUp>
+    </Item>
+    <Item>
+      <StateNormal>
+        <LayerMain href="../Assets/UI/Checkbox/Textures/CheckboxCheckedNormal.(WidgetLayerSimpleTexture).xdb" />
+      </StateNormal>
+      <StatePushed>
+        <LayerMain href="../Assets/UI/Checkbox/Textures/CheckboxCheckedPressed.(WidgetLayerSimpleTexture).xdb" />
+      </StatePushed>
+      <StateHighlighted>
+        <LayerMain href="../Assets/UI/Checkbox/Textures/CheckboxCheckedHover.(WidgetLayerSimpleTexture).xdb" />
+      </StateHighlighted>
+      <StateDisabled>
+        <LayerMain href="../Assets/UI/Checkbox/Textures/CheckboxCheckedDisabled.(WidgetLayerSimpleTexture).xdb" />
+      </StateDisabled>
+      <Reaction>boo_checkbox_click</Reaction>
+      <ReactionOnUp>true</ReactionOnUp>
+    </Item>
+  </Variants>
+</WidgetButton>

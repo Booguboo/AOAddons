@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedTexts>
+  <items>
+    <Item>
+      <name>Title</name>
+      <resource href="SharedTitle.txt" />
+    </Item>
+    <Item>
+      <name>Body</name>
+      <resource href="SharedBody.txt" />
+    </Item>
+    <Item>
+      <name>WindowTitleRu</name>
+      <resource href="WindowTitleRu.txt" />
+    </Item>
+    <Item>
+      <name>WindowTitleEn</name>
+      <resource href="WindowTitleEn.txt" />
+    </Item>
+  </items>
+</UIRelatedTexts>

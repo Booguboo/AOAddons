@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Header>
+		<Prototype href="../ItemButton.Prototype.(WidgetButton).xdb" />
+	</Header>
+	<Name>ItemButton</Name>
+	<Placement>
+		<X>
+			<Pos>4</Pos>
+			<HighPos>4</HighPos>
+		</X>
+		<Y>
+			<Pos>2</Pos>
+			<HighPos>2</HighPos>
+		</Y>
+	</Placement>
+</WidgetButton>

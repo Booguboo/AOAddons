@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetButton>
+  <Name>CoreLauncher</Name>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>46</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>46</Size>
+    </Y>
+  </Placement>
+  <IgnoreDblClick>true</IgnoreDblClick>
+  <TextTag>value</TextTag>
+  <Variants>
+    <Item>
+      <StateNormal>
+        <FormatFileRef href="../Texts/LauncherB.txt" />
+      </StateNormal>
+      <StateHighlighted>
+        <LayerMain href="../Assets/Custom/RedHover.(WidgetLayerSimpleTexture).xdb" />
+        <FormatFileRef href="../Texts/LauncherB.txt" />
+      </StateHighlighted>
+      <StatePushed>
+        <LayerMain href="../Assets/Custom/RedPressed.(WidgetLayerSimpleTexture).xdb" />
+        <FormatFileRef href="../Texts/LauncherB.txt" />
+      </StatePushed>
+      <StateDisabled>
+        <FormatFileRef href="../Texts/LauncherB.txt" />
+      </StateDisabled>
+      <Reaction>boo_launcher_click</Reaction>
+      <ReactionOnUp>true</ReactionOnUp>
+    </Item>
+  </Variants>
+  <TextStyle>
+    <Align>ALIGNY_MIDDLE</Align>
+  </TextStyle>
+</WidgetButton>

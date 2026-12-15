@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel>
+  <Name>TextBox</Name>
+  <Children>
+    <Item href="TextBoxNormalPanel.(WidgetPanel).xdb" />
+    <Item href="TextBoxSelectedPanel.(WidgetPanel).xdb" />
+    <Item href="TextBoxEditLine.(WidgetEditLine).xdb" />
+  </Children>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>200</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>40</Size>
+    </Y>
+  </Placement>
+  <TransparentInput>true</TransparentInput>
+  <PickChildrenOnly>true</PickChildrenOnly>
+</WidgetPanel>

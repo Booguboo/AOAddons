@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetLayerSimpleTexture>
+  <Color>0xccd2d2d6</Color>
+  <BlendEffect>BLEND_EFFECT_ALPHABLND</BlendEffect>
+  <Scaling>true</Scaling>
+  <textureItem href="../Global/Solid.(UITextureElement).xdb" />
+</WidgetLayerSimpleTexture>

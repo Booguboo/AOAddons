@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetTextView>
+	<Name>Title</Name>
+	<Placement>
+		<X>
+			<Sizing>WIDGET_SIZING_INTERNAL</Sizing>
+			<Pos>49</Pos>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_CENTER</Align>
+			<Sizing>WIDGET_SIZING_INTERNAL</Sizing>
+		</Y>
+	</Placement>
+	<TransparentInput>true</TransparentInput>
+	<FormatFileRef href="TitleFormat.txt" />
+	<TextValues>
+		<Item>
+			<Tag>value</Tag>
+			<TagValueFileRef href="Title.txt" />
+		</Item>
+	</TextValues>
+</WidgetTextView>

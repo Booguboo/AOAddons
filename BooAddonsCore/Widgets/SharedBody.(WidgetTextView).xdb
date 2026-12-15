@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetTextView>
+  <Name>SharedBody</Name>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_BOTH</Align>
+      <Pos>20</Pos>
+      <HighPos>20</HighPos>
+    </X>
+    <Y>
+      <Pos>70</Pos>
+      <Size>110</Size>
+    </Y>
+  </Placement>
+  <TransparentInput>true</TransparentInput>
+  <FormatFileRef href="../Texts/SharedBody.txt" />
+  <TextStyle>
+    <multiline>true</multiline>
+  </TextStyle>
+</WidgetTextView>
