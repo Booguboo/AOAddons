@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetTextView>
+  <Name>SharedHeader</Name>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_BOTH</Align>
+      <Pos>20</Pos>
+      <HighPos>20</HighPos>
+    </X>
+    <Y>
+      <Pos>20</Pos>
+      <Size>40</Size>
+    </Y>
+  </Placement>
+  <TransparentInput>true</TransparentInput>
+  <FormatFileRef href="../Texts/SharedTitle.txt" />
+</WidgetTextView>

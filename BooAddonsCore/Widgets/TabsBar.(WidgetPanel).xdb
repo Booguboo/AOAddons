@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel>
+  <Name>CoreTabs</Name>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>12</Pos>
+      <Size>976</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>42</Pos>
+      <Size>38</Size>
+    </Y>
+  </Placement>
+  <BackLayer href="../Assets/UI/Panel/Textures/Panel.(WidgetLayerTiledTexture).xdb" />
+  <PickChildrenOnly>false</PickChildrenOnly>
+</WidgetPanel>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetPanel>
+	<Name>TitleBar</Name>
+	<Children>
+		<Item href="Icon.(WidgetPanel).xdb" />
+		<Item href="Title.(WidgetTextView).xdb" />
+		<Item href="CloseButton.(WidgetButton).xdb" />
+	</Children>
+	<BackLayer href="Textures/TitleBarBack.(WidgetLayerTiledTexture).xdb" />
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+		</X>
+		<Y>
+			<Size>35</Size>
+		</Y>
+	</Placement>
+</WidgetPanel>

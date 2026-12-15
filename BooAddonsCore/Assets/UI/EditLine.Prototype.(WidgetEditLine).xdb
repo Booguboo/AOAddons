@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetEditLine>
+	<Header>
+		<isPrototype>true</isPrototype>
+	</Header>
+	<Name>EditLine</Name>
+	<Placement>
+		<X>
+			<Size>120</Size>
+		</X>
+		<Y>
+			<Size>32</Size>
+		</Y>
+	</Placement>
+	<Cursor1Layer href="EditLine/Cursor1.(WidgetLayerSimpleTexture).xdb" />
+	<Cursor2Layer href="EditLine/Cursor2.(WidgetLayerSimpleTexture).xdb" />
+	<CursorWidth>1</CursorWidth>
+	<TextStyle>
+		<Align>ALIGNY_MIDDLE</Align>
+	</TextStyle>
+	<globalClassName>BATextGlobal</globalClassName>
+	<selectionClassName>BATextSelection</selectionClassName>
+	<selectionLayer href="EditLine/Selection.(WidgetLayerSimpleTexture).xdb" />
+	<ReactionEsc>edit_esc</ReactionEsc>
+	<ReactionChanged>edit_change</ReactionChanged>
+	<reactionFocusChanged>edit_focus_change</reactionFocusChanged>
+	<ReactionEnter>edit_enter</ReactionEnter>
+</WidgetEditLine>

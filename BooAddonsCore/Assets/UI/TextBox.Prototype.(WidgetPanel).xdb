@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetPanel>
+	<Header>
+		<isPrototype>true</isPrototype>
+	</Header>
+	<Name>TextBox</Name>
+	<Children>
+		<Item href="TextBox/TextBoxNormal.(WidgetPanel).xdb" />
+		<Item href="TextBox/TextBoxSelected.(WidgetPanel).xdb" />
+		<Item href="TextBox/EditLine.(WidgetEditLine).xdb" />
+	</Children>
+	<Placement>
+		<X>
+			<Size>120</Size>
+		</X>
+		<Y>
+			<Size>32</Size>
+		</Y>
+	</Placement>
+</WidgetPanel>

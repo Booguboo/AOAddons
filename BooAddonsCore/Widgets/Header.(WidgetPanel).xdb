@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel>
+  <Name>CoreHeader</Name>
+  <Children>
+    <Item href="HeaderTitle.(WidgetTextView).xdb" />
+    <Item href="LanguageButton.(WidgetButton).xdb" />
+    <Item href="CloseButton.(WidgetButton).xdb" />
+  </Children>
+  <BackLayer href="../Assets/UI/Window/Textures/TitleBarBack.(WidgetLayerTiledTexture).xdb" />
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>1000</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>35</Size>
+    </Y>
+  </Placement>
+  <PickChildrenOnly>false</PickChildrenOnly>
+</WidgetPanel>

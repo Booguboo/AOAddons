@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel>
+  <Name>Canvas</Name>
+  <Children>
+    <Item href="ComponentBackground.(WidgetPanel).xdb" />
+  </Children>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>300</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>200</Size>
+    </Y>
+  </Placement>
+  <Visible>true</Visible>
+  <PickChildrenOnly>true</PickChildrenOnly>
+</WidgetPanel>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetForm>
+  <Name>BooAddonsCore</Name>
+  <Priority>9000</Priority>
+  <Children>
+    <Item href="Window.(WidgetPanel).xdb" />
+    <Item href="LauncherPanel.(WidgetPanel).xdb" />
+  </Children>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_BOTH</Align>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_BOTH</Align>
+    </Y>
+  </Placement>
+  <PickChildrenOnly>true</PickChildrenOnly>
+</WidgetForm>

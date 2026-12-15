@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetDiscreteSlider>
+  <Name>Slider</Name>
+  <BackLayer href="../Assets/UI/Slider/Textures/Slider.(WidgetLayerTiledTexture).xdb" />
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>200</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>22</Size>
+    </Y>
+  </Placement>
+  <stepsCount>9</stepsCount>
+  <sliderButton href="SliderThumb.(WidgetButton).xdb" />
+  <moveArrangement>WIDGETS_ARRANGEMENT_L2R</moveArrangement>
+  <reactionChanged>boo_slider_changed</reactionChanged>
+</WidgetDiscreteSlider>

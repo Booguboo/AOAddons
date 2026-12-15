@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetPanel>
+	<Header>
+		<isPrototype>true</isPrototype>
+	</Header>
+	<Name>Window</Name>
+	<Children>
+		<Item href="Window/TitleBar.(WidgetPanel).xdb" />
+	</Children>
+	<BackLayer href="Window/Textures/WindowBack.(WidgetLayerTiledTexture).xdb" />
+	<Placement>
+		<X>
+			<Size>320</Size>
+		</X>
+		<Y>
+			<Size>320</Size>
+		</Y>
+	</Placement>
+</WidgetPanel>
