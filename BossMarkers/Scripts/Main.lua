@@ -110,13 +110,91 @@ local function GetMarkerLabel(id)
 	return id
 end
 
+local function ToPlainZoneString(value)
+	if type(value) == "string" then
+		if value ~= "" then
+			return value
+		end
+		return nil
+	end
+	if value == nil then
+		return nil
+	end
+	local ok, plain = pcall(function()
+		return userMods.FromWString(value)
+	end)
+	if ok and type(plain) == "string" and plain ~= "" then
+		return plain
+	end
+	return nil
+end
+
 local function GetZoneKey()
-	local ok, info = pcall(function()
+	local diagnostics = {}
+	local ok, zoneInfo = pcall(function()
 		return cartographer.GetCurrentZoneInfo()
 	end)
-	if ok and type(info) == "table" and type(info.sysZoneName) == "string" and info.sysZoneName ~= "" then
-		return info.sysZoneName
+	if ok and type(zoneInfo) == "table" then
+		local name = ToPlainZoneString(zoneInfo.sysZoneName)
+		if name then
+			return name
+		end
+		diagnostics[#diagnostics + 1] = "sysZoneName=" .. tostring(zoneInfo.sysZoneName) .. "(" .. type(zoneInfo.sysZoneName) .. ")"
+		if zoneInfo.zonesMapId ~= nil then
+			local okMap, mapInfo = pcall(function()
+				return cartographer.GetZonesMapInfo(zoneInfo.zonesMapId)
+			end)
+			if okMap and type(mapInfo) == "table" then
+				name = ToPlainZoneString(mapInfo.sysName)
+				if name then
+					return name
+				end
+			end
+		end
+		name = ToPlainZoneString(zoneInfo.zoneName)
+		if name then
+			return name
+		end
+	else
+		diagnostics[#diagnostics + 1] = "zoneInfo=" .. type(zoneInfo) .. (ok and "" or (":" .. tostring(zoneInfo)))
 	end
+
+	local okCurMap, currentMap = pcall(function()
+		return cartographer.GetCurrentMapInfo()
+	end)
+	if okCurMap and type(currentMap) == "table" then
+		local name = ToPlainZoneString(currentMap.zoneSysName) or ToPlainZoneString(currentMap.mapSysName)
+		if name then
+			return name
+		end
+		diagnostics[#diagnostics + 1] = "currentMap=no sys name"
+	else
+		diagnostics[#diagnostics + 1] = "currentMap=" .. type(currentMap) .. (okCurMap and "" or (":" .. tostring(currentMap)))
+	end
+
+	if avatar.IsExist() then
+		local okId, avatarId = pcall(function()
+			return avatar.GetId()
+		end)
+		if okId and avatarId ~= nil then
+			local okZonesMap, zonesMapId = pcall(function()
+				return unit.GetZonesMapId(avatarId)
+			end)
+			if okZonesMap and zonesMapId ~= nil then
+				local okMapInfo, mapInfo = pcall(function()
+					return cartographer.GetZonesMapInfo(zonesMapId)
+				end)
+				if okMapInfo and type(mapInfo) == "table" then
+					local name = ToPlainZoneString(mapInfo.sysName)
+					if name then
+						return name
+					end
+				end
+			end
+		end
+	end
+
+	LogInfo("Could not determine current zone: " .. table.concat(diagnostics, ", "))
 	return nil
 end
 
@@ -360,6 +438,7 @@ RefreshMarkers = function()
 	local zone = GetZoneKey()
 	if not zone then
 		LogInfo("Current zone is not available yet")
+		ScheduleRetry()
 		return
 	end
 	local zoneMarkers = GetZoneMarkers(zone, false)
@@ -878,6 +957,8 @@ Init = function()
 	common.RegisterEventHandler(OnAvatarCreated, "EVENT_AVATAR_CREATED")
 	common.RegisterEventHandler(OnZoneChanged, "EVENT_AVATAR_CLIENT_ZONE_CHANGED")
 	common.RegisterEventHandler(OnZoneChanged, "EVENT_AVATAR_ZONE_CHANGED")
+	common.RegisterEventHandler(OnZoneChanged, "EVENT_AVATAR_MAP_INFO_AVAILABLE")
+	common.RegisterEventHandler(OnZoneChanged, "EVENT_AVATAR_MAP_CHANGED")
 	common.RegisterEventHandler(OnUiReloaded, "EVENT_UI_RELOADED")
 	common.RegisterEventHandler(OnChatMessage, "EVENT_CHAT_MESSAGE")
 	common.RegisterReactionHandler(OnShareEsc, "BossMarkersShareEsc")
