@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel>
+  <Name>ModalBackdrop</Name>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>976</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>656</Size>
+    </Y>
+  </Placement>
+  <BackLayer href="../Assets/Custom/ModalBackdrop.(WidgetLayerSimpleTexture).xdb" />
+  <TransparentInput>false</TransparentInput>
+  <PickChildrenOnly>false</PickChildrenOnly>
+</WidgetPanel>

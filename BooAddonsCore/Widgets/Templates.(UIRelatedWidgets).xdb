@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>SharedPanel</name>
+      <widget href="SharedPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TabButton</name>
+      <widget href="TabButton.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>TabHost</name>
+      <widget href="TabHost.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>Text</name>
+      <widget href="Text.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>Button</name>
+      <widget href="Button.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>Input</name>
+      <widget href="Input.(WidgetEditLine).xdb" />
+    </Item>
+    <Item>
+      <name>Scroll</name>
+      <widget href="Scroll.(WidgetScrollableContainer).xdb" />
+    </Item>
+    <Item>
+      <name>ListRow</name>
+      <widget href="ListRow.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>ListHeader</name>
+      <widget href="ListHeader.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ListTitle</name>
+      <widget href="ListTitle.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>ContextMenu</name>
+      <widget href="ContextMenu.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ModalBackdrop</name>
+      <widget href="ModalBackdrop.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ModalPanel</name>
+      <widget href="ModalPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>Canvas</name>
+      <widget href="Canvas.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ComponentRoot</name>
+      <widget href="ComponentRoot.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>Checkbox</name>
+      <widget href="Checkbox.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>Slider</name>
+      <widget href="Slider.(WidgetDiscreteSlider).xdb" />
+    </Item>
+    <Item>
+      <name>TextBox</name>
+      <widget href="TextBox.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>Frame</name>
+      <widget href="Frame.(WidgetPanel).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

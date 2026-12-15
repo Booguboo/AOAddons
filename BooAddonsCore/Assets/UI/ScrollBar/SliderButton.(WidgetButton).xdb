@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Name>SliderButton</Name>
+	<Placement>
+		<X>
+			<Size>12</Size>
+		</X>
+		<Y>
+			<Size>137</Size>
+		</Y>
+	</Placement>
+	<Variants>
+		<Item>
+			<StateNormal>
+				<LayerMain href="Textures/SliderButtonNormal.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+		</Item>
+	</Variants>
+</WidgetButton>

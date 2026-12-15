@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetPanel>
+	<Header>
+		<isPrototype>true</isPrototype>
+	</Header>
+	<Name>MenuItem</Name>
+	<Children>
+		<Item href="MenuItem/ItemButton.(WidgetButton).xdb" />
+		<Item href="MenuItem/Text.(WidgetTextView).xdb" />
+	</Children>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+			<Pos>18</Pos>
+			<HighPos>18</HighPos>
+		</X>
+		<Y>
+			<Size>32</Size>
+		</Y>
+	</Placement>
+</WidgetPanel>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetTextView>
+	<Header>
+		<isPrototype>true</isPrototype>
+	</Header>
+	<Name>Label</Name>
+	<Placement>
+		<X>
+			<Sizing>WIDGET_SIZING_INTERNAL</Sizing>
+		</X>
+		<Y>
+			<Sizing>WIDGET_SIZING_DEFAULT</Sizing>
+			<Size>32</Size>
+		</Y>
+	</Placement>
+	<TransparentInput>true</TransparentInput>
+	<FormatFileRef href="Label/LabelFormat.txt" />
+	<TextStyle>
+		<ellipsis>true</ellipsis>
+	</TextStyle>
+</WidgetTextView>

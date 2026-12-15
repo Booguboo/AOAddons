@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetButton>
+  <Name>DecButton</Name>
+  <Placement>
+    <X>
+      <Size>12</Size>
+    </X>
+    <Y>
+      <Size>16</Size>
+    </Y>
+  </Placement>
+  <Variants>
+    <Item>
+      <StateNormal>
+        <LayerMain href="../../Assets/UI/ScrollBar/Textures/DecButtonNormal.(WidgetLayerSimpleTexture).xdb" />
+      </StateNormal>
+    </Item>
+  </Variants>
+</WidgetButton>

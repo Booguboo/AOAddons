@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetButton>
+  <Name>Button</Name>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>300</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>32</Size>
+    </Y>
+  </Placement>
+  <reactionOnPointing>boo_hover</reactionOnPointing>
+  <IgnoreDblClick>true</IgnoreDblClick>
+  <TextTag>value</TextTag>
+  <Variants>
+    <Item>
+      <StateNormal>
+        <LayerMain href="../Assets/UI/Button/Textures/ButtonNormal.(WidgetLayerTiledTexture).xdb" />
+        <FormatFileRef href="../Texts/ValueCenter.txt" />
+      </StateNormal>
+      <StateHighlighted>
+        <LayerMain href="../Assets/UI/Button/Textures/ButtonHover.(WidgetLayerTiledTexture).xdb" />
+        <FormatFileRef href="../Texts/ValueCenter.txt" />
+      </StateHighlighted>
+      <StatePushed>
+        <LayerMain href="../Assets/UI/Button/Textures/ButtonPressed.(WidgetLayerTiledTexture).xdb" />
+        <FormatFileRef href="../Texts/ValueCenter.txt" />
+      </StatePushed>
+      <StateDisabled>
+        <LayerMain href="../Assets/UI/Button/Textures/ButtonDisabled.(WidgetLayerTiledTexture).xdb" />
+        <FormatFileRef href="../Texts/ValueCenter.txt" />
+      </StateDisabled>
+      <Reaction>boo_button_click</Reaction>
+      <ReactionOnUp>true</ReactionOnUp>
+    </Item>
+  </Variants>
+  <TextStyle>
+    <Align>ALIGNY_MIDDLE</Align>
+  </TextStyle>
+</WidgetButton>

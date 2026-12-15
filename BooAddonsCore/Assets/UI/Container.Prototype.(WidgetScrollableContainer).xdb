@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetScrollableContainer>
+	<Header>
+		<isPrototype>true</isPrototype>
+	</Header>
+	<Name>Container</Name>
+	<Placement>
+		<X>
+			<Size>256</Size>
+		</X>
+		<Y>
+			<Size>256</Size>
+		</Y>
+	</Placement>
+	<border href="Container/Border.(WidgetPanel).xdb" />
+	<widgetsArrangement>WIDGETS_ARRANGEMENT_T2B</widgetsArrangement>
+	<scrollBar href="Container/ScrollBar.(WidgetGlideScrollBar).xdb" />
+	<elementsInterval>0</elementsInterval>
+</WidgetScrollableContainer>

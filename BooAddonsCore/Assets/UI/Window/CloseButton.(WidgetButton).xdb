@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Name>CloseButton</Name>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_HIGH</Align>
+			<HighPos>1</HighPos>
+			<Size>46</Size>
+		</X>
+		<Y>
+			<Pos>0</Pos>
+			<Size>33</Size>
+		</Y>
+	</Placement>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<Variants>
+		<Item>
+			<StateNormal>
+				<LayerMain href="Textures/CloseButtonNormal.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<StatePushed>
+				<LayerMain href="Textures/CloseButtonPressed.(WidgetLayerSimpleTexture).xdb" />
+			</StatePushed>
+			<StateHighlighted>
+				<LayerMain href="Textures/CloseButtonHover.(WidgetLayerSimpleTexture).xdb" />
+			</StateHighlighted>
+			<StateDisabled>
+				<LayerMain href="Textures/CloseButtonDisabled.(WidgetLayerSimpleTexture).xdb" />
+			</StateDisabled>
+			<Reaction>window_close</Reaction>
+		</Item>
+	</Variants>
+</WidgetButton>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel>
+  <Name>Frame</Name>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>300</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>200</Size>
+    </Y>
+  </Placement>
+  <Visible>true</Visible>
+  <TransparentInput>true</TransparentInput>
+  <PickChildrenOnly>true</PickChildrenOnly>
+</WidgetPanel>

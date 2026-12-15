@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel>
+  <Name>SharedPanel</Name>
+  <Children>
+    <Item href="SharedHeader.(WidgetTextView).xdb" />
+    <Item href="SharedBody.(WidgetTextView).xdb" />
+  </Children>
+  <BackLayer href="../Textures/MainFrame.(WidgetLayerTiledTexture).xdb" />
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_CENTER</Align>
+      <Pos>0</Pos>
+      <Size>420</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_CENTER</Align>
+      <Pos>0</Pos>
+      <Size>220</Size>
+    </Y>
+  </Placement>
+  <Visible>true</Visible>
+</WidgetPanel>

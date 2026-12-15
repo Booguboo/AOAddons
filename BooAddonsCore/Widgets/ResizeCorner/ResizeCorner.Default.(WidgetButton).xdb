@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<WidgetButton>
+	<Name>ResizeCorner</Name>
+	<Header>
+		<Prototype href="ResizeCorner.Prototype.(WidgetButton).xdb#xpointer(/WidgetButton)" />
+	</Header>
+	<Placement>
+		<X>
+			<HighPos>0</HighPos>
+		</X>
+		<Y>
+			<HighPos>0</HighPos>
+		</Y>
+	</Placement>
+</WidgetButton>

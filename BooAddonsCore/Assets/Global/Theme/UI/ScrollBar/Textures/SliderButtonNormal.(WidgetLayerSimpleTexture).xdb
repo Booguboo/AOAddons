@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetLayerSimpleTexture>
+	<flatPlacement>false</flatPlacement>
+	<lazyLoad>false</lazyLoad>
+	<Color>0xffffffff</Color>
+	<Grayed>false</Grayed>
+	<BlendEffect>BLEND_EFFECT_ALPHABLND</BlendEffect>
+	<Scaling>true</Scaling>
+	<textureItem href="SliderButtonNormal.(UITextureElement).xdb" />
+</WidgetLayerSimpleTexture>

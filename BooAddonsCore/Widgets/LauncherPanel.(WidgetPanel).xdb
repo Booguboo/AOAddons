@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel>
+  <Name>CoreLauncherPanel</Name>
+  <Priority>55</Priority>
+  <Children>
+    <Item href="LauncherBorderTop.(WidgetPanel).xdb" />
+    <Item href="LauncherBorderBottom.(WidgetPanel).xdb" />
+    <Item href="LauncherBorderLeft.(WidgetPanel).xdb" />
+    <Item href="LauncherBorderRight.(WidgetPanel).xdb" />
+    <Item href="LauncherClick.(WidgetButton).xdb" />
+  </Children>
+  <BackLayer href="../Assets/Custom/Black.(WidgetLayerSimpleTexture).xdb" />
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>20</Pos>
+      <Size>46</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>20</Pos>
+      <Size>46</Size>
+    </Y>
+  </Placement>
+  <TransparentInput>false</TransparentInput>
+  <PickChildrenOnly>false</PickChildrenOnly>
+</WidgetPanel>

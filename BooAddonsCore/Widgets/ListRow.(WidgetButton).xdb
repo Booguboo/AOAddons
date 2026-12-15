@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetButton>
+  <Name>ListRow</Name>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>250</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_LOW</Align>
+      <Pos>0</Pos>
+      <Size>32</Size>
+    </Y>
+  </Placement>
+  <reactionOnPointing>boo_hover</reactionOnPointing>
+  <IgnoreDblClick>true</IgnoreDblClick>
+  <TextTag>value</TextTag>
+  <Variants>
+    <Item>
+      <StateNormal>
+        <FormatFileRef href="../Texts/ListRowText.txt" />
+      </StateNormal>
+      <StateHighlighted>
+        <LayerMain href="../Assets/UI/ItemButton/Textures/ItemButtonHover.(WidgetLayerTiledTexture).xdb" />
+        <FormatFileRef href="../Texts/ListRowText.txt" />
+      </StateHighlighted>
+      <StatePushed>
+        <LayerMain href="../Assets/UI/ItemButton/Textures/ItemButtonPressed.(WidgetLayerTiledTexture).xdb" />
+        <FormatFileRef href="../Texts/ListRowText.txt" />
+      </StatePushed>
+      <StateDisabled>
+        <FormatFileRef href="../Texts/ListRowText.txt" />
+      </StateDisabled>
+      <Reaction>boo_row_click</Reaction>
+      <ReactionOnUp>true</ReactionOnUp>
+      <ReactionRightClick>boo_row_right_click</ReactionRightClick>
+    </Item>
+    <Item>
+      <StateNormal>
+        <LayerMain href="../Assets/UI/ItemButton/Textures/ItemButtonSelectedNormal.(WidgetLayerTiledTexture).xdb" />
+        <FormatFileRef href="../Texts/ListRowText.txt" />
+      </StateNormal>
+      <StateHighlighted>
+        <LayerMain href="../Assets/UI/ItemButton/Textures/ItemButtonSelectedHover.(WidgetLayerTiledTexture).xdb" />
+        <FormatFileRef href="../Texts/ListRowText.txt" />
+      </StateHighlighted>
+      <StatePushed>
+        <LayerMain href="../Assets/UI/ItemButton/Textures/ItemButtonSelectedPressed.(WidgetLayerTiledTexture).xdb" />
+        <FormatFileRef href="../Texts/ListRowText.txt" />
+      </StatePushed>
+      <StateDisabled>
+        <LayerMain href="../Assets/UI/ItemButton/Textures/ItemButtonSelectedNormal.(WidgetLayerTiledTexture).xdb" />
+        <FormatFileRef href="../Texts/ListRowText.txt" />
+      </StateDisabled>
+      <Reaction>boo_row_click</Reaction>
+      <ReactionOnUp>true</ReactionOnUp>
+      <ReactionRightClick>boo_row_right_click</ReactionRightClick>
+    </Item>
+  </Variants>
+  <TextStyle>
+    <Align>ALIGNY_MIDDLE</Align>
+  </TextStyle>
+</WidgetButton>

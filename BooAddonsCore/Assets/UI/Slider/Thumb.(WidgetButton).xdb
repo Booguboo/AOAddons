@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Name>Thumb</Name>
+	<Placement>
+		<X>
+			<Size>22</Size>
+		</X>
+		<Y>
+			<Size>22</Size>
+		</Y>
+	</Placement>
+	<Variants>
+		<Item>
+			<StateNormal>
+				<LayerMain href="Textures/ThumbNormal.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<StatePushed>
+				<LayerMain href="Textures/ThumbPressed.(WidgetLayerSimpleTexture).xdb" />
+			</StatePushed>
+			<StateHighlighted>
+				<LayerMain href="Textures/ThumbHover.(WidgetLayerSimpleTexture).xdb" />
+			</StateHighlighted>
+		</Item>
+	</Variants>
+</WidgetButton>
