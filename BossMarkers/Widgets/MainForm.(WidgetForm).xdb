@@ -4,6 +4,7 @@
 	<Priority>9010</Priority>
 	<Children>
 		<Item href="MarkerTemplate.(WidgetPanel).xdb" />
+		<Item href="MarkerPreview.(WidgetPanel).xdb" />
 		<Item href="SharePanel.(WidgetPanel).xdb" />
 	</Children>
 	<Placement>
