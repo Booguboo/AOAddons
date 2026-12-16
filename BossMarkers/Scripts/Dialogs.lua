@@ -1,14 +1,14 @@
 -- BossMarkers: shared-marker popups, conflict actions and "save as" dialog.
 
 local Core = BooAddonsCore
+local Common = BMCommon
+local Locale = BMLocale
 local Dialogs = {}
 
 local state = {
-    language = "ru",
     confirm = {},
     conflict = {},
     saveAs = {},
-    buttons = {},
     queue = {},
     current = nil,
     conflictExisting = nil,
@@ -17,72 +17,12 @@ local state = {
     resetToken = nil,
 }
 
-local function Try(fn)
-    if type(fn) ~= "function" then return nil end
-    local ok, result = pcall(fn)
-    if ok then return result end
-    return nil
-end
-
-local function IsValid(widget)
-    return widget ~= nil and Try(function()
-        return widget:IsValid()
-    end) == true
-end
-
-local function SetWidgetText(widget, text)
-    if not IsValid(widget) then return end
-    pcall(function()
-        widget:SetVal("value", Core.Wide(text or ""))
-    end)
-end
-
-local function GetScreenSize()
-    local params = Try(function()
-        return common.GetPosConverterParams()
-    end)
-    if type(params) == "table" then
-        return tonumber(params.fullVirtualSizeX) or 1600,
-            tonumber(params.fullVirtualSizeY) or 900
+local function OfferZoneName(offer)
+    local zoneDisplay = offer and offer.zoneDisplay or ""
+    if type(zoneDisplay) ~= "string" or zoneDisplay == "" then
+        zoneDisplay = offer and offer.zoneKey or ""
     end
-    return 1600, 900
-end
-
-local function GetStrings()
-    if state.language == "ru" then
-        return {
-            title = "Общие маркеры",
-            body = "Вы хотите сохранить маркеры?",
-            detailZone = "Зона: ",
-            detailCount = "Маркеров: ",
-            save = "Сохранить",
-            cancel = "Отмена",
-            conflictTitle = "Элемент уже существует",
-            conflictBody = "Элемент «%s» уже есть в списке. Что сделать с полученными маркерами?",
-            load = "Загрузить",
-            overwrite = "Перезаписать",
-            saveAs = "Сохранить как",
-            saveAsTitle = "Сохранить как",
-            saveAsLabel = "Введите новое имя элемента:",
-            saveAsError = "Не удалось сохранить элемент под этим именем.",
-        }
-    end
-    return {
-        title = "Shared markers",
-        body = "Do you want to save the markers?",
-        detailZone = "Zone: ",
-        detailCount = "Markers: ",
-        save = "Save",
-        cancel = "Cancel",
-        conflictTitle = "Element already exists",
-        conflictBody = "An element named \"%s\" already exists. What should be done with the received markers?",
-        load = "Load",
-        overwrite = "Overwrite",
-        saveAs = "Save as",
-        saveAsTitle = "Save as",
-        saveAsLabel = "Enter a new element name:",
-        saveAsError = "Could not save the element with this name.",
-    }
+    return tostring(zoneDisplay or "")
 end
 
 local function CountOfferMarkers(offer)
@@ -93,74 +33,38 @@ local function CountOfferMarkers(offer)
     return count
 end
 
-local function OfferZoneName(offer)
-    local zoneDisplay = offer and offer.zoneDisplay or ""
-    if type(zoneDisplay) ~= "string" or zoneDisplay == "" then
-        zoneDisplay = offer and offer.zoneKey or ""
-    end
-    return tostring(zoneDisplay or "")
-end
-
-local function OnButtonClick(params)
-    if type(params) ~= "table" or params.active == false then return end
-    local widget = params.widget
-    if not IsValid(widget) then return end
-    local id = Try(function() return widget:GetId() end)
-    local callback = id and state.buttons[id]
-    if callback then
-        pcall(callback)
-    end
-end
-
 local function MakeButton(parent, name, x, y, w, h, label, callback)
     local button = Core.CreateWidget(
         "BooCoreWidgets", "Button", parent, name, x, y, w, h
     )
     if not button then return nil end
-    SetWidgetText(button, label)
-    local id = Try(function() return button:GetId() end)
-    if id then
-        state.buttons[id] = callback
-    end
+    Common.SetWidgetText(button, label)
+    Common.RegisterButton(button, callback)
     return button
 end
 
 local function CreateModal(prefix, width, height)
-    local screenW, screenH = GetScreenSize()
-    local backdrop = Core.CreateWidget(
-        "BooCoreWidgets", "ModalBackdrop", nil,
-        prefix .. "Backdrop", 0, 0, screenW, screenH
-    )
-    if not backdrop then return nil, nil end
-    pcall(function() backdrop:SetPriority(9100) end)
-    pcall(function() backdrop:Show(false) end)
-
-    local panel = Core.CreateWidget(
-        "BooCoreWidgets", "ModalPanel", backdrop,
-        prefix .. "Panel",
-        math.floor((screenW - width) / 2),
-        math.floor((screenH - height) / 2),
-        width, height
-    )
-    if not panel then
-        pcall(function() backdrop:DestroyWidget() end)
-        return nil, nil
-    end
-    pcall(function()
-        panel:SetTransparentInput(false)
-        panel:SetPickChildrenOnly(true)
-    end)
-    return backdrop, panel
+    local screenW, screenH = Common.GetScreenSize()
+    return Common.CreateModal({
+        prefix = prefix,
+        x = 0,
+        y = 0,
+        w = screenW,
+        h = screenH,
+        panelW = width,
+        panelH = height,
+        priority = 9100,
+    })
 end
 
 local function HideModal(modal)
-    if modal and IsValid(modal.backdrop) then
+    if modal and Common.IsValid(modal.backdrop) then
         pcall(function() modal.backdrop:Show(false) end)
     end
 end
 
 local function ShowModal(modal)
-    if modal and IsValid(modal.backdrop) then
+    if modal and Common.IsValid(modal.backdrop) then
         pcall(function() modal.backdrop:Show(true) end)
     end
 end
@@ -169,24 +73,24 @@ end
 
 local function UpdateConfirmTexts()
     local m = state.confirm
-    if not IsValid(m.panel) then return end
-    local L = GetStrings()
-    SetWidgetText(m.title, L.title)
-    SetWidgetText(m.body, L.body)
-    SetWidgetText(m.saveButton, L.save)
-    SetWidgetText(m.cancelButton, L.cancel)
+    if not Common.IsValid(m.panel) then return end
+    local L = Locale.Table()
+    Common.SetWidgetText(m.title, L.dialogTitle)
+    Common.SetWidgetText(m.body, L.dialogBody)
+    Common.SetWidgetText(m.saveButton, L.actionSave)
+    Common.SetWidgetText(m.cancelButton, L.actionCancel)
     local detail = ""
     local offer = state.current
     if type(offer) == "table" then
-        detail = L.detailZone .. OfferZoneName(offer)
-            .. "\n" .. L.detailCount .. tostring(CountOfferMarkers(offer))
+        detail = L.zonePrefix .. OfferZoneName(offer)
+            .. "\n" .. L.markersCountPrefix .. tostring(CountOfferMarkers(offer))
     end
-    SetWidgetText(m.detail, detail)
+    Common.SetWidgetText(m.detail, detail)
 end
 
 local function EnsureConfirm()
     local m = state.confirm
-    if IsValid(m.backdrop) and IsValid(m.panel) then
+    if Common.IsValid(m.backdrop) and Common.IsValid(m.panel) then
         return true
     end
     local backdrop, panel = CreateModal("BMConfirm", 500, 220)
@@ -208,23 +112,23 @@ end
 
 local function UpdateConflictTexts()
     local m = state.conflict
-    if not IsValid(m.panel) then return end
-    local L = GetStrings()
+    if not Common.IsValid(m.panel) then return end
+    local L = Locale.Table()
     local existing = state.conflictExisting
     local existingName = existing and existing.name or ""
-    SetWidgetText(m.title, L.conflictTitle)
-    SetWidgetText(m.body, string.format(L.conflictBody, tostring(existingName)))
-    SetWidgetText(m.detail, L.detailZone .. OfferZoneName(state.current)
-        .. "\n" .. L.detailCount .. tostring(CountOfferMarkers(state.current)))
-    SetWidgetText(m.loadButton, L.load)
-    SetWidgetText(m.overwriteButton, L.overwrite)
-    SetWidgetText(m.saveAsButton, L.saveAs)
-    SetWidgetText(m.cancelButton, L.cancel)
+    Common.SetWidgetText(m.title, L.conflictTitle)
+    Common.SetWidgetText(m.body, string.format(L.conflictBody, tostring(existingName)))
+    Common.SetWidgetText(m.detail, L.zonePrefix .. OfferZoneName(state.current)
+        .. "\n" .. L.markersCountPrefix .. tostring(CountOfferMarkers(state.current)))
+    Common.SetWidgetText(m.loadButton, L.actionLoad)
+    Common.SetWidgetText(m.overwriteButton, L.actionOverwrite)
+    Common.SetWidgetText(m.saveAsButton, L.actionSaveAs)
+    Common.SetWidgetText(m.cancelButton, L.actionCancel)
 end
 
 local function EnsureConflict()
     local m = state.conflict
-    if IsValid(m.backdrop) and IsValid(m.panel) then
+    if Common.IsValid(m.backdrop) and Common.IsValid(m.panel) then
         return true
     end
     local backdrop, panel = CreateModal("BMConflict", 660, 250)
@@ -252,17 +156,17 @@ end
 
 local function UpdateSaveAsTexts()
     local m = state.saveAs
-    if not IsValid(m.panel) then return end
-    local L = GetStrings()
-    SetWidgetText(m.title, L.saveAsTitle)
-    SetWidgetText(m.label, L.saveAsLabel)
-    SetWidgetText(m.saveButton, L.save)
-    SetWidgetText(m.cancelButton, L.cancel)
+    if not Common.IsValid(m.panel) then return end
+    local L = Locale.Table()
+    Common.SetWidgetText(m.title, L.actionSaveAs)
+    Common.SetWidgetText(m.label, L.saveAsLabel)
+    Common.SetWidgetText(m.saveButton, L.actionSave)
+    Common.SetWidgetText(m.cancelButton, L.actionCancel)
 end
 
 local function EnsureSaveAs()
     local m = state.saveAs
-    if IsValid(m.backdrop) and IsValid(m.panel) then
+    if Common.IsValid(m.backdrop) and Common.IsValid(m.panel) then
         return true
     end
     local backdrop, panel = CreateModal("BMSaveAs", 520, 220)
@@ -296,7 +200,7 @@ local function FocusSaveAsInput()
     local offer = state.saveAsOffer
     m.input:Focus()
     pcall(common.DelayedCall, 60, function()
-        if state.saveAsOffer == offer and IsValid(state.saveAs.backdrop) then
+        if state.saveAsOffer == offer and Common.IsValid(state.saveAs.backdrop) then
             if state.saveAs.input then state.saveAs.input:Focus() end
         end
     end)
@@ -331,9 +235,7 @@ local function ShowNext()
 end
 
 function Dialogs.SetLanguage(language)
-    if language == "ru" or language == "en" then
-        state.language = language
-    end
+    Locale.SetLanguage(language)
     UpdateConfirmTexts()
     UpdateConflictTexts()
     UpdateSaveAsTexts()
@@ -343,10 +245,6 @@ function Dialogs.SetHandlers(handlers)
     if type(handlers) == "table" then
         state.handlers = handlers
     end
-end
-
-function Dialogs.SetSaveHandler(handler)
-    state.handlers.onAccept = handler
 end
 
 function Dialogs.EnqueueShared(offer)
@@ -438,7 +336,7 @@ function Dialogs.ConflictSaveAs()
         return
     end
     UpdateSaveAsTexts()
-    SetWidgetText(state.saveAs.errorText, "")
+    Common.SetWidgetText(state.saveAs.errorText, "")
     local defaultName = nil
     local provider = state.handlers.getSaveAsDefault
     if type(provider) == "function" then
@@ -448,7 +346,8 @@ function Dialogs.ConflictSaveAs()
         end
     end
     if not defaultName or defaultName == "" then
-        local base = offer.name or (OfferZoneName(offer) .. " — получено")
+        local fallback = string.format(Locale.Get("sharedFallbackName"), OfferZoneName(offer))
+        local base = offer.name or fallback
         defaultName = BMStorage.UniqueName(base)
     end
     if state.saveAs.input then
@@ -481,12 +380,12 @@ function Dialogs.SubmitSaveAs()
     end
     local callOk, success, errorMessage = pcall(handler, offer, text)
     if not callOk then
-        SetWidgetText(state.saveAs.errorText, tostring(success or ""))
+        Common.SetWidgetText(state.saveAs.errorText, tostring(success or ""))
         return
     end
     if not success then
-        local L = GetStrings()
-        SetWidgetText(state.saveAs.errorText, errorMessage or L.saveAsError)
+        local L = Locale.Table()
+        Common.SetWidgetText(state.saveAs.errorText, errorMessage or L.saveAsError)
         return
     end
     HideModal(state.saveAs)
@@ -496,7 +395,7 @@ end
 
 function Dialogs.ResetUi()
     local function DestroyModal(modal)
-        if modal and IsValid(modal.backdrop) then
+        if modal and Common.IsValid(modal.backdrop) then
             pcall(function() modal.backdrop:DestroyWidget() end)
         end
     end
@@ -506,7 +405,7 @@ function Dialogs.ResetUi()
     state.confirm = {}
     state.conflict = {}
     state.saveAs = {}
-    state.buttons = {}
+    Common.ClearButtons()
     if state.current ~= nil or #state.queue > 0 then
         local token = {}
         state.resetToken = token
@@ -520,7 +419,7 @@ function Dialogs.ResetUi()
 end
 
 function Dialogs.Init()
-    pcall(common.RegisterReactionHandler, OnButtonClick, "boo_button_click")
+    Common.InitButtons()
 end
 
 Global("BMDialogs", Dialogs)

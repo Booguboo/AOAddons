@@ -1,12 +1,13 @@
 -- BossMarkers: BooAddonsCore tab UI (elements list + selected element details).
 
 local Core = BooAddonsCore
+local Common = BMCommon
+local Locale = BMLocale
 local UI = {}
 
 local TAB_ID = "bossmarkers"
 
 local state = {
-    language = "ru",
     actions = {},
     root = nil,
     leftPanel = nil,
@@ -24,7 +25,6 @@ local state = {
     settingsButton = nil,
     settings = {},
     settingsOpen = false,
-    buttons = {},
     selectedId = nil,
     elementsById = {},
     markerRowTexts = {},
@@ -36,107 +36,6 @@ local state = {
 }
 
 local MARKER_IDS = BMStorage.MARKER_IDS
-local COLOR_LABELS = {
-    ru = {
-        r = "красный",
-        b = "синий",
-        g = "зелёный",
-        p = "фиолетовый",
-        y = "жёлтый",
-        o = "оранжевый",
-    },
-    en = {
-        r = "red",
-        b = "blue",
-        g = "green",
-        p = "purple",
-        y = "yellow",
-        o = "orange",
-    },
-}
-
-local function Try(fn)
-    if type(fn) ~= "function" then return nil end
-    local ok, result = pcall(fn)
-    if ok then return result end
-    return nil
-end
-
-local function IsValid(widget)
-    return widget ~= nil and Try(function()
-        return widget:IsValid()
-    end) == true
-end
-
-local function SetRect(widget, x, y, w, h)
-    if not IsValid(widget) then return end
-    pcall(function()
-        widget:SetPlacementPlain({
-            alignX = WIDGET_ALIGN_LOW,
-            alignY = WIDGET_ALIGN_LOW,
-            posX = x or 0,
-            posY = y or 0,
-            sizeX = w or 100,
-            sizeY = h or 32,
-        })
-    end)
-end
-
-local function SetWidgetText(widget, text)
-    if not IsValid(widget) then return end
-    pcall(function()
-        widget:SetVal("value", Core.Wide(text or ""))
-    end)
-end
-
-local function ShowWidget(widget, visible)
-    if not IsValid(widget) then return end
-    pcall(function()
-        widget:Show(visible == true)
-    end)
-end
-
-local function GetStrings()
-    if state.language == "ru" then
-        return {
-            zonePrefix = "Зона: ",
-            noMarkers = "В маркерах элемента пока ничего нет",
-            placeholder = "Черновик текущей зоны. Выберите элемент слева или создайте новый из текущих маркеров.",
-            load = "Загрузить",
-            clear = "Очистить",
-            share = "Поделиться",
-            add = "Создать",
-            markerWord = "Метка",
-            settingsTitle = "Настройки",
-            settingsReceivePrivate = "Получать коды маркеров из личных сообщений",
-            settingsReceiveParty = "Получать коды маркеров из чата отряда и рейда",
-            close = "Закрыть",
-        }
-    end
-    return {
-        zonePrefix = "Zone: ",
-        noMarkers = "This element has no markers yet",
-        placeholder = "Current zone draft. Select an element on the left or create a new one from current markers.",
-        load = "Load",
-        clear = "Clear",
-        share = "Share",
-        add = "Create",
-        markerWord = "Marker",
-        settingsTitle = "Settings",
-        settingsReceivePrivate = "Receive marker codes from private messages",
-        settingsReceiveParty = "Receive marker codes from party and raid chat",
-        close = "Close",
-    }
-end
-
-local function MarkerLabel(markerId)
-    local color = COLOR_LABELS[state.language] and COLOR_LABELS[state.language][markerId]
-        or COLOR_LABELS.ru[markerId]
-    if color then
-        return tostring(markerId) .. " — " .. color
-    end
-    return tostring(markerId)
-end
 
 local function ClearListItems(list)
     if not list then return end
@@ -153,30 +52,19 @@ local function ClearListItems(list)
     end
 end
 
-local function OnButtonClick(params)
-    if type(params) ~= "table" or params.active == false then return end
-    local widget = params.widget
-    if not IsValid(widget) then return end
-    local id = Try(function() return widget:GetId() end)
-    local callback = id and state.buttons[id]
-    if callback then
-        pcall(callback)
-    end
-end
-
 local RenderDetails
 
 local function AttachMarkerPreview(row, markerId, label)
-    if not IsValid(row) then return end
+    if not Common.IsValid(row) then return end
     local preview = BMMarkers.CreatePreview(markerId, row, 6, 0, 26, 32)
     if not preview then return end
-    SetWidgetText(row, "")
+    Common.SetWidgetText(row, "")
     local text = Core.CreateWidget(
         "BooCoreWidgets", "Text", row,
         "BMMarkerText_" .. Core.SafeId(markerId), 38, 0, 200, 32
     )
     if text then
-        SetWidgetText(text, label)
+        Common.SetWidgetText(text, label)
         state.markerRowTexts[markerId] = text
     end
 end
@@ -186,15 +74,12 @@ local function GetSuggestedName()
     if avatar.IsExist() then
         zoneKey, zoneDisplay = BMZone.GetCurrent()
     end
+    local L = Locale.Table()
     local base = nil
     if zoneKey and zoneDisplay then
-        if state.language == "ru" then
-            base = "Маркеры: " .. zoneDisplay
-        else
-            base = "Markers: " .. zoneDisplay
-        end
+        base = string.format(L.markersZoneName, zoneDisplay)
     else
-        base = state.language == "ru" and "Маркеры" or "Markers"
+        base = L.markersDefaultName
     end
     return BMStorage.UniqueName(base)
 end
@@ -220,21 +105,13 @@ local function OnDeleteElement(id)
     UI.RefreshElements(false)
 end
 
-local function RegisterButton(widget, callback)
-    if not widget then return end
-    local id = Try(function() return widget:GetId() end)
-    if id then
-        state.buttons[id] = callback
-    end
-end
-
 local function OnDraftClicked()
     local action = state.actions.onDraft
     if type(action) == "function" then
         pcall(action)
     end
     state.selectedId = nil
-    if IsValid(state.elementsList) then
+    if Common.IsValid(state.elementsList) then
         state.elementsList.selectedId = nil
         state.elementsList:RefreshSelection()
     end
@@ -296,13 +173,13 @@ local function OnShareClicked()
 end
 
 local function UpdateTextWidgets()
-    local L = GetStrings()
-    SetWidgetText(state.emptyHint, L.noMarkers)
-    SetWidgetText(state.placeholder, L.placeholder)
-    SetWidgetText(state.closeButton, "X")
-    SetWidgetText(state.loadButton, L.load)
-    SetWidgetText(state.clearButton, L.clear)
-    SetWidgetText(state.shareButton, L.share)
+    local L = Locale.Table()
+    Common.SetWidgetText(state.emptyHint, L.noMarkers)
+    Common.SetWidgetText(state.placeholder, L.placeholder)
+    Common.SetWidgetText(state.closeButton, "X")
+    Common.SetWidgetText(state.loadButton, L.actionLoad)
+    Common.SetWidgetText(state.clearButton, L.actionClear)
+    Common.SetWidgetText(state.shareButton, L.actionShare)
 end
 
 -- Settings modal -------------------------------------------------------------
@@ -311,11 +188,11 @@ local CloseSettings
 
 local function UpdateSettingsTexts()
     local s = state.settings
-    local L = GetStrings()
-    SetWidgetText(s.title, L.settingsTitle)
-    SetWidgetText(s.privateLabel, L.settingsReceivePrivate)
-    SetWidgetText(s.partyLabel, L.settingsReceiveParty)
-    SetWidgetText(s.closeButton, L.close)
+    local L = Locale.Table()
+    Common.SetWidgetText(s.title, L.settingsTitle)
+    Common.SetWidgetText(s.privateLabel, L.settingsReceivePrivate)
+    Common.SetWidgetText(s.partyLabel, L.settingsReceiveParty)
+    Common.SetWidgetText(s.closeButton, L.actionClose)
     if s.privateCheckbox and type(s.privateCheckbox.SetChecked) == "function" then
         s.privateCheckbox:SetChecked(BMSettings.GetReceivePrivate(), true)
     end
@@ -326,42 +203,34 @@ end
 
 local function PositionSettingsModal(width, height)
     local s = state.settings
-    if not IsValid(s.backdrop) or not IsValid(s.panel) then return end
+    if not Common.IsValid(s.backdrop) or not Common.IsValid(s.panel) then return end
     local layout = state.layout
     local w = width or (layout and tonumber(layout.w)) or 976
     local h = height or (layout and tonumber(layout.h)) or 656
     if w <= 0 then w = 976 end
     if h <= 0 then h = 656 end
-    SetRect(s.backdrop, 0, 0, w, h)
+    Common.SetRect(s.backdrop, 0, 0, w, h)
     local panelW, panelH = 520, 240
-    SetRect(s.panel, math.floor((w - panelW) / 2), math.floor((h - panelH) / 2), panelW, panelH)
+    Common.SetRect(s.panel, math.floor((w - panelW) / 2), math.floor((h - panelH) / 2), panelW, panelH)
 end
 
 local function EnsureSettings()
     local s = state.settings
-    if IsValid(s.backdrop) and IsValid(s.panel) then return true end
-    if not IsValid(state.root) then return false end
+    if Common.IsValid(s.backdrop) and Common.IsValid(s.panel) then return true end
+    if not Common.IsValid(state.root) then return false end
 
-    local backdrop = Core.CreateWidget(
-        "BooCoreWidgets", "ModalBackdrop", state.root,
-        "BMSettingsBackdrop", 0, 0, 976, 656
-    )
+    local backdrop, panel = Common.CreateModal({
+        parent = state.root,
+        prefix = "BMSettings",
+        x = 0,
+        y = 0,
+        w = 976,
+        h = 656,
+        panelW = 520,
+        panelH = 240,
+        priority = 9500,
+    })
     if not backdrop then return false end
-    pcall(function() backdrop:SetPriority(9500) end)
-    pcall(function() backdrop:Show(false) end)
-
-    local panel = Core.CreateWidget(
-        "BooCoreWidgets", "ModalPanel", backdrop,
-        "BMSettingsPanel", 0, 0, 520, 240
-    )
-    if not panel then
-        pcall(function() backdrop:DestroyWidget() end)
-        return false
-    end
-    pcall(function()
-        panel:SetTransparentInput(false)
-        panel:SetPickChildrenOnly(true)
-    end)
     s.backdrop = backdrop
     s.panel = panel
     s.title = Core.CreateWidget("BooCoreWidgets", "Text", panel, "BMSettingsTitle", 20, 14, 480, 28)
@@ -385,7 +254,7 @@ local function EnsureSettings()
     })
     s.closeButton = Core.CreateWidget("BooCoreWidgets", "Button", panel, "BMSettingsClose", 20, 180, 480, 34)
     if s.closeButton then
-        RegisterButton(s.closeButton, function() CloseSettings() end)
+        Common.RegisterButton(s.closeButton, function() CloseSettings() end)
     end
     UpdateSettingsTexts()
     PositionSettingsModal()
@@ -403,50 +272,41 @@ end
 CloseSettings = function()
     state.settingsOpen = false
     local s = state.settings
-    if type(s) == "table" and IsValid(s.backdrop) then
+    if type(s) == "table" and Common.IsValid(s.backdrop) then
         pcall(function() s.backdrop:Show(false) end)
     end
 end
 
-local function BuildUi()
-    if IsValid(state.root) then return true end
+-- UI construction -----------------------------------------------------------
 
-    state.root = Core.CreateWidget(
-        "BooCoreWidgets", "TabHost", nil,
-        "BossMarkersTabRoot", 0, 0, 976, 656
-    )
-    if not state.root then return false end
-    pcall(function() state.root:Show(false) end)
-
-    state.leftPanel = Core.CreateCanvas(state.root, "BMElementsPanel", 8, 8, 280, 600)
-    state.rightPanel = Core.CreateCanvas(state.root, "BMDetailsPanel", 300, 8, 660, 600)
-    if not state.leftPanel or not state.rightPanel then
-        return false
-    end
-
+local function BuildElementsList()
+    local language = Locale.GetLanguage()
     state.elementsList = Core.CreateList(state.root, {
         name = "BMElementsList",
         x = 8, y = 8, w = 280, h = 600,
-        language = state.language,
-        titleRu = "Элементы",
-        titleEn = "Elements",
-        addRu = "Создать",
-        addEn = "Create",
-        deleteRu = "Удалить",
-        deleteEn = "Delete",
-        renameRu = "Переименовать",
-        renameEn = "Rename",
-        cancelRu = "Отмена",
-        cancelEn = "Cancel",
-        modalTitleRu = "Название элемента",
-        modalTitleEn = "Element name",
+        language = language,
+        titleRu = Locale.GetIn("ru", "elementsTitle"),
+        titleEn = Locale.GetIn("en", "elementsTitle"),
+        addRu = Locale.GetIn("ru", "actionCreate"),
+        addEn = Locale.GetIn("en", "actionCreate"),
+        deleteRu = Locale.GetIn("ru", "actionDelete"),
+        deleteEn = Locale.GetIn("en", "actionDelete"),
+        renameRu = Locale.GetIn("ru", "actionRename"),
+        renameEn = Locale.GetIn("en", "actionRename"),
+        cancelRu = Locale.GetIn("ru", "actionCancel"),
+        cancelEn = Locale.GetIn("en", "actionCancel"),
+        modalTitleRu = Locale.GetIn("ru", "elementsNameTitle"),
+        modalTitleEn = Locale.GetIn("en", "elementsNameTitle"),
         onAdd = function(name) OnCreateSubmitted(name) end,
         onRename = function(id, name) OnRenameSubmitted(id, name) end,
         onSelect = function(id) OnSelectElement(id) end,
         onDelete = function(id) OnDeleteElement(id) end,
         getDefaultName = function() return GetSuggestedName() end,
     })
+end
 
+local function BuildDetailsPanel()
+    local language = Locale.GetLanguage()
     state.placeholder = Core.CreateWidget(
         "BooCoreWidgets", "Text", state.rightPanel,
         "BMNoSelection", 20, 40, 600, 80
@@ -464,27 +324,27 @@ local function BuildUi()
         "BooCoreWidgets", "Button", state.rightPanel,
         "BMCloseDetailsButton", 580, 14, 32, 30
     )
-    RegisterButton(state.closeButton, OnDraftClicked)
+    Common.RegisterButton(state.closeButton, OnDraftClicked)
     state.settingsButton = Core.CreateWidget(
         "BossMarkerWidgets", "SettingsButton", state.rightPanel,
         "BMSettingsButton", 620, 19, 20, 20
     )
-    RegisterButton(state.settingsButton, OnSettingsClicked)
+    Common.RegisterButton(state.settingsButton, OnSettingsClicked)
     state.markersList = Core.CreateList(state.rightPanel, {
         name = "BMMarkersList",
         x = 8, y = 82, w = 600, h = 338,
-        language = state.language,
-        titleRu = "Маркеры",
-        titleEn = "Markers",
+        language = language,
+        titleRu = Locale.GetIn("ru", "markersTitle"),
+        titleEn = Locale.GetIn("en", "markersTitle"),
         addable = false,
         contextMenu = true,
         contextMenuAdd = false,
         contextMenuRename = false,
         contextMenuDelete = true,
-        deleteRu = "Удалить маркер",
-        deleteEn = "Delete marker",
-        cancelRu = "Отмена",
-        cancelEn = "Cancel",
+        deleteRu = Locale.GetIn("ru", "actionDeleteMarker"),
+        deleteEn = Locale.GetIn("en", "actionDeleteMarker"),
+        cancelRu = Locale.GetIn("ru", "actionCancel"),
+        cancelEn = Locale.GetIn("en", "actionCancel"),
         selectable = false,
         onSelect = nil,
         onDelete = function(markerId) OnMarkerDelete(markerId) end,
@@ -505,9 +365,29 @@ local function BuildUi()
         "BooCoreWidgets", "Button", state.rightPanel,
         "BMShareButton", 450, 520, 180, 34
     )
-    RegisterButton(state.loadButton, OnLoadClicked)
-    RegisterButton(state.clearButton, OnClearClicked)
-    RegisterButton(state.shareButton, OnShareClicked)
+    Common.RegisterButton(state.loadButton, OnLoadClicked)
+    Common.RegisterButton(state.clearButton, OnClearClicked)
+    Common.RegisterButton(state.shareButton, OnShareClicked)
+end
+
+local function BuildUi()
+    if Common.IsValid(state.root) then return true end
+
+    state.root = Core.CreateWidget(
+        "BooCoreWidgets", "TabHost", nil,
+        "BossMarkersTabRoot", 0, 0, 976, 656
+    )
+    if not state.root then return false end
+    pcall(function() state.root:Show(false) end)
+
+    state.leftPanel = Core.CreateCanvas(state.root, "BMElementsPanel", 8, 8, 280, 600)
+    state.rightPanel = Core.CreateCanvas(state.root, "BMDetailsPanel", 300, 8, 660, 600)
+    if not state.leftPanel or not state.rightPanel then
+        return false
+    end
+
+    BuildElementsList()
+    BuildDetailsPanel()
 
     if not state.elementsList or not state.markersList
         or not state.closeButton or not state.loadButton or not state.clearButton
@@ -517,16 +397,16 @@ local function BuildUi()
     end
 
     UpdateTextWidgets()
-    ShowWidget(state.placeholder, true)
-    ShowWidget(state.detailsTitle, false)
-    ShowWidget(state.detailsZone, false)
-    ShowWidget(state.closeButton, false)
-    ShowWidget(state.markersList.root, false)
-    ShowWidget(state.emptyHint, false)
-    ShowWidget(state.loadButton, false)
-    ShowWidget(state.clearButton, false)
-    ShowWidget(state.shareButton, false)
-    ShowWidget(state.settingsButton, true)
+    Common.ShowWidget(state.placeholder, true)
+    Common.ShowWidget(state.detailsTitle, false)
+    Common.ShowWidget(state.detailsZone, false)
+    Common.ShowWidget(state.closeButton, false)
+    Common.ShowWidget(state.markersList.root, false)
+    Common.ShowWidget(state.emptyHint, false)
+    Common.ShowWidget(state.loadButton, false)
+    Common.ShowWidget(state.clearButton, false)
+    Common.ShowWidget(state.shareButton, false)
+    Common.ShowWidget(state.settingsButton, true)
     if not state.settingsButton then
         Core.LogError("BossMarkers UI: failed to create settings button")
     end
@@ -534,7 +414,7 @@ local function BuildUi()
 end
 
 local function EnsureUi()
-    if IsValid(state.root) then return true end
+    if Common.IsValid(state.root) then return true end
     return BuildUi()
 end
 
@@ -542,11 +422,11 @@ local function UpdateDetailsLayout()
     local panelW = state.panelW
     local panelH = state.panelH
 
-    SetRect(state.placeholder, 20, math.max(40, math.floor(panelH / 2) - 30), panelW - 40, 80)
-    SetRect(state.detailsTitle, 18, 14, math.max(80, panelW - 106), 32)
-    SetRect(state.detailsZone, 18, 48, panelW - 36, 24)
-    SetRect(state.settingsButton, panelW - 78, 19, 20, 20)
-    SetRect(state.closeButton, panelW - 50, 14, 32, 30)
+    Common.SetRect(state.placeholder, 20, math.max(40, math.floor(panelH / 2) - 30), panelW - 40, 80)
+    Common.SetRect(state.detailsTitle, 18, 14, math.max(80, panelW - 106), 32)
+    Common.SetRect(state.detailsZone, 18, 48, panelW - 36, 24)
+    Common.SetRect(state.settingsButton, panelW - 78, 19, 20, 20)
+    Common.SetRect(state.closeButton, panelW - 50, 14, 32, 30)
 
     local listX, listY = 8, 82
     local listW = math.max(120, panelW - 16)
@@ -557,10 +437,10 @@ local function UpdateDetailsLayout()
         local innerRowW = math.max(40, rowW - 36)
         local textW = math.max(20, innerRowW - 44)
         for _, text in pairs(state.markerRowTexts) do
-            SetRect(text, 38, 0, textW, 32)
+            Common.SetRect(text, 38, 0, textW, 32)
         end
     end
-    SetRect(state.emptyHint, 24, listY + 68, listW - 32, 44)
+    Common.SetRect(state.emptyHint, 24, listY + 68, listW - 32, 44)
 
     local gap = 10
     local buttonW = math.min(180, math.floor((panelW - 40 - gap * 2) / 3))
@@ -568,9 +448,9 @@ local function UpdateDetailsLayout()
     local totalW = buttonW * 3 + gap * 2
     local startX = math.max(12, panelW - 20 - totalW)
     local buttonY = panelH - 46
-    SetRect(state.loadButton, startX, buttonY, buttonW, 34)
-    SetRect(state.clearButton, startX + buttonW + gap, buttonY, buttonW, 34)
-    SetRect(state.shareButton, startX + (buttonW + gap) * 2, buttonY, buttonW, 34)
+    Common.SetRect(state.loadButton, startX, buttonY, buttonW, 34)
+    Common.SetRect(state.clearButton, startX + buttonW + gap, buttonY, buttonW, 34)
+    Common.SetRect(state.shareButton, startX + (buttonW + gap) * 2, buttonY, buttonW, 34)
 end
 
 local function ApplyLayout(layout)
@@ -578,7 +458,7 @@ local function ApplyLayout(layout)
     if not EnsureUi() then return end
     if not layout or layout.visible ~= true or layout.activeId ~= TAB_ID then
         if state.settingsOpen then CloseSettings() end
-        ShowWidget(state.root, false)
+        Common.ShowWidget(state.root, false)
         state.visible = false
         state.lastVisible = false
         return
@@ -592,19 +472,19 @@ local function ApplyLayout(layout)
     local rightX = 8 + leftW + 12
     local rightW = math.max(220, w - rightX - 8)
 
-    SetRect(state.leftPanel, 8, 8, leftW, panelH)
-    SetRect(state.rightPanel, rightX, 8, rightW, panelH)
+    Common.SetRect(state.leftPanel, 8, 8, leftW, panelH)
+    Common.SetRect(state.rightPanel, rightX, 8, rightW, panelH)
     if state.elementsList then
         state.elementsList:SetBounds(8, 8, leftW, panelH)
     end
     state.panelW = rightW
     state.panelH = panelH
     UpdateDetailsLayout()
-    if IsValid(state.settings.backdrop) then
+    if Common.IsValid(state.settings.backdrop) then
         PositionSettingsModal(w, h)
     end
 
-    ShowWidget(state.root, true)
+    Common.ShowWidget(state.root, true)
     state.visible = true
     if not state.lastVisible then
         UI.RefreshElements()
@@ -613,37 +493,37 @@ local function ApplyLayout(layout)
 end
 
 RenderDetails = function(id)
-    if not IsValid(state.root) then return end
+    if not Common.IsValid(state.root) then return end
     local element = id and BMStorage.GetElement(id) or nil
     if not element then
         state.selectedId = nil
-        ShowWidget(state.placeholder, true)
-        ShowWidget(state.detailsTitle, false)
-        ShowWidget(state.detailsZone, false)
-        ShowWidget(state.closeButton, false)
+        Common.ShowWidget(state.placeholder, true)
+        Common.ShowWidget(state.detailsTitle, false)
+        Common.ShowWidget(state.detailsZone, false)
+        Common.ShowWidget(state.closeButton, false)
         if state.markersList then
             ClearListItems(state.markersList)
-            ShowWidget(state.markersList.root, false)
+            Common.ShowWidget(state.markersList.root, false)
         end
-        ShowWidget(state.emptyHint, false)
-        ShowWidget(state.loadButton, false)
-        ShowWidget(state.clearButton, false)
-        ShowWidget(state.shareButton, false)
+        Common.ShowWidget(state.emptyHint, false)
+        Common.ShowWidget(state.loadButton, false)
+        Common.ShowWidget(state.clearButton, false)
+        Common.ShowWidget(state.shareButton, false)
         return
     end
 
     state.selectedId = element.id
-    local L = GetStrings()
-    ShowWidget(state.placeholder, false)
-    ShowWidget(state.detailsTitle, true)
-    ShowWidget(state.detailsZone, true)
-    ShowWidget(state.closeButton, true)
-    ShowWidget(state.markersList.root, true)
-    ShowWidget(state.loadButton, true)
-    ShowWidget(state.clearButton, true)
-    ShowWidget(state.shareButton, true)
+    local L = Locale.Table()
+    Common.ShowWidget(state.placeholder, false)
+    Common.ShowWidget(state.detailsTitle, true)
+    Common.ShowWidget(state.detailsZone, true)
+    Common.ShowWidget(state.closeButton, true)
+    Common.ShowWidget(state.markersList.root, true)
+    Common.ShowWidget(state.loadButton, true)
+    Common.ShowWidget(state.clearButton, true)
+    Common.ShowWidget(state.shareButton, true)
 
-    SetWidgetText(state.detailsTitle, element.name)
+    Common.SetWidgetText(state.detailsTitle, element.name)
     local zoneDisplay = element.zoneName
     if type(zoneDisplay) ~= "string" or zoneDisplay == "" or zoneDisplay == element.zoneKey then
         local resolved = BMZone.GetDisplayNameForKey(element.zoneKey)
@@ -651,7 +531,7 @@ RenderDetails = function(id)
             zoneDisplay = resolved
         end
     end
-    SetWidgetText(state.detailsZone, L.zonePrefix .. tostring(zoneDisplay or element.zoneKey or ""))
+    Common.SetWidgetText(state.detailsZone, L.zonePrefix .. tostring(zoneDisplay or element.zoneKey or ""))
 
     ClearListItems(state.markersList)
     local count = 0
@@ -659,7 +539,7 @@ RenderDetails = function(id)
         local marker = element.markers[markerId]
         if type(marker) == "table" then
             count = count + 1
-            local label = MarkerLabel(markerId)
+            local label = Locale.MarkerUiLabel(markerId)
             local row = state.markersList:AddItem(markerId, label, {
                 checkable = true,
                 checked = marker.enabled ~= false,
@@ -670,18 +550,18 @@ RenderDetails = function(id)
             AttachMarkerPreview(row, markerId, label)
         end
     end
-    ShowWidget(state.emptyHint, count == 0)
+    Common.ShowWidget(state.emptyHint, count == 0)
     UpdateDetailsLayout()
 end
 
 function UI.Init(actions)
     state.actions = type(actions) == "table" and actions or {}
-    pcall(common.RegisterReactionHandler, OnButtonClick, "boo_button_click")
+    Common.InitButtons()
 end
 
 function UI.SetLanguage(language)
     if language ~= "ru" and language ~= "en" then return end
-    state.language = language
+    Locale.SetLanguage(language)
     if state.elementsList then state.elementsList:SetLanguage(language) end
     if state.markersList then state.markersList:SetLanguage(language) end
     UpdateTextWidgets()
@@ -689,10 +569,6 @@ function UI.SetLanguage(language)
     if state.root then
         RenderDetails(state.selectedId)
     end
-end
-
-function UI.GetLanguage()
-    return state.language
 end
 
 function UI.OnTabReady(params)
@@ -751,11 +627,6 @@ function UI.RefreshElements(selectId)
     end
 end
 
-function UI.RefreshDetails()
-    if not IsValid(state.root) then return end
-    RenderDetails(state.selectedId)
-end
-
 function UI.Rebuild()
     if not EnsureUi() then return end
     ApplyLayout(state.layout)
@@ -763,7 +634,7 @@ end
 
 function UI.ResetUi()
     local s = state.settings
-    if type(s) == "table" and IsValid(s.backdrop) then
+    if type(s) == "table" and Common.IsValid(s.backdrop) then
         pcall(function() s.backdrop:DestroyWidget() end)
     end
     state.root = nil
@@ -782,7 +653,7 @@ function UI.ResetUi()
     state.settingsButton = nil
     state.settings = {}
     state.settingsOpen = false
-    state.buttons = {}
+    Common.ClearButtons()
     state.visible = false
     state.lastVisible = false
     state.elementsById = {}

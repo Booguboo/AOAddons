@@ -1,14 +1,8 @@
 -- BossMarkers: current zone detection and display names.
 
 local Core = BooAddonsCore
+local Try = BMCommon.Try
 local Zone = {}
-
-local function Try(fn)
-    if type(fn) ~= "function" then return nil end
-    local ok, result = pcall(fn)
-    if ok then return result end
-    return nil
-end
 
 local function ToPlain(value)
     if value == nil then return nil end
