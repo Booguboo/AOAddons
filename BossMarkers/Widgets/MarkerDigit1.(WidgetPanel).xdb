@@ -6,12 +6,12 @@
 	<Placement>
 		<X>
 			<Align>WIDGET_ALIGN_CENTER</Align>
-			<Size>56</Size>
+			<Size>72</Size>
 		</X>
 		<Y>
 			<Align>WIDGET_ALIGN_LOW</Align>
-			<Pos>8</Pos>
-			<Size>56</Size>
+			<Pos>0</Pos>
+			<Size>72</Size>
 		</Y>
 	</Placement>
 	<Visible>false</Visible>

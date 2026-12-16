@@ -3,18 +3,18 @@
 local Markers = {}
 
 local MARKER_IDS = BMStorage.MARKER_IDS
+local NUMERIC_MARKERS = 12
 local MARKER_SIZE = { sizeX = 1.2, sizeY = 4.8 }
 local CUT_DISTANCE = 250
 local MIN_SIZE_LIMIT = 0.5
 local MAX_SIZE_LIMIT = 2.0
 
 local STYLES = {}
-for i = 1, 12 do
+for i = 1, NUMERIC_MARKERS do
     STYLES[tostring(i)] = {
         beam = { r = 1.0, g = 1.0, b = 1.0, a = 0.95 },
         badge = { r = 1.0, g = 1.0, b = 1.0, a = 1.0 },
         digit = i,
-        digitColor = { r = 0.04, g = 0.04, b = 0.04, a = 1.0 },
     }
 end
 STYLES.r = {
@@ -156,18 +156,16 @@ local function ApplyStyle(widget, id)
     pcall(function() badge = widget:GetChildUnchecked("Badge", false) end)
     if badge then
         pcall(function() badge:SetBackgroundColor(style.badge) end)
+        pcall(function() badge:Show(style.digit == nil) end)
     end
 
-    for i = 1, 12 do
+    for i = 1, NUMERIC_MARKERS do
         local digit = nil
         pcall(function()
             digit = widget:GetChildUnchecked("Digit" .. tostring(i), false)
         end)
         if digit then
             pcall(function() digit:Show(style.digit == i) end)
-            if style.digitColor then
-                pcall(function() digit:SetBackgroundColor(style.digitColor) end)
-            end
         end
     end
 end
@@ -191,13 +189,13 @@ local function ApplyPreviewLayout(widget)
     if badge then
         SetLowRect(badge, 2, 0, 22, 22)
     end
-    for i = 1, 12 do
+    for i = 1, NUMERIC_MARKERS do
         local digit = nil
         pcall(function()
             digit = widget:GetChildUnchecked("Digit" .. tostring(i), false)
         end)
         if digit then
-            SetLowRect(digit, 5, 3, 16, 16)
+            SetLowRect(digit, 2, 0, 22, 22)
         end
     end
 end
