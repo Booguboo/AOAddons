@@ -21,6 +21,9 @@ local state = {
     loadButton = nil,
     clearButton = nil,
     shareButton = nil,
+    settingsButton = nil,
+    settings = {},
+    settingsOpen = false,
     buttons = {},
     selectedId = nil,
     elementsById = {},
@@ -103,6 +106,9 @@ local function GetStrings()
             share = "Поделиться",
             add = "Создать",
             markerWord = "Метка",
+            settingsTitle = "Настройки",
+            settingsReceiveCodes = "Получать коды маркеров из личных сообщений и отряда",
+            close = "Закрыть",
         }
     end
     return {
@@ -114,6 +120,9 @@ local function GetStrings()
         share = "Share",
         add = "Create",
         markerWord = "Marker",
+        settingsTitle = "Settings",
+        settingsReceiveCodes = "Receive marker codes from private messages and party chat",
+        close = "Close",
     }
 end
 
@@ -275,6 +284,96 @@ local function UpdateTextWidgets()
     SetWidgetText(state.shareButton, L.share)
 end
 
+-- Settings modal -------------------------------------------------------------
+
+local CloseSettings
+
+local function UpdateSettingsTexts()
+    local s = state.settings
+    local L = GetStrings()
+    SetWidgetText(s.title, L.settingsTitle)
+    SetWidgetText(s.label, L.settingsReceiveCodes)
+    SetWidgetText(s.closeButton, L.close)
+    if s.checkbox and type(s.checkbox.SetChecked) == "function" then
+        s.checkbox:SetChecked(BMSettings.GetReceiveCodes(), true)
+    end
+end
+
+local function PositionSettingsModal(width, height)
+    local s = state.settings
+    if not IsValid(s.backdrop) or not IsValid(s.panel) then return end
+    local layout = state.layout
+    local w = width or (layout and tonumber(layout.w)) or 976
+    local h = height or (layout and tonumber(layout.h)) or 656
+    if w <= 0 then w = 976 end
+    if h <= 0 then h = 656 end
+    SetRect(s.backdrop, 0, 0, w, h)
+    local panelW, panelH = 520, 190
+    SetRect(s.panel, math.floor((w - panelW) / 2), math.floor((h - panelH) / 2), panelW, panelH)
+end
+
+local function EnsureSettings()
+    local s = state.settings
+    if IsValid(s.backdrop) and IsValid(s.panel) then return true end
+    if not IsValid(state.root) then return false end
+
+    local backdrop = Core.CreateWidget(
+        "BooCoreWidgets", "ModalBackdrop", state.root,
+        "BMSettingsBackdrop", 0, 0, 976, 656
+    )
+    if not backdrop then return false end
+    pcall(function() backdrop:SetPriority(9500) end)
+    pcall(function() backdrop:Show(false) end)
+
+    local panel = Core.CreateWidget(
+        "BooCoreWidgets", "ModalPanel", backdrop,
+        "BMSettingsPanel", 0, 0, 520, 190
+    )
+    if not panel then
+        pcall(function() backdrop:DestroyWidget() end)
+        return false
+    end
+    pcall(function()
+        panel:SetTransparentInput(false)
+        panel:SetPickChildrenOnly(true)
+    end)
+    s.backdrop = backdrop
+    s.panel = panel
+    s.title = Core.CreateWidget("BooCoreWidgets", "Text", panel, "BMSettingsTitle", 20, 14, 480, 28)
+    s.label = Core.CreateWidget("BooCoreWidgets", "Text", panel, "BMSettingsReceiveCodesLabel", 64, 62, 436, 54)
+    s.checkbox = Core.CreateCheckbox(panel, {
+        name = "BMSettingsReceiveCodes",
+        x = 24, y = 68, size = 16,
+        checked = BMSettings.GetReceiveCodes(),
+        onChange = function(_, checked)
+            BMSettings.SetReceiveCodes(checked == true)
+        end,
+    })
+    s.closeButton = Core.CreateWidget("BooCoreWidgets", "Button", panel, "BMSettingsClose", 20, 140, 480, 34)
+    if s.closeButton then
+        RegisterButton(s.closeButton, function() CloseSettings() end)
+    end
+    UpdateSettingsTexts()
+    PositionSettingsModal()
+    return true
+end
+
+local function OnSettingsClicked()
+    if not EnsureSettings() then return end
+    UpdateSettingsTexts()
+    PositionSettingsModal()
+    pcall(function() state.settings.backdrop:Show(true) end)
+    state.settingsOpen = true
+end
+
+CloseSettings = function()
+    state.settingsOpen = false
+    local s = state.settings
+    if type(s) == "table" and IsValid(s.backdrop) then
+        pcall(function() s.backdrop:Show(false) end)
+    end
+end
+
 local function BuildUi()
     if IsValid(state.root) then return true end
 
@@ -332,6 +431,11 @@ local function BuildUi()
         "BMCloseDetailsButton", 580, 14, 32, 30
     )
     RegisterButton(state.closeButton, OnDraftClicked)
+    state.settingsButton = Core.CreateWidget(
+        "BossMarkerWidgets", "SettingsButton", state.rightPanel,
+        "BMSettingsButton", 620, 19, 20, 20
+    )
+    RegisterButton(state.settingsButton, OnSettingsClicked)
     state.markersList = Core.CreateList(state.rightPanel, {
         name = "BMMarkersList",
         x = 8, y = 82, w = 600, h = 338,
@@ -388,6 +492,10 @@ local function BuildUi()
     ShowWidget(state.loadButton, false)
     ShowWidget(state.clearButton, false)
     ShowWidget(state.shareButton, false)
+    ShowWidget(state.settingsButton, true)
+    if not state.settingsButton then
+        Core.LogError("BossMarkers UI: failed to create settings button")
+    end
     return true
 end
 
@@ -401,9 +509,10 @@ local function UpdateDetailsLayout()
     local panelH = state.panelH
 
     SetRect(state.placeholder, 20, math.max(40, math.floor(panelH / 2) - 30), panelW - 40, 80)
-    SetRect(state.detailsTitle, 18, 14, math.max(80, panelW - 36 - 38), 32)
+    SetRect(state.detailsTitle, 18, 14, math.max(80, panelW - 106), 32)
     SetRect(state.detailsZone, 18, 48, panelW - 36, 24)
-    SetRect(state.closeButton, panelW - 18 - 32, 14, 32, 30)
+    SetRect(state.closeButton, panelW - 78, 14, 32, 30)
+    SetRect(state.settingsButton, panelW - 38, 19, 20, 20)
 
     local listX, listY = 8, 82
     local listW = math.max(120, panelW - 16)
@@ -428,6 +537,7 @@ local function ApplyLayout(layout)
     layout = layout or state.layout
     if not EnsureUi() then return end
     if not layout or layout.visible ~= true or layout.activeId ~= TAB_ID then
+        if state.settingsOpen then CloseSettings() end
         ShowWidget(state.root, false)
         state.visible = false
         state.lastVisible = false
@@ -450,6 +560,9 @@ local function ApplyLayout(layout)
     state.panelW = rightW
     state.panelH = panelH
     UpdateDetailsLayout()
+    if IsValid(state.settings.backdrop) then
+        PositionSettingsModal(w, h)
+    end
 
     ShowWidget(state.root, true)
     state.visible = true
@@ -530,6 +643,7 @@ function UI.SetLanguage(language)
     if state.elementsList then state.elementsList:SetLanguage(language) end
     if state.markersList then state.markersList:SetLanguage(language) end
     UpdateTextWidgets()
+    UpdateSettingsTexts()
     if state.root then
         RenderDetails(state.selectedId)
     end
@@ -606,6 +720,10 @@ function UI.Rebuild()
 end
 
 function UI.ResetUi()
+    local s = state.settings
+    if type(s) == "table" and IsValid(s.backdrop) then
+        pcall(function() s.backdrop:DestroyWidget() end)
+    end
     state.root = nil
     state.leftPanel = nil
     state.rightPanel = nil
@@ -619,6 +737,9 @@ function UI.ResetUi()
     state.loadButton = nil
     state.clearButton = nil
     state.shareButton = nil
+    state.settingsButton = nil
+    state.settings = {}
+    state.settingsOpen = false
     state.buttons = {}
     state.visible = false
     state.lastVisible = false

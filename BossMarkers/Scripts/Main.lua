@@ -570,7 +570,7 @@ local function DoShareCommand(tokens)
         ), "error")
         return
     end
-    local zoneKey = BMZone.GetCurrent()
+    local zoneKey, zoneDisplay = BMZone.GetCurrent()
     if not zoneKey then
         Notify(T("Не удалось определить текущую зону.", "Could not determine the current zone."), "error")
         return
@@ -598,6 +598,13 @@ local function DoShareCommand(tokens)
     local elementName = nil
     if active and active.zoneKey == zoneKey then
         elementName = active.name
+    else
+        local zoneLabel = tostring(zoneDisplay or zoneKey)
+        if state.language == "ru" then
+            elementName = "Маркеры: " .. zoneLabel
+        else
+            elementName = "Markers: " .. zoneLabel
+        end
     end
     local code = BMShare.BuildCode(zoneKey, mode, entries, elementName)
     if not code then
@@ -686,29 +693,18 @@ end
 
 local function OnSharedAccept(offer)
     local trimmedName = Core.Trim(offer.name or "")
-    if trimmedName ~= "" then
-        local existing = BMStorage.FindElementByName(trimmedName)
-        if existing then
-            BMDialogs.PromptConflict(offer, existing)
-            return
-        end
-        local element, errorCode = BMStorage.SaveReceivedElement(
-            offer.zoneKey, offer.zoneDisplay, offer.markers, trimmedName
-        )
-        if not element then
-            Notify(SaveErrorText(errorCode), "error")
-            BMDialogs.ResolveCurrent()
-            return
-        end
-        FinishReceivedSave(element)
+    if trimmedName == "" then
+        Notify(SaveErrorText("EMPTY_NAME"), "error")
         BMDialogs.ResolveCurrent()
         return
     end
-
-    -- Legacy BMS1 code without an element name.
-    local label = state.language == "ru" and "получено" or "shared"
-    local element, errorCode = BMStorage.CreateReceivedElement(
-        offer.zoneKey, offer.zoneDisplay, offer.markers, label
+    local existing = BMStorage.FindElementByName(trimmedName)
+    if existing then
+        BMDialogs.PromptConflict(offer, existing)
+        return
+    end
+    local element, errorCode = BMStorage.SaveReceivedElement(
+        offer.zoneKey, offer.zoneDisplay, offer.markers, trimmedName
     )
     if not element then
         Notify(SaveErrorText(errorCode), "error")
@@ -773,6 +769,7 @@ local function OnChatMessage(params)
         and chatType ~= CHAT_TYPE_WHISPER then
         return
     end
+    if not BMSettings.GetReceiveCodes() then return end
     local text = Try(function()
         return Core.FromWide(params.msg)
     end)
@@ -898,6 +895,7 @@ local function Init()
 
     state.language = GetCoreLanguage()
     BMStorage.Load()
+    BMSettings.Load()
     BMMarkers.Init()
     BMDialogs.Init()
     BMDialogs.SetLanguage(state.language)

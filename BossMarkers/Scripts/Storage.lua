@@ -488,17 +488,6 @@ local function CreateElementRecord(zoneKey, zoneDisplay, markers, name, duplicat
     return element
 end
 
-function Storage.CreateReceivedElement(zoneKey, zoneDisplay, markers, label)
-    if not data then return nil, "NOT_LOADED" end
-    local display = Core.Trim(zoneDisplay or "")
-    if display == "" and type(zoneKey) == "string" then
-        display = BMZone.GetDisplayNameForKey(zoneKey)
-    end
-    local baseName = display .. " — " .. Core.Trim(label or "получено")
-    local name = UniqueNameIn(data.elements, baseName)
-    return CreateElementRecord(zoneKey, zoneDisplay, markers, name, false)
-end
-
 function Storage.SaveReceivedElement(zoneKey, zoneDisplay, markers, name)
     return CreateElementRecord(zoneKey, zoneDisplay, markers, name, true)
 end
