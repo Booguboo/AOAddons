@@ -27,6 +27,7 @@ local state = {
     buttons = {},
     selectedId = nil,
     elementsById = {},
+    markerRowTexts = {},
     layout = nil,
     visible = false,
     lastVisible = false,
@@ -145,6 +146,9 @@ local function ClearListItems(list)
         list:RemoveItem(id)
     end
     list.selectedId = nil
+    if list == state.markersList then
+        state.markerRowTexts = {}
+    end
 end
 
 local function OnButtonClick(params)
@@ -159,6 +163,21 @@ local function OnButtonClick(params)
 end
 
 local RenderDetails
+
+local function AttachMarkerPreview(row, markerId, label)
+    if not IsValid(row) then return end
+    local preview = BMMarkers.CreatePreview(markerId, row, 6, 0, 26, 32)
+    if not preview then return end
+    SetWidgetText(row, "")
+    local text = Core.CreateWidget(
+        "BooCoreWidgets", "Text", row,
+        "BMMarkerText_" .. Core.SafeId(markerId), 38, 0, 200, 32
+    )
+    if text then
+        SetWidgetText(text, label)
+        state.markerRowTexts[markerId] = text
+    end
+end
 
 local function GetSuggestedName()
     local zoneKey, zoneDisplay = nil, nil
@@ -519,6 +538,12 @@ local function UpdateDetailsLayout()
     local listH = math.max(90, panelH - listY - 54)
     if state.markersList then
         state.markersList:SetBounds(listX, listY, listW, listH)
+        local rowW = math.max(60, listW - 16 - 28)
+        local innerRowW = math.max(40, rowW - 36)
+        local textW = math.max(20, innerRowW - 44)
+        for _, text in pairs(state.markerRowTexts) do
+            SetRect(text, 38, 0, textW, 32)
+        end
     end
     SetRect(state.emptyHint, 24, listY + 68, listW - 32, 44)
 
@@ -619,13 +644,15 @@ RenderDetails = function(id)
         local marker = element.markers[markerId]
         if type(marker) == "table" then
             count = count + 1
-            state.markersList:AddItem(markerId, MarkerLabel(markerId), {
+            local label = MarkerLabel(markerId)
+            local row = state.markersList:AddItem(markerId, label, {
                 checkable = true,
                 checked = marker.enabled ~= false,
                 onToggle = function(clickedId, checked)
                     OnMarkerToggled(clickedId, checked)
                 end,
             })
+            AttachMarkerPreview(row, markerId, label)
         end
     end
     ShowWidget(state.emptyHint, count == 0)
@@ -744,6 +771,7 @@ function UI.ResetUi()
     state.visible = false
     state.lastVisible = false
     state.elementsById = {}
+    state.markerRowTexts = {}
 end
 
 UI.TAB_ID = TAB_ID

@@ -44,6 +44,7 @@ STYLES.o = {
 
 local addonForm = nil
 local templateDesc = nil
+local previewDesc = nil
 local wtControl3D = nil
 local activeWidgets = {}
 local refreshCall = nil
@@ -88,6 +89,22 @@ local function ResolveTemplate()
         end)
     end
     return templateDesc
+end
+
+local function ResolvePreviewTemplate()
+    if previewDesc then return previewDesc end
+    local form = ResolveMainForm()
+    if not form then return nil end
+    local widget = nil
+    pcall(function()
+        widget = form:GetChildUnchecked("MarkerPreview", false)
+    end)
+    if widget then
+        pcall(function()
+            previewDesc = widget:GetWidgetDesc()
+        end)
+    end
+    return previewDesc
 end
 
 local function ResolveControl3D()
@@ -153,6 +170,63 @@ local function ApplyStyle(widget, id)
             end
         end
     end
+end
+
+local function SetLowRect(widget, x, y, w, h)
+    pcall(function()
+        widget:SetPlacementPlain({
+            alignX = WIDGET_ALIGN_LOW,
+            alignY = WIDGET_ALIGN_LOW,
+            posX = x or 0,
+            posY = y or 0,
+            sizeX = w or 100,
+            sizeY = h or 32,
+        })
+    end)
+end
+
+local function ApplyPreviewLayout(widget)
+    local badge = nil
+    pcall(function() badge = widget:GetChildUnchecked("Badge", false) end)
+    if badge then
+        SetLowRect(badge, 2, 0, 22, 22)
+    end
+    for i = 1, 12 do
+        local digit = nil
+        pcall(function()
+            digit = widget:GetChildUnchecked("Digit" .. tostring(i), false)
+        end)
+        if digit then
+            SetLowRect(digit, 5, 3, 16, 16)
+        end
+    end
+end
+
+function Markers.CreatePreview(id, parent, x, y, w, h)
+    local form = ResolveMainForm()
+    local desc = ResolvePreviewTemplate()
+    if not form or not desc or not parent then return nil end
+
+    local widget = nil
+    local okCreate, createError = pcall(function()
+        widget = form:CreateChildByDesc(desc)
+    end)
+    if not okCreate or not widget then
+        LogError("preview CreateChildByDesc failed: " .. tostring(createError))
+        return nil
+    end
+
+    ApplyStyle(widget, id)
+    ApplyPreviewLayout(widget)
+    pcall(function()
+        widget:SetName("BMMarkerPreview_" .. tostring(id):gsub("[^%w_]", "_"))
+    end)
+    pcall(function()
+        parent:AddChild(widget)
+    end)
+    SetLowRect(widget, x or 0, y or 0, w or 26, h or 32)
+    pcall(function() widget:Show(true) end)
+    return widget
 end
 
 local function CreateMarkerWidget(id, marker)
@@ -320,6 +394,7 @@ function Markers.ResetUi()
     CancelRetryCall()
     addonForm = nil
     templateDesc = nil
+    previewDesc = nil
     wtControl3D = nil
     activeWidgets = {}
     retryCount = 0
@@ -332,6 +407,7 @@ function Markers.Shutdown()
     ClearActiveWidgets()
     addonForm = nil
     templateDesc = nil
+    previewDesc = nil
     wtControl3D = nil
     retryCount = 0
 end
