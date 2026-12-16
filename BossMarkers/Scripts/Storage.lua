@@ -1,20 +1,15 @@
 -- BossMarkers: persistent elements, drafts and legacy migration.
 
 local Core = BooAddonsCore
+local Common = BMCommon
 local Storage = {}
 
 local DATA_SECTION = "BossMarkers_Data"
 local LEGACY_SECTION = "BossMarkers"
 local DATA_VERSION = 2
 
-local MARKER_IDS = {
-    "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12",
-    "r", "b", "g", "p", "y", "o",
-}
-local MARKER_SET = {}
-for _, id in ipairs(MARKER_IDS) do
-    MARKER_SET[id] = true
-end
+local MARKER_IDS = Common.MARKER_IDS
+local MARKER_SET = Common.MARKER_SET
 
 local data = nil
 local pendingLegacy = {}
@@ -151,6 +146,47 @@ local function UniqueNameIn(elements, baseName)
         index = index + 1
     end
     return candidate
+end
+
+local function ResolveZoneDisplay(zoneKey, zoneDisplay)
+    local display = Core.Trim(zoneDisplay or "")
+    if display == "" then
+        display = BMZone.GetDisplayNameForKey(zoneKey)
+    end
+    return display
+end
+
+local function BuildElementMarkers(markers)
+    local result = {}
+    if type(markers) ~= "table" then return result end
+    for _, id in ipairs(MARKER_IDS) do
+        local marker = NormalizeMarker(markers[id], false)
+        if marker then
+            result[id] = {
+                posX = marker.posX,
+                posY = marker.posY,
+                posZ = marker.posZ,
+                enabled = true,
+            }
+        end
+    end
+    return result
+end
+
+local function AllocateElement(zoneKey, zoneDisplay, elementName, elementMarkers)
+    data.nextId = (tonumber(data.nextId) or 0) + 1
+    data.nextSeq = (tonumber(data.nextSeq) or 0) + 1
+    local id = "e" .. tostring(data.nextId)
+    local element = {
+        id = id,
+        name = elementName,
+        zoneKey = zoneKey,
+        zoneName = ResolveZoneDisplay(zoneKey, zoneDisplay),
+        markers = elementMarkers,
+        seq = data.nextSeq,
+    }
+    data.elements[id] = element
+    return element
 end
 
 local function BuildFromLegacy()
@@ -419,31 +455,16 @@ function Storage.SaveAsElement(name, zoneKey, zoneDisplay)
 
     local markers = {}
     for _, entry in ipairs(entries) do
-        markers[entry.id] = {
-            posX = entry.marker.posX,
-            posY = entry.marker.posY,
-            posZ = entry.marker.posZ,
-            enabled = true,
-        }
+        markers[entry.id] = entry.marker
+    end
+    local elementMarkers = BuildElementMarkers(markers)
+    if next(elementMarkers) == nil then
+        return nil, "NO_MARKERS"
     end
 
-    data.nextId = (tonumber(data.nextId) or 0) + 1
-    data.nextSeq = (tonumber(data.nextSeq) or 0) + 1
-    local id = "e" .. tostring(data.nextId)
-    local display = Core.Trim(zoneDisplay or "")
-    if display == "" then display = BMZone.GetDisplayNameForKey(zoneKey) end
-
-    local element = {
-        id = id,
-        name = normalizedName,
-        zoneKey = zoneKey,
-        zoneName = display,
-        markers = markers,
-        seq = data.nextSeq,
-    }
-    data.elements[id] = element
+    local element = AllocateElement(zoneKey, zoneDisplay, normalizedName, elementMarkers)
     data.drafts[zoneKey] = nil
-    data.activeId = id
+    data.activeId = element.id
     Storage.Save()
     return element
 end
@@ -459,31 +480,8 @@ local function CreateElementRecord(zoneKey, zoneDisplay, markers, name, duplicat
     local normalizedMarkers = NormalizeMarkers(markers, false)
     if next(normalizedMarkers) == nil then return nil, "NO_MARKERS" end
 
-    local elementMarkers = {}
-    for markerId, marker in pairs(normalizedMarkers) do
-        elementMarkers[markerId] = {
-            posX = marker.posX,
-            posY = marker.posY,
-            posZ = marker.posZ,
-            enabled = true,
-        }
-    end
-
-    local display = Core.Trim(zoneDisplay or "")
-    if display == "" then display = BMZone.GetDisplayNameForKey(zoneKey) end
-
-    data.nextId = (tonumber(data.nextId) or 0) + 1
-    data.nextSeq = (tonumber(data.nextSeq) or 0) + 1
-    local id = "e" .. tostring(data.nextId)
-    local element = {
-        id = id,
-        name = normalizedName,
-        zoneKey = zoneKey,
-        zoneName = display,
-        markers = elementMarkers,
-        seq = data.nextSeq,
-    }
-    data.elements[id] = element
+    local elementMarkers = BuildElementMarkers(normalizedMarkers)
+    local element = AllocateElement(zoneKey, zoneDisplay, normalizedName, elementMarkers)
     Storage.Save()
     return element
 end
@@ -499,17 +497,8 @@ function Storage.OverwriteElement(id, zoneKey, zoneDisplay, markers)
     local normalizedMarkers = NormalizeMarkers(markers, false)
     if next(normalizedMarkers) == nil then return nil, "NO_MARKERS" end
 
-    local elementMarkers = {}
-    for markerId, marker in pairs(normalizedMarkers) do
-        elementMarkers[markerId] = {
-            posX = marker.posX,
-            posY = marker.posY,
-            posZ = marker.posZ,
-            enabled = true,
-        }
-    end
-    local display = Core.Trim(zoneDisplay or "")
-    if display == "" then display = BMZone.GetDisplayNameForKey(zoneKey) end
+    local elementMarkers = BuildElementMarkers(normalizedMarkers)
+    local display = ResolveZoneDisplay(zoneKey, zoneDisplay)
     element.zoneKey = zoneKey
     element.zoneName = display
     element.markers = elementMarkers

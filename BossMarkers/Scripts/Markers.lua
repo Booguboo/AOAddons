@@ -1,5 +1,7 @@
 -- BossMarkers: 3D marker widgets in the world.
 
+local Core = BooAddonsCore
+local Common = BMCommon
 local Markers = {}
 
 local MARKER_IDS = BMStorage.MARKER_IDS
@@ -9,38 +11,24 @@ local CUT_DISTANCE = 250
 local MIN_SIZE_LIMIT = 0.5
 local MAX_SIZE_LIMIT = 2.0
 
-local STYLES = {}
-for i = 1, NUMERIC_MARKERS do
-    STYLES[tostring(i)] = {
-        beam = { r = 1.0, g = 1.0, b = 1.0, a = 0.95 },
-        badge = { r = 1.0, g = 1.0, b = 1.0, a = 1.0 },
-        digit = i,
+local function NewStyle(beamR, beamG, beamB, badgeR, badgeG, badgeB, digit)
+    return {
+        beam = { r = beamR, g = beamG, b = beamB, a = 0.95 },
+        badge = { r = badgeR, g = badgeG, b = badgeB, a = 1.0 },
+        digit = digit,
     }
 end
-STYLES.r = {
-    beam = { r = 1.0, g = 0.16, b = 0.16, a = 0.95 },
-    badge = { r = 1.0, g = 0.22, b = 0.22, a = 1.0 },
-}
-STYLES.b = {
-    beam = { r = 0.18, g = 0.50, b = 1.0, a = 0.95 },
-    badge = { r = 0.28, g = 0.62, b = 1.0, a = 1.0 },
-}
-STYLES.g = {
-    beam = { r = 0.18, g = 0.90, b = 0.30, a = 0.95 },
-    badge = { r = 0.25, g = 1.0, b = 0.40, a = 1.0 },
-}
-STYLES.p = {
-    beam = { r = 0.65, g = 0.25, b = 1.0, a = 0.95 },
-    badge = { r = 0.74, g = 0.38, b = 1.0, a = 1.0 },
-}
-STYLES.y = {
-    beam = { r = 1.0, g = 0.90, b = 0.15, a = 0.95 },
-    badge = { r = 1.0, g = 0.95, b = 0.30, a = 1.0 },
-}
-STYLES.o = {
-    beam = { r = 1.0, g = 0.50, b = 0.05, a = 0.95 },
-    badge = { r = 1.0, g = 0.58, b = 0.15, a = 1.0 },
-}
+
+local STYLES = {}
+for i = 1, NUMERIC_MARKERS do
+    STYLES[tostring(i)] = NewStyle(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, i)
+end
+STYLES.r = NewStyle(1.0, 0.16, 0.16, 1.0, 0.22, 0.22)
+STYLES.b = NewStyle(0.18, 0.50, 1.0, 0.28, 0.62, 1.0)
+STYLES.g = NewStyle(0.18, 0.90, 0.30, 0.25, 1.0, 0.40)
+STYLES.p = NewStyle(0.65, 0.25, 1.0, 0.74, 0.38, 1.0)
+STYLES.y = NewStyle(1.0, 0.90, 0.15, 1.0, 0.95, 0.30)
+STYLES.o = NewStyle(1.0, 0.50, 0.05, 1.0, 0.58, 0.15)
 
 local addonForm = nil
 local templateDesc = nil
@@ -52,22 +40,11 @@ local retryCall = nil
 local retryCount = 0
 
 local Refresh
-local ScheduleRetry
-
-local function LogInfo(message)
-    pcall(common.LogInfo, "BossMarkers", tostring(message))
-end
-
-local function LogError(message)
-    pcall(common.LogError, "BossMarkers", tostring(message))
-end
 
 local function ResolveMainForm()
     if not addonForm then
-        local form = rawget(_G, "mainForm")
-        if form then
-            addonForm = form
-        else
+        addonForm = Core.GetConsumerForm()
+        if not addonForm then
             local ok, result = pcall(common.GetAddonMainForm, "BossMarkers")
             if ok then addonForm = result end
         end
@@ -75,14 +52,19 @@ local function ResolveMainForm()
     return addonForm
 end
 
+local function GetChild(widget, name)
+    local child = nil
+    pcall(function()
+        child = widget:GetChildUnchecked(name, false)
+    end)
+    return child
+end
+
 local function ResolveTemplate()
     if templateDesc then return templateDesc end
     local form = ResolveMainForm()
     if not form then return nil end
-    local widget = nil
-    pcall(function()
-        widget = form:GetChildUnchecked("MarkerTemplate", false)
-    end)
+    local widget = GetChild(form, "MarkerTemplate")
     if widget then
         pcall(function()
             templateDesc = widget:GetWidgetDesc()
@@ -95,10 +77,7 @@ local function ResolvePreviewTemplate()
     if previewDesc then return previewDesc end
     local form = ResolveMainForm()
     if not form then return nil end
-    local widget = nil
-    pcall(function()
-        widget = form:GetChildUnchecked("MarkerPreview", false)
-    end)
+    local widget = GetChild(form, "MarkerPreview")
     if widget then
         pcall(function()
             previewDesc = widget:GetWidgetDesc()
@@ -111,14 +90,9 @@ local function ResolveControl3D()
     if wtControl3D then return wtControl3D end
     local stateMainForm = rawget(_G, "stateMainForm")
     if not stateMainForm then return nil end
-    local mainAddonForm = nil
-    pcall(function()
-        mainAddonForm = stateMainForm:GetChildUnchecked("MainAddonMainForm", false)
-    end)
+    local mainAddonForm = GetChild(stateMainForm, "MainAddonMainForm")
     if not mainAddonForm then return nil end
-    pcall(function()
-        wtControl3D = mainAddonForm:GetChildUnchecked("MainScreenControl3D", false)
-    end)
+    wtControl3D = GetChild(mainAddonForm, "MainScreenControl3D")
     return wtControl3D
 end
 
@@ -152,50 +126,29 @@ local function ApplyStyle(widget, id)
     if not style then return end
     pcall(function() widget:SetBackgroundColor(style.beam) end)
 
-    local badge = nil
-    pcall(function() badge = widget:GetChildUnchecked("Badge", false) end)
+    local badge = GetChild(widget, "Badge")
     if badge then
         pcall(function() badge:SetBackgroundColor(style.badge) end)
         pcall(function() badge:Show(style.digit == nil) end)
     end
 
     for i = 1, NUMERIC_MARKERS do
-        local digit = nil
-        pcall(function()
-            digit = widget:GetChildUnchecked("Digit" .. tostring(i), false)
-        end)
+        local digit = GetChild(widget, "Digit" .. tostring(i))
         if digit then
             pcall(function() digit:Show(style.digit == i) end)
         end
     end
 end
 
-local function SetLowRect(widget, x, y, w, h)
-    pcall(function()
-        widget:SetPlacementPlain({
-            alignX = WIDGET_ALIGN_LOW,
-            alignY = WIDGET_ALIGN_LOW,
-            posX = x or 0,
-            posY = y or 0,
-            sizeX = w or 100,
-            sizeY = h or 32,
-        })
-    end)
-end
-
 local function ApplyPreviewLayout(widget)
-    local badge = nil
-    pcall(function() badge = widget:GetChildUnchecked("Badge", false) end)
+    local badge = GetChild(widget, "Badge")
     if badge then
-        SetLowRect(badge, 2, 0, 22, 22)
+        Common.SetRect(badge, 2, 0, 22, 22)
     end
     for i = 1, NUMERIC_MARKERS do
-        local digit = nil
-        pcall(function()
-            digit = widget:GetChildUnchecked("Digit" .. tostring(i), false)
-        end)
+        local digit = GetChild(widget, "Digit" .. tostring(i))
         if digit then
-            SetLowRect(digit, 2, 0, 22, 22)
+            Common.SetRect(digit, 2, 0, 22, 22)
         end
     end
 end
@@ -210,7 +163,7 @@ function Markers.CreatePreview(id, parent, x, y, w, h)
         widget = form:CreateChildByDesc(desc)
     end)
     if not okCreate or not widget then
-        LogError("preview CreateChildByDesc failed: " .. tostring(createError))
+        Common.LogError("preview CreateChildByDesc failed: " .. tostring(createError))
         return nil
     end
 
@@ -222,7 +175,7 @@ function Markers.CreatePreview(id, parent, x, y, w, h)
     pcall(function()
         parent:AddChild(widget)
     end)
-    SetLowRect(widget, x or 0, y or 0, w or 26, h or 32)
+    Common.SetRect(widget, x or 0, y or 0, w or 26, h or 32)
     pcall(function() widget:Show(true) end)
     return widget
 end
@@ -232,7 +185,7 @@ local function CreateMarkerWidget(id, marker)
     local desc = ResolveTemplate()
     local form = ResolveMainForm()
     if not control3D or not desc or not form then
-        LogError(string.format(
+        Common.LogError(string.format(
             "marker UI is not ready: control3D=%s template=%s form=%s",
             tostring(control3D ~= nil), tostring(desc ~= nil), tostring(form ~= nil)
         ))
@@ -244,7 +197,7 @@ local function CreateMarkerWidget(id, marker)
         widget = form:CreateChildByDesc(desc)
     end)
     if not okCreate or not widget then
-        LogError("CreateChildByDesc failed: " .. tostring(createError))
+        Common.LogError("CreateChildByDesc failed: " .. tostring(createError))
         return nil
     end
 
@@ -267,7 +220,7 @@ local function CreateMarkerWidget(id, marker)
         widget:Show(true)
     end)
     if not okAdd then
-        LogError("AddWidget3D failed: " .. tostring(addError))
+        Common.LogError("AddWidget3D failed: " .. tostring(addError))
         pcall(function() widget:DestroyWidget() end)
         return nil
     end
@@ -318,6 +271,29 @@ local function Sync(markers)
     return not failed
 end
 
+local function CancelRefreshCall()
+    if refreshCall then
+        pcall(common.CancelDelayedCall, refreshCall)
+        refreshCall = nil
+    end
+end
+
+local function CancelRetryCall()
+    if retryCall then
+        pcall(common.CancelDelayedCall, retryCall)
+        retryCall = nil
+    end
+end
+
+local function ScheduleRetry()
+    if retryCall or retryCount >= 10 then return end
+    retryCount = retryCount + 1
+    retryCall = common.DelayedCall(1000, function()
+        retryCall = nil
+        Refresh()
+    end)
+end
+
 Refresh = function()
     if not avatar.IsExist() then
         ClearActiveWidgets()
@@ -344,33 +320,10 @@ Refresh = function()
     end
 end
 
-local function CancelRefreshCall()
-    if refreshCall then
-        pcall(common.CancelDelayedCall, refreshCall)
-        refreshCall = nil
-    end
-end
-
-local function CancelRetryCall()
-    if retryCall then
-        pcall(common.CancelDelayedCall, retryCall)
-        retryCall = nil
-    end
-end
-
 function Markers.ScheduleRefresh(delayMs)
     CancelRefreshCall()
     refreshCall = common.DelayedCall(delayMs, function()
         refreshCall = nil
-        Refresh()
-    end)
-end
-
-ScheduleRetry = function()
-    if retryCall or retryCount >= 10 then return end
-    retryCount = retryCount + 1
-    retryCall = common.DelayedCall(1000, function()
-        retryCall = nil
         Refresh()
     end)
 end
@@ -399,21 +352,10 @@ function Markers.ResetUi()
     Markers.ScheduleRefresh(300)
 end
 
-function Markers.Shutdown()
-    CancelRefreshCall()
-    CancelRetryCall()
-    ClearActiveWidgets()
-    addonForm = nil
-    templateDesc = nil
-    previewDesc = nil
-    wtControl3D = nil
-    retryCount = 0
-end
-
 function Markers.Init()
     ResolveMainForm()
     ResolveTemplate()
-    LogInfo("markers initialized")
+    Common.LogInfo("markers initialized")
 end
 
 Global("BMMarkers", Markers)
