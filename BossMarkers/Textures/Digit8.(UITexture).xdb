@@ -10,12 +10,12 @@
 	<realHeight>64</realHeight>
 	<disableLODControl>false</disableLODControl>
 	<alphaTex>true</alphaTex>
-	<binaryFileSize>249</binaryFileSize>
+	<binaryFileSize>1192</binaryFileSize>
 	<binaryFile href="Digit8.(UITexture).bin" />
 	<binaryFileSize2>0</binaryFileSize2>
 	<binaryFile2 href="" />
 	<sourceFile href="Digit8.tga" />
-	<sourceFileCRC>1542628791</sourceFileCRC>
+	<sourceFileCRC>2370351685</sourceFileCRC>
 	<wrap>false</wrap>
 	<atlasPart>true</atlasPart>
 	<isRealTimeLoading>false</isRealTimeLoading>
