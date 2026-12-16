@@ -1,5 +1,6 @@
--- BossMarkers: BMS1 share code encoding/decoding.
+-- BossMarkers: BMS2 share code encoding/decoding.
 
+local Core = BooAddonsCore
 local Share = {}
 
 local MARKER_IDS = BMStorage.MARKER_IDS
@@ -8,7 +9,10 @@ for index, id in ipairs(MARKER_IDS) do
     MARKER_INDEX[id] = index
 end
 
-local SHARE_PREFIX = "BMS1"
+local SHARE_PREFIX = "BMS2"
+-- Keep share codes within the chat message length limit. Long element names
+-- are truncated (by whole UTF-8 symbols) so the BMS2 code stays sendable.
+local MAX_CHAT_CODE_LENGTH = 240
 local BASE64_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
 local BASE64_LOOKUP = {}
 for index = 1, #BASE64_ALPHABET do
@@ -136,18 +140,47 @@ local function PackMarkers(entries)
     return Base64Encode(bytes)
 end
 
+local function TruncateUtf8(value, maxBytes)
+    if #value <= maxBytes then return value end
+    if maxBytes <= 0 then return "" end
+    local cut = maxBytes
+    while cut > 0 do
+        local nextByte = value:byte(cut + 1)
+        if not nextByte or nextByte < 0x80 or nextByte >= 0xC0 then
+            break
+        end
+        cut = cut - 1
+    end
+    return value:sub(1, cut)
+end
+
 function Share.BuildCode(zoneKey, mode, entries, elementName)
     if type(zoneKey) ~= "string" or zoneKey == "" then return nil end
     if mode ~= "A" and mode ~= "M" then mode = "M" end
     if type(entries) ~= "table" or #entries == 0 then return nil end
+    if type(elementName) ~= "string" then return nil end
+    elementName = Core.Trim(elementName)
+    if elementName == "" then return nil end
+
     local data = PackMarkers(entries)
-    if type(elementName) == "string" and elementName ~= "" then
-        local encodedName = EncodeString(elementName)
-        if encodedName and encodedName ~= "" then
-            return "BMS2|" .. encodedName .. "|" .. zoneKey .. "|" .. mode .. "|" .. data
+    local prefix = SHARE_PREFIX .. "|"
+    local suffix = "|" .. zoneKey .. "|" .. mode .. "|" .. data
+    local encodedName = EncodeString(elementName)
+    if not encodedName or encodedName == "" then return nil end
+    local code = prefix .. encodedName .. suffix
+    if #code > MAX_CHAT_CODE_LENGTH then
+        local maxEncodedLength = MAX_CHAT_CODE_LENGTH - #prefix - #suffix
+        if maxEncodedLength < 2 then return nil end
+        local maxNameBytes = math.floor(maxEncodedLength * 3 / 4)
+        local clipped = TruncateUtf8(elementName, maxNameBytes)
+        while #clipped > 0 and #EncodeString(clipped) > maxEncodedLength do
+            clipped = TruncateUtf8(clipped, #clipped - 1)
         end
+        if clipped == "" then return nil end
+        encodedName = EncodeString(clipped)
+        code = prefix .. encodedName .. suffix
     end
-    return SHARE_PREFIX .. "|" .. zoneKey .. "|" .. mode .. "|" .. data
+    return code
 end
 
 function Share.UnpackMarkers(data)
@@ -208,15 +241,10 @@ function Share.ExtractCode(text)
     local encodedName, zoneName, mode, data = string.match(
         text, "BMS2|([A-Za-z0-9%-_]+)|([^|%s]+)|([AM])|([A-Za-z0-9%-_]+)"
     )
-    if encodedName and zoneName and mode and data then
-        local elementName = DecodeString(encodedName)
-        if elementName then
-            return zoneName, mode, data, elementName
-        end
-    end
-    zoneName, mode, data = string.match(text, "BMS1|([^|%s]+)|([AM])|([A-Za-z0-9%-_]+)")
-    if not zoneName or not mode or not data then return nil end
-    return zoneName, mode, data, nil
+    if not encodedName or not zoneName or not mode or not data then return nil end
+    local elementName = DecodeString(encodedName)
+    if not elementName then return nil end
+    return zoneName, mode, data, elementName
 end
 
 Global("BMShare", Share)
