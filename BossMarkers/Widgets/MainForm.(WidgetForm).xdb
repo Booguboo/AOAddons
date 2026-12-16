@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WidgetForm>
 	<Name>BossMarkers</Name>
-	<Priority>4000</Priority>
+	<Priority>9010</Priority>
 	<Children>
 		<Item href="MarkerTemplate.(WidgetPanel).xdb" />
 		<Item href="SharePanel.(WidgetPanel).xdb" />
@@ -15,6 +15,6 @@
 		</Y>
 	</Placement>
 	<Visible>true</Visible>
-	<TransparentInput>true</TransparentInput>
+	<TransparentInput>false</TransparentInput>
 	<PickChildrenOnly>true</PickChildrenOnly>
 </WidgetForm>

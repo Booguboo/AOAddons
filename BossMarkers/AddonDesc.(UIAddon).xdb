@@ -3,16 +3,29 @@
 	<Name>BossMarkers</Name>
 	<AutoStart>true</AutoStart>
 	<ScriptFileRefs>
+		<Item href="/Mods/Addons/BooAddonsCore/Lib/Core.lua" />
+		<Item href="Scripts/Zone.lua" />
+		<Item href="Scripts/Storage.lua" />
+		<Item href="Scripts/Share.lua" />
+		<Item href="Scripts/Markers.lua" />
+		<Item href="Scripts/Dialogs.lua" />
+		<Item href="Scripts/UI.lua" />
 		<Item href="Scripts/Main.lua" />
 	</ScriptFileRefs>
 	<Form href="Widgets/MainForm.(WidgetForm).xdb" />
 	<localizedNameFileRef href="name.txt" />
 	<localizedDescFileRef href="desc.txt" />
+	<widgetGroups>
+		<Item>
+			<groupName>BooCoreWidgets</groupName>
+			<widgets href="/Mods/Addons/BooAddonsCore/Widgets/Templates.(UIRelatedWidgets).xdb" />
+		</Item>
+	</widgetGroups>
 	<userAddonInfo>
 		<name href="name.txt" />
 		<description href="desc.txt" />
 		<author>boogu</author>
-		<version>1.0.0</version>
+		<version>2.0.0</version>
 		<apiVersion>18000000</apiVersion>
 		<buildTime>0</buildTime>
 		<useCommonScripts>false</useCommonScripts>

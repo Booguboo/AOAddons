@@ -77,5 +77,9 @@
       <name>Frame</name>
       <widget href="Frame.(WidgetPanel).xdb" />
     </Item>
+    <Item>
+      <name>ModalInput</name>
+      <widget href="ModalInput.(WidgetEditLine).xdb" />
+    </Item>
   </items>
 </UIRelatedWidgets>

@@ -435,8 +435,8 @@ local function OnUIRowClick(params)
     if not UIWidgetValid(widget) then return end
     local id = UIWidgetId(widget)
     local entry = id and uiState.rows[id]
-    if entry then
-        if entry.list and entry.list.CloseContextMenu then entry.list:CloseContextMenu() end
+    if entry and entry.list and entry.list.selectable ~= false then
+        if entry.list.CloseContextMenu then entry.list:CloseContextMenu() end
         entry.list:Select(entry.itemId)
     end
 end
@@ -447,7 +447,7 @@ local function OnUIRowRightClick(params)
     if not UIWidgetValid(widget) then return end
     local id = UIWidgetId(widget)
     local entry = id and uiState.rightRows[id]
-    if entry then
+    if entry and entry.list and entry.list.contextMenuEnabled ~= false then
         entry.list:Select(entry.itemId)
         entry.list:OpenContextMenu(widget)
     end
@@ -526,40 +526,28 @@ function Core.CreateCanvas(parent, name, x, y, w, h)
     return Core.CreateWidget("BooCoreWidgets", "Canvas", parent, name, x, y, w, h)
 end
 
--- TextBox: CoolBuffs-style TextBox template (TextBoxNormal/Selected panels +
--- styled EditLine) with change/enter/escape/focus callbacks.
+-- TextBox: direct editable input widget (with its own background layer) so
+-- text entry works inside modal panels as well as inside lists.
 function Core.CreateTextBox(parent, opts)
     EnsureUIInitialized()
     opts = opts or {}
     local w = opts.w or 200
     local h = opts.h or 40
     local baseName = opts.name or "BooTextBox"
-    local root = Core.CreateWidget(
-        "BooCoreWidgets", "Frame", parent, baseName .. "Root",
+    local widget = Core.CreateWidget(
+        "BooCoreWidgets", "ModalInput", parent, baseName,
         opts.x or 0, opts.y or 0, w, h
     )
-    if not root then return nil end
-    local box = Core.CreateWidget(
-        "BooCoreWidgets", "TextBox", root, baseName,
-        8, 8, math.max(20, w - 16), math.max(24, h - 16)
-    )
-    if not box then
-        pcall(function() root:DestroyWidget() end)
-        return nil
-    end
-    local normal = UISafe(function() return box:GetChildUnchecked("TextBoxNormal", true) end)
-    local selected = UISafe(function() return box:GetChildUnchecked("TextBoxSelected", true) end)
-    local widget = UISafe(function() return box:GetChildUnchecked("EditLine", true) end)
-    if not widget then
-        pcall(function() root:DestroyWidget() end)
-        return nil
-    end
+    if not widget then return nil end
+    pcall(function()
+        widget:Enable(true)
+        widget:SetTransparentInput(false)
+        widget:SetPickChildrenOnly(false)
+    end)
 
     local tb = {
-        root = root,
-        box = box,
-        normal = normal,
-        selected = selected,
+        root = widget,
+        box = widget,
         widget = widget,
         opts = opts,
         updating = false,
@@ -591,28 +579,24 @@ function Core.CreateTextBox(parent, opts)
     end
 
     function tb:SetBounds(x, y, w, h)
-        UISetRect(self.root, x, y, w, h)
-        UISetRect(self.box, 8, 8, math.max(20, (w or 200) - 16), math.max(24, (h or 40) - 16))
+        UISetRect(self.widget, x, y, w, h)
     end
 
     function tb:Show(visible)
-        if UIWidgetValid(self.root) then
-            pcall(function() self.root:Show(visible == true) end)
+        if UIWidgetValid(self.widget) then
+            pcall(function() self.widget:Show(visible == true) end)
         end
     end
 
     function tb:SetFocused(focused)
         self.focused = focused == true
-        if UIWidgetValid(self.selected) then
-            pcall(function() self.selected:Show(self.focused) end)
-        end
     end
 
     function tb:Focus()
         if not UIWidgetValid(self.widget) then return end
         pcall(function() self.widget:SetFocus(true) end)
         pcall(function() self.widget:SetCursorPos(0) end)
-        self:SetFocused(true)
+        self.focused = true
     end
 
     function tb:HandleFocus(focused)
@@ -867,10 +851,19 @@ function Core.CreateList(parent, opts)
         w = opts.w or 300,
         h = opts.h or 400,
         rows = {},
+        rowRoots = {},
+        rowChecks = {},
         rowIds = {},
         rowWidgetIds = {},
+        itemTexts = {},
         order = {},
         selectedId = nil,
+        selectable = opts.selectable ~= false,
+        contextMenuEnabled = opts.contextMenu ~= false,
+        contextMenuAdd = opts.contextMenuAdd ~= false,
+        contextMenuRename = opts.contextMenuRename ~= false,
+        contextMenuDelete = opts.contextMenuDelete ~= false,
+        addable = opts.addable ~= false,
     }
 
     local titleRu = opts.titleRu or opts.title
@@ -880,6 +873,7 @@ function Core.CreateList(parent, opts)
             title = titleRu,
             add = opts.addRu or "Добавить",
             delete = opts.deleteRu or "Удалить",
+            rename = opts.renameRu or "Переименовать",
             cancel = opts.cancelRu or "Отмена",
             modalTitle = opts.modalTitleRu or "Название элемента",
         },
@@ -887,6 +881,7 @@ function Core.CreateList(parent, opts)
             title = titleEn,
             add = opts.addEn or "Add",
             delete = opts.deleteEn or "Delete",
+            rename = opts.renameEn or "Rename",
             cancel = opts.cancelEn or "Cancel",
             modalTitle = opts.modalTitleEn or "Item name",
         },
@@ -912,15 +907,17 @@ function Core.CreateList(parent, opts)
         "BooCoreWidgets", "Scroll", self.root,
         self.name .. "Scroll", 0, 0, self.w, math.max(60, self.h - 44)
     )
-    self.addButton = Core.CreateWidget(
-        "BooCoreWidgets", "Button", self.root,
-        self.name .. "AddButton", 0, math.max(60, self.h - 44) + 10, self.w, 34
-    )
-    self.addButtonId = UIWidgetId(self.addButton)
-    if self.addButtonId then
-        uiState.buttons[self.addButtonId] = function()
-            self:CloseContextMenu()
-            self:OpenAddModal()
+    if self.addable then
+        self.addButton = Core.CreateWidget(
+            "BooCoreWidgets", "Button", self.root,
+            self.name .. "AddButton", 0, math.max(60, self.h - 44) + 10, self.w, 34
+        )
+        self.addButtonId = UIWidgetId(self.addButton)
+        if self.addButtonId then
+            uiState.buttons[self.addButtonId] = function()
+                self:CloseContextMenu()
+                self:OpenAddModal()
+            end
         end
     end
 
@@ -939,9 +936,11 @@ function Core.CreateList(parent, opts)
         UISetWidgetText(self.addButton, L.add)
         UISetWidgetText(self.ctxAdd, L.add)
         UISetWidgetText(self.ctxDelete, L.delete)
+        UISetWidgetText(self.ctxRename, L.rename)
         UISetWidgetText(self.ctxCancel, L.cancel)
-        UISetWidgetText(self.modalTitle, L.modalTitle)
-        UISetWidgetText(self.modalAdd, L.add)
+        local renameMode = self.modalMode == "rename"
+        UISetWidgetText(self.modalTitle, renameMode and L.rename or L.modalTitle)
+        UISetWidgetText(self.modalAdd, renameMode and L.rename or L.add)
         UISetWidgetText(self.modalCancel, L.cancel)
     end
 
@@ -955,8 +954,8 @@ function Core.CreateList(parent, opts)
         if w ~= nil then self.w = w end
         if h ~= nil then self.h = h end
         local margin = 8
-        local addH = 34
-        local gap = 8
+        local addH = self.addable and 34 or 0
+        local gap = self.addable and 8 or 0
         local hasTitle = UIWidgetValid(self.titleBar)
         local headerH = hasTitle and 36 or 0
         local headerGap = hasTitle and 8 or 0
@@ -969,10 +968,22 @@ function Core.CreateList(parent, opts)
             UISetRect(self.title, 14, 0, math.max(40, innerW - 28), headerH)
         end
         UISetRect(self.scroll, margin, scrollY, innerW, scrollH)
-        UISetRect(self.addButton, margin, scrollY + scrollH + gap, innerW, addH)
+        if self.addable then
+            UISetRect(self.addButton, margin, scrollY + scrollH + gap, innerW, addH)
+        end
         local rowW = ListRowWidth()
-        for _, row in pairs(self.rows) do
-            UISetRect(row, 0, 0, rowW, 32)
+        for id, row in pairs(self.rows) do
+            local rowRoot = self.rowRoots[id] or row
+            UISetRect(rowRoot, 0, 0, rowW, 32)
+            local cb = self.rowChecks[id]
+            if cb then
+                UISetRect(row, 0, 0, math.max(40, rowW - 36), 32)
+                if type(cb.SetBounds) == "function" then
+                    cb:SetBounds(math.max(0, rowW - 34), 0, 16)
+                end
+            else
+                UISetRect(row, 0, 0, rowW, 32)
+            end
         end
         if UIWidgetValid(self.scroll) then
             pcall(function() self.scroll:ForceReposition() end)
@@ -980,22 +991,64 @@ function Core.CreateList(parent, opts)
         Core.UpdateScrollBarVisibility(self.scroll)
     end
 
-    function self:AddItem(id, text)
+    function self:AddItem(id, text, opts)
         if not UIWidgetValid(self.scroll) then return nil end
-        local row = Core.CreateWidget(
-            "BooCoreWidgets", "ListRow", self.scroll,
-            self.name .. "Row_" .. Core.SafeId(id),
-            0, 0, ListRowWidth(), 32
-        )
-        if not row then return nil end
+        opts = opts or {}
+        local rowW = ListRowWidth()
+        local checkable = opts.checkable == true
+        local rowRoot = nil
+        local row = nil
+        if checkable then
+            rowRoot = Core.CreateWidget(
+                "BooCoreWidgets", "TabHost", self.scroll,
+                self.name .. "RowRoot_" .. Core.SafeId(id),
+                0, 0, rowW, 32
+            )
+            if not rowRoot then return nil end
+            row = Core.CreateWidget(
+                "BooCoreWidgets", "ListRow", rowRoot,
+                self.name .. "Row_" .. Core.SafeId(id),
+                0, 0, math.max(40, rowW - 36), 32
+            )
+            if not row then
+                pcall(function() rowRoot:DestroyWidget() end)
+                return nil
+            end
+        else
+            row = Core.CreateWidget(
+                "BooCoreWidgets", "ListRow", self.scroll,
+                self.name .. "Row_" .. Core.SafeId(id),
+                0, 0, rowW, 32
+            )
+            if not row then return nil end
+            rowRoot = row
+        end
         pcall(function() row:SetVariant(0) end)
         UISetWidgetText(row, text or tostring(id))
-        pcall(function() self.scroll:PushBack(row) end)
+        local cb = nil
+        if checkable then
+            cb = Core.CreateCheckbox(rowRoot, {
+                name = self.name .. "RowCheck_" .. Core.SafeId(id),
+                x = math.max(0, rowW - 34),
+                y = 0,
+                size = 16,
+                checked = opts.checked == true,
+                onChange = function(_, checked)
+                    if type(opts.onToggle) == "function" then
+                        pcall(opts.onToggle, id, checked == true)
+                    end
+                end,
+            })
+        end
+        pcall(function() self.scroll:PushBack(rowRoot) end)
         pcall(function()
             self.scroll:ForceReposition()
         end)
         Core.UpdateScrollBarVisibility(self.scroll)
         self.rows[id] = row
+        self.rowRoots[id] = rowRoot
+        self.rowChecks[id] = cb
+        self.itemTexts[id] = text or tostring(id)
         self.order[#self.order + 1] = id
         local wid = UIWidgetId(row)
         if wid then
@@ -1008,7 +1061,24 @@ function Core.CreateList(parent, opts)
     end
 
     function self:SetItemText(id, text)
+        self.itemTexts[id] = text or tostring(id)
         UISetWidgetText(self.rows[id], text or tostring(id))
+    end
+
+    function self:GetItemText(id)
+        return self.itemTexts[id] or ""
+    end
+
+    function self:SetItemChecked(id, checked, silent)
+        local cb = self.rowChecks[id]
+        if cb and type(cb.SetChecked) == "function" then
+            cb:SetChecked(checked == true, silent == true)
+        end
+    end
+
+    function self:GetItemChecked(id)
+        local cb = self.rowChecks[id]
+        return cb ~= nil and cb:IsChecked() == true
     end
 
     function self:ScrollToTop()
@@ -1059,13 +1129,21 @@ function Core.CreateList(parent, opts)
 
     function self:RemoveItem(id)
         local row = self.rows[id]
-        if UIWidgetValid(row) then
+        local rowRoot = self.rowRoots[id] or row
+        if UIWidgetValid(rowRoot) then
             if UIWidgetValid(self.scroll) then
-                pcall(function() self.scroll:Remove(row) end)
+                pcall(function() self.scroll:Remove(rowRoot) end)
             end
-            pcall(function() row:DestroyWidget() end)
+            pcall(function() rowRoot:DestroyWidget() end)
         end
         self.rows[id] = nil
+        self.rowRoots[id] = nil
+        self.itemTexts[id] = nil
+        local cb = self.rowChecks[id]
+        if cb and cb.id then
+            uiState.checkboxes[cb.id] = nil
+        end
+        self.rowChecks[id] = nil
         local wid = self.rowWidgetIds[id]
         if wid then
             uiState.rows[wid] = nil
@@ -1113,13 +1191,28 @@ function Core.CreateList(parent, opts)
     end
 
     function self:EnsureContextMenu()
+        if not self.contextMenuEnabled then return nil end
         if UIWidgetValid(self.contextMenu) then return self.contextMenu end
+        local L = self:GetLabels()
+        local items = {}
+        if self.contextMenuAdd then
+            items[#items + 1] = { key = "add", suffix = "CtxAdd", label = L.add, field = "ctxAdd" }
+        end
+        if self.contextMenuRename then
+            items[#items + 1] = { key = "rename", suffix = "CtxRename", label = L.rename, field = "ctxRename" }
+        end
+        if self.contextMenuDelete then
+            items[#items + 1] = { key = "delete", suffix = "CtxDelete", label = L.delete, field = "ctxDelete" }
+        end
+        items[#items + 1] = { key = "cancel", suffix = "CtxCancel", label = L.cancel, field = "ctxCancel" }
+        local menuW = 180
+        -- The MenuFlyout background uses a 15px top and 31px bottom border.
+        local menuH = 52 + #items * 36
         local menu = Core.CreateWidget(
             "BooCoreWidgets", "ContextMenu", self.parent,
-            self.name .. "ContextMenu", 0, 0, 180, 156
+            self.name .. "ContextMenu", 0, 0, menuW, menuH
         )
         if not menu then return nil end
-        local L = self:GetLabels()
         local function MakeButton(suffix, key, label, y)
             local btn = Core.CreateWidget(
                 "BooCoreWidgets", "Button", menu,
@@ -1133,6 +1226,9 @@ function Core.CreateList(parent, opts)
                         if key == "add" then
                             self:CloseContextMenu()
                             self:OpenAddModal()
+                        elseif key == "rename" then
+                            self:CloseContextMenu()
+                            self:OpenRenameModal(self.selectedId)
                         elseif key == "delete" then
                             self:CloseContextMenu()
                             self:DeleteSelected()
@@ -1144,9 +1240,11 @@ function Core.CreateList(parent, opts)
             end
             return btn
         end
-        self.ctxAdd = MakeButton("CtxAdd", "add", L.add, 18)
-        self.ctxDelete = MakeButton("CtxDelete", "delete", L.delete, 54)
-        self.ctxCancel = MakeButton("CtxCancel", "cancel", L.cancel, 90)
+        for index, item in ipairs(items) do
+            self[item.field] = MakeButton(item.suffix, item.key, item.label, 18 + (index - 1) * 36)
+        end
+        self.contextMenuWidth = menuW
+        self.contextMenuHeight = menuH
         pcall(function() menu:SetPriority(200) end)
         pcall(function() menu:Show(false) end)
         self.contextMenu = menu
@@ -1169,9 +1267,11 @@ function Core.CreateList(parent, opts)
             x = ((tonumber(rowRect.x2) or 0) - (tonumber(parentRect.x1) or 0)) * scaleX + 4
             y = ((tonumber(rowRect.y1) or 0) - (tonumber(parentRect.y1) or 0)) * scaleY
         end
-        x = math.max(8, math.min(x, pw - 180 - 8))
-        y = math.max(8, math.min(y, ph - 156 - 8))
-        UISetRect(menu, x, y, 180, 156)
+        local menuW = self.contextMenuWidth or 180
+        local menuH = self.contextMenuHeight or 196
+        x = math.max(8, math.min(x, pw - menuW - 8))
+        y = math.max(8, math.min(y, ph - menuH - 8))
+        UISetRect(menu, x, y, menuW, menuH)
         pcall(function() menu:Show(true) end)
     end
 
@@ -1198,6 +1298,10 @@ function Core.CreateList(parent, opts)
             pcall(function() modal:DestroyWidget() end)
             return nil
         end
+        pcall(function()
+            panel:SetTransparentInput(false)
+            panel:SetPickChildrenOnly(true)
+        end)
         self.modalPanel = panel
         self.modalTitle = Core.CreateWidget(
             "BooCoreWidgets", "Text", panel,
@@ -1247,9 +1351,22 @@ function Core.CreateList(parent, opts)
         end
     end
 
+    function self:FocusAddModalInput()
+        if not self.modalInput then return end
+        self.modalInput:Focus()
+        pcall(common.DelayedCall, 60, function()
+            if self.modalOpen and UIWidgetValid(self.modal) and self.modalInput then
+                self.modalInput:Focus()
+            end
+        end)
+    end
+
     function self:OpenAddModal()
+        if not self.addable then return end
         local modal = self:EnsureAddModal()
         if not modal then return end
+        self.modalMode = "add"
+        self.modalEditId = nil
         self:SetLanguage()
         self:PositionAddModal()
         local defaultName = ""
@@ -1261,9 +1378,23 @@ function Core.CreateList(parent, opts)
         end
         self.modalOpen = true
         pcall(function() modal:Show(true) end)
+        self:FocusAddModalInput()
+    end
+
+    function self:OpenRenameModal(id)
+        if id == nil or self.rows[id] == nil then return end
+        local modal = self:EnsureAddModal()
+        if not modal then return end
+        self.modalMode = "rename"
+        self.modalEditId = id
+        self:SetLanguage()
+        self:PositionAddModal()
         if self.modalInput then
-            self.modalInput:Focus()
+            self.modalInput:SetText(self.itemTexts[id] or "")
         end
+        self.modalOpen = true
+        pcall(function() modal:Show(true) end)
+        self:FocusAddModalInput()
     end
 
     function self:SubmitAddModal()
@@ -1271,11 +1402,17 @@ function Core.CreateList(parent, opts)
         if self.modalInput then
             text = self.modalInput:GetText()
         end
-        if text == "" and type(self.opts.getDefaultName) == "function" then
+        local mode = self.modalMode or "add"
+        local editId = self.modalEditId
+        if mode ~= "rename" and text == "" and type(self.opts.getDefaultName) == "function" then
             text = tostring(self.opts.getDefaultName() or "")
         end
         self:CloseAddModal()
-        if type(self.opts.onAdd) == "function" then
+        if mode == "rename" then
+            if type(self.opts.onRename) == "function" and editId ~= nil then
+                pcall(self.opts.onRename, editId, text)
+            end
+        elseif type(self.opts.onAdd) == "function" then
             pcall(self.opts.onAdd, text)
         end
     end
