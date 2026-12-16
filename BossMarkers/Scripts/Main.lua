@@ -769,7 +769,11 @@ local function OnChatMessage(params)
         and chatType ~= CHAT_TYPE_WHISPER then
         return
     end
-    if not BMSettings.GetReceiveCodes() then return end
+    if chatType == CHAT_TYPE_WHISPER then
+        if not BMSettings.GetReceivePrivate() then return end
+    elseif not BMSettings.GetReceiveParty() then
+        return
+    end
     local text = Try(function()
         return Core.FromWide(params.msg)
     end)

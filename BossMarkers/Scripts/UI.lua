@@ -108,7 +108,8 @@ local function GetStrings()
             add = "Создать",
             markerWord = "Метка",
             settingsTitle = "Настройки",
-            settingsReceiveCodes = "Получать коды маркеров из личных сообщений и отряда",
+            settingsReceivePrivate = "Получать коды маркеров из личных сообщений",
+            settingsReceiveParty = "Получать коды маркеров из чата отряда и рейда",
             close = "Закрыть",
         }
     end
@@ -122,7 +123,8 @@ local function GetStrings()
         add = "Create",
         markerWord = "Marker",
         settingsTitle = "Settings",
-        settingsReceiveCodes = "Receive marker codes from private messages and party chat",
+        settingsReceivePrivate = "Receive marker codes from private messages",
+        settingsReceiveParty = "Receive marker codes from party and raid chat",
         close = "Close",
     }
 end
@@ -311,10 +313,14 @@ local function UpdateSettingsTexts()
     local s = state.settings
     local L = GetStrings()
     SetWidgetText(s.title, L.settingsTitle)
-    SetWidgetText(s.label, L.settingsReceiveCodes)
+    SetWidgetText(s.privateLabel, L.settingsReceivePrivate)
+    SetWidgetText(s.partyLabel, L.settingsReceiveParty)
     SetWidgetText(s.closeButton, L.close)
-    if s.checkbox and type(s.checkbox.SetChecked) == "function" then
-        s.checkbox:SetChecked(BMSettings.GetReceiveCodes(), true)
+    if s.privateCheckbox and type(s.privateCheckbox.SetChecked) == "function" then
+        s.privateCheckbox:SetChecked(BMSettings.GetReceivePrivate(), true)
+    end
+    if s.partyCheckbox and type(s.partyCheckbox.SetChecked) == "function" then
+        s.partyCheckbox:SetChecked(BMSettings.GetReceiveParty(), true)
     end
 end
 
@@ -327,7 +333,7 @@ local function PositionSettingsModal(width, height)
     if w <= 0 then w = 976 end
     if h <= 0 then h = 656 end
     SetRect(s.backdrop, 0, 0, w, h)
-    local panelW, panelH = 520, 190
+    local panelW, panelH = 520, 240
     SetRect(s.panel, math.floor((w - panelW) / 2), math.floor((h - panelH) / 2), panelW, panelH)
 end
 
@@ -346,7 +352,7 @@ local function EnsureSettings()
 
     local panel = Core.CreateWidget(
         "BooCoreWidgets", "ModalPanel", backdrop,
-        "BMSettingsPanel", 0, 0, 520, 190
+        "BMSettingsPanel", 0, 0, 520, 240
     )
     if not panel then
         pcall(function() backdrop:DestroyWidget() end)
@@ -359,16 +365,25 @@ local function EnsureSettings()
     s.backdrop = backdrop
     s.panel = panel
     s.title = Core.CreateWidget("BooCoreWidgets", "Text", panel, "BMSettingsTitle", 20, 14, 480, 28)
-    s.label = Core.CreateWidget("BooCoreWidgets", "Text", panel, "BMSettingsReceiveCodesLabel", 64, 62, 436, 54)
-    s.checkbox = Core.CreateCheckbox(panel, {
-        name = "BMSettingsReceiveCodes",
-        x = 24, y = 68, size = 16,
-        checked = BMSettings.GetReceiveCodes(),
+    s.privateLabel = Core.CreateWidget("BooCoreWidgets", "Text", panel, "BMSettingsReceivePrivateLabel", 64, 56, 436, 32)
+    s.partyLabel = Core.CreateWidget("BooCoreWidgets", "Text", panel, "BMSettingsReceivePartyLabel", 64, 98, 436, 32)
+    s.privateCheckbox = Core.CreateCheckbox(panel, {
+        name = "BMSettingsReceivePrivate",
+        x = 24, y = 56, size = 16,
+        checked = BMSettings.GetReceivePrivate(),
         onChange = function(_, checked)
-            BMSettings.SetReceiveCodes(checked == true)
+            BMSettings.SetReceivePrivate(checked == true)
         end,
     })
-    s.closeButton = Core.CreateWidget("BooCoreWidgets", "Button", panel, "BMSettingsClose", 20, 140, 480, 34)
+    s.partyCheckbox = Core.CreateCheckbox(panel, {
+        name = "BMSettingsReceiveParty",
+        x = 24, y = 98, size = 16,
+        checked = BMSettings.GetReceiveParty(),
+        onChange = function(_, checked)
+            BMSettings.SetReceiveParty(checked == true)
+        end,
+    })
+    s.closeButton = Core.CreateWidget("BooCoreWidgets", "Button", panel, "BMSettingsClose", 20, 180, 480, 34)
     if s.closeButton then
         RegisterButton(s.closeButton, function() CloseSettings() end)
     end
@@ -530,8 +545,8 @@ local function UpdateDetailsLayout()
     SetRect(state.placeholder, 20, math.max(40, math.floor(panelH / 2) - 30), panelW - 40, 80)
     SetRect(state.detailsTitle, 18, 14, math.max(80, panelW - 106), 32)
     SetRect(state.detailsZone, 18, 48, panelW - 36, 24)
-    SetRect(state.closeButton, panelW - 78, 14, 32, 30)
-    SetRect(state.settingsButton, panelW - 38, 19, 20, 20)
+    SetRect(state.settingsButton, panelW - 78, 19, 20, 20)
+    SetRect(state.closeButton, panelW - 50, 14, 32, 30)
 
     local listX, listY = 8, 82
     local listW = math.max(120, panelW - 16)
