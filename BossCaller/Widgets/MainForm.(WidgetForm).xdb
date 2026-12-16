@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetForm>
+  <Name>BossCaller</Name>
+  <Priority>4500</Priority>
+  <Children>
+    <Item href="KickText.(WidgetTextView).xdb" />
+    <Item href="DefText.(WidgetTextView).xdb" />
+    <Item href="CountText.(WidgetTextView).xdb" />
+  </Children>
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_BOTH</Align>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_BOTH</Align>
+    </Y>
+  </Placement>
+  <Visible>true</Visible>
+  <TransparentInput>true</TransparentInput>
+  <PickChildrenOnly>true</PickChildrenOnly>
+</WidgetForm>
