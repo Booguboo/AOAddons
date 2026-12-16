@@ -58,10 +58,7 @@ local function LoadLanguage()
     end)
     local lang = type(cfg) == "table" and cfg.language or nil
     if lang ~= "ru" and lang ~= "en" then
-        local locale = Try(function()
-            return common.GetLocale()
-        end)
-        lang = (locale == "ru") and "ru" or "en"
+        lang = "ru"
     end
     return lang
 end
