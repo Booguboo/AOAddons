@@ -8,41 +8,58 @@ local function Color(r, g, b)
     return { r = r, g = g, b = b }
 end
 
+-- Bar colors based on DBM color types.
+FightBosses.COLORS = {
+    default = Color(1.00, 0.70, 0.00),
+    add = Color(0.375, 0.545, 1.00),
+    aoe = Color(1.00, 0.466, 0.459),
+    targeted = Color(0.90, 0.30, 1.00),
+    interrupt = Color(0.47, 0.97, 1.00),
+    role = Color(0.50, 1.00, 0.50),
+    phase = Color(1.00, 0.776, 0.42),
+    important = Color(1.00, 1.00, 0.063),
+}
+
+function FightBosses.GetColor(colorType)
+    return FightBosses.COLORS[colorType] or FightBosses.COLORS.default
+end
+
 -- Mechanic description fields:
 --   id, titleKey, sound     - UI/settings metadata and notification sound
---   color                   - active bar color
+--   colorType               - DBM-style bar color type
 --   approx                  - approximate wait time (seconds) while no trigger
 --   cooldown                - cooldown timer (seconds) after mechanic completes
 --   duration                - active duration for one-shot/time-based mechanics
 --   notifyOnly              - sound-only mechanic (no bar during fight)
+--   perUnit                 - separate bar created for each unit (dynamic bars)
 --   soundOnActive           - false to suppress automatic sound on activation
 local BRICHKA_MECHANICS = {
     { id = "start", titleKey = "mechStart", sound = "Tick",
-      color = Color(0.45, 0.75, 1.00), duration = 3 },
+      colorType = "phase", duration = 3 },
     { id = "rukaki", titleKey = "mechRukaki", sound = "Tick",
-      color = Color(0.35, 0.62, 1.00), notifyOnly = true, approx = 22 },
+      colorType = "add", notifyOnly = true, approx = 22 },
     { id = "topot", titleKey = "mechTopot", sound = "Def", soundOnActive = false,
-      color = Color(1.00, 0.55, 0.15), approx = 22, cooldown = 15 },
+      colorType = "aoe", cooldown = 15, perUnit = true },
     { id = "charoplety", titleKey = "mechCharoplety", sound = "Tick",
-      color = Color(0.35, 0.85, 0.95), notifyOnly = true, approx = 40 },
+      colorType = "add", notifyOnly = true, approx = 40 },
     { id = "ignition", titleKey = "mechIgnition", sound = "Kick",
-      color = Color(1.00, 0.28, 0.22), approx = 40, cooldown = 15 },
+      colorType = "aoe", approx = 40, cooldown = 15 },
     { id = "mobs", titleKey = "mechMobs", sound = "Tick",
-      color = Color(0.70, 0.45, 1.00), approx = 18 },
+      colorType = "add", approx = 18 },
     { id = "column70", titleKey = "mechColumn70", sound = "Tick",
-      color = Color(1.00, 0.82, 0.25) },
+      colorType = "phase" },
     { id = "gromily", titleKey = "mechGromily", sound = "Kick",
-      color = Color(1.00, 0.65, 0.25), notifyOnly = true, approx = 30 },
+      colorType = "add", notifyOnly = true, approx = 30 },
     { id = "smash", titleKey = "mechSmash", sound = "Def",
-      color = Color(1.00, 0.25, 0.35), approx = 30, cooldown = 15 },
+      colorType = "aoe", approx = 30, cooldown = 15 },
     { id = "saboteur", titleKey = "mechSaboteur", sound = "Kick",
-      color = Color(0.40, 0.90, 0.45), approx = 35 },
+      colorType = "add", approx = 35 },
     { id = "addlater", titleKey = "mechAddlater", sound = "Kick",
-      color = Color(0.75, 0.35, 1.00), duration = 12 },
+      colorType = "targeted", duration = 12 },
     { id = "column30", titleKey = "mechColumn30", sound = "Def",
-      color = Color(1.00, 0.18, 0.18) },
+      colorType = "phase" },
     { id = "crystals", titleKey = "mechCrystals", sound = "Kick",
-      color = Color(0.95, 0.90, 0.30), approx = 25 },
+      colorType = "add", approx = 25 },
 }
 
 local MECHANICS_BY_ID = {}
@@ -55,6 +72,8 @@ local B = {
     tracked = {},
     present = {},
     casts = {},
+    topot = {},
+    rukakiSeq = 0,
     addlater = {},
     crystalsDone = false,
     lastBossHp = nil,
@@ -71,6 +90,8 @@ local function ResetState()
     B.tracked = {}
     B.present = {}
     B.casts = {}
+    B.topot = {}
+    B.rukakiSeq = 0
     B.addlater = {}
     B.crystalsDone = false
     B.lastBossHp = nil
@@ -280,28 +301,61 @@ local function UpdateBossPhases(ctx, hp)
     end
 end
 
-local function SyncTopot(ctx, allowCreate)
+local function TopotBarId(unitId)
+    return "topot_" .. tostring(unitId)
+end
+
+local function CancelTopotCast(ctx, info)
+    if not info then return end
+    local cast = info.cast
+    if cast then
+        if cast.midToken then ctx:Cancel(cast.midToken) end
+        if cast.endToken then ctx:Cancel(cast.endToken) end
+        info.cast = nil
+    end
+end
+
+local function EnsureTopotInfo(ctx, unit)
+    local info = B.topot[unit.id]
+    if info then return info end
+    if ctx:CountUnits("rukaki") <= 1 then
+        B.rukakiSeq = 0
+    end
+    B.rukakiSeq = B.rukakiSeq + 1
+    info = {
+        barId = TopotBarId(unit.id),
+        suffix = " #" .. tostring(B.rukakiSeq),
+    }
+    B.topot[unit.id] = info
+    return info
+end
+
+local function SyncUnitTopots(ctx)
     if not ctx:IsEnabled("topot") then return end
-    local count = ctx:CountUnits("rukaki")
-    local bar = ctx:GetBar("topot")
-    local spec = GetSpec(ctx, "topot")
-
-    if count > 0 then
-        local avg = TrackedAverage("rukaki")
-        if avg == nil then avg = ctx:GetAverageHp("rukaki") or 100 end
-        if not bar then
-            if allowCreate then
-                ctx:SetActive("topot", avg, { silent = true })
+    local units = ctx:GetUnits("rukaki")
+    for _, unit in ipairs(units) do
+        local info = B.topot[unit.id]
+        if info then
+            local bar = ctx:GetBar(info.barId)
+            if not bar or bar.state == "upcoming" then
+                ctx:SetActive(info.barId, 100, {
+                    silent = true,
+                    mechanicId = "topot",
+                    titleSuffix = info.suffix,
+                })
             end
-        elseif bar.state == "upcoming" or bar.state == "active" then
-            ctx:SetActive("topot", avg, { silent = true })
         end
-        return
     end
+end
 
-    if bar and bar.state == "active" then
-        ctx:Complete("topot", 0)
+local function RemoveUnitTopot(ctx, unitId)
+    local info = B.topot[unitId]
+    if not info then return end
+    CancelTopotCast(ctx, info)
+    if ctx:GetBar(info.barId) then
+        ctx:Remove(info.barId)
     end
+    B.topot[unitId] = nil
 end
 
 local function SyncMobHpBar(ctx, id, cat)
@@ -358,30 +412,32 @@ local function OnCastStart(ctx, unit, actionName, duration, progress)
     local endAt = now and (now + remaining) or nil
 
     if cat == "rukaki" and IsActionNamed(actionName, "Сокрушительный топот") then
-        local cast = B.casts.topot
+        local info = EnsureTopotInfo(ctx, unit)
+        local cast = info.cast
         if IsDuplicateCast(ctx, cast, unit.id, remaining) then return end
         if cast then
             if cast.midToken then ctx:Cancel(cast.midToken) end
             if cast.endToken then ctx:Cancel(cast.endToken) end
         end
         cast = { casterId = unit.id, endAt = endAt }
-        B.casts.topot = cast
-        SyncTopot(ctx, true)
+        info.cast = cast
+        ctx:SetCooldown(info.barId, CooldownOf(ctx, "topot"), {
+            mechanicId = "topot",
+            persist = true,
+            titleSuffix = info.suffix,
+        })
 
         local midDelay = duration / 2 - progress
         if midDelay < 0 then midDelay = 0 end
         cast.midToken = ctx:Schedule(midDelay, function()
-            if B.casts.topot ~= cast or not ctx:IsProfileActive() then return end
-            if ctx:IsEnabled("topot") then
+            if info.cast ~= cast or not ctx:IsProfileActive() then return end
+            if ctx:IsEnabled("topot") and ctx:GetBar(info.barId) then
                 ctx:PlaySound("topot")
             end
         end)
         cast.endToken = ctx:Schedule(remaining + 250, function()
-            if B.casts.topot ~= cast then return end
-            B.casts.topot = nil
-            if ctx:GetBar("topot") then
-                ctx:Complete("topot", CooldownOf(ctx, "topot"))
-            end
+            if info.cast ~= cast then return end
+            info.cast = nil
         end)
     elseif cat == "gromily" and IsActionNamed(actionName, "Размашистый удар") then
         local cast = B.casts.smash
@@ -437,8 +493,13 @@ end
 local function OnCastFinish(ctx, unit, actionName)
     if not ctx:IsProfileActive() or not unit then return end
     local cat = unit.cat
-    if cat == "rukaki" and B.casts.topot and B.casts.topot.casterId == unit.id then
-        CancelCast(ctx, "topot", true)
+    if cat == "rukaki" then
+        local info = B.topot[unit.id]
+        if info and info.cast and info.cast.casterId == unit.id then
+            if info.cast.midToken then ctx:Cancel(info.cast.midToken) end
+            if info.cast.endToken then ctx:Cancel(info.cast.endToken) end
+            info.cast = nil
+        end
     elseif cat == "gromily" and B.casts.smash and B.casts.smash.casterId == unit.id then
         CancelCast(ctx, "smash", true)
     elseif cat == "charoplety" and B.casts.ignition and B.casts.ignition.casterId == unit.id then
@@ -455,7 +516,14 @@ local function OnUnitSpawned(ctx, unit, opts)
 
     if cat == "rukaki" then
         UpdatePresence(ctx, "rukaki", "rukaki", silent)
-        SyncTopot(ctx, true)
+        local info = EnsureTopotInfo(ctx, unit)
+        if ctx:IsEnabled("topot") then
+            ctx:SetActive(info.barId, 100, {
+                silent = true,
+                mechanicId = "topot",
+                titleSuffix = info.suffix,
+            })
+        end
     elseif cat == "charoplety" then
         UpdatePresence(ctx, "charoplety", "charoplety", silent)
     elseif cat == "gromily" then
@@ -484,12 +552,8 @@ local function OnUnitRemoved(ctx, unit)
     TrackRemoved(unit.id, cat)
 
     if cat == "rukaki" then
-        local cast = B.casts.topot
-        if cast and cast.casterId == unit.id then
-            CancelCast(ctx, "topot", ctx:CountUnits("rukaki") == 0)
-        end
+        RemoveUnitTopot(ctx, unit.id)
         UpdatePresence(ctx, "rukaki", "rukaki", true)
-        SyncTopot(ctx, false)
     elseif cat == "charoplety" then
         local cast = B.casts.ignition
         if cast and cast.casterId == unit.id then
@@ -529,7 +593,7 @@ local function OnUnitHealth(ctx, unit, percent)
     elseif TRACKED_CATS[cat] then
         TrackHp(unit.id, cat, percent)
         if cat == "rukaki" then
-            SyncTopot(ctx, false)
+            -- Per-mob topot bars are cooldown-driven, not HP-driven.
         elseif cat == "saboteur" then
             SyncMobHpBar(ctx, "saboteur", "saboteur")
         elseif cat == "mob" then
@@ -582,7 +646,7 @@ local function OnFightStart(ctx)
         })
     end
 
-    for _, id in ipairs({ "topot", "ignition", "smash", "mobs", "saboteur", "crystals" }) do
+    for _, id in ipairs({ "ignition", "smash", "mobs", "saboteur", "crystals" }) do
         local approx = ApproxOf(ctx, id)
         if approx > 0 then
             ctx:EnsureUpcoming(id, approx)
@@ -625,7 +689,7 @@ end
 
 local function OnTick(ctx)
     if not ctx:IsProfileActive() then return end
-    SyncTopot(ctx, false)
+    SyncUnitTopots(ctx)
     SyncMobHpBar(ctx, "mobs", "mob")
     SyncMobHpBar(ctx, "saboteur", "saboteur")
     UpdateCrystals(ctx)

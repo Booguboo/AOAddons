@@ -263,31 +263,35 @@ local function RemoveBar(barId)
     Common.LogInfo("step off: " .. tostring(barId))
 end
 
-local function EnsureBar(barId)
+local function EnsureBar(barId, mechanicId)
     if not state.profileActive or not state.module then return nil end
-    local spec = GetMechanic(barId)
+    local existing = state.bars[barId]
+    mechanicId = mechanicId or (existing and existing.mechanicId) or barId
+    local spec = GetMechanic(mechanicId)
     if not spec then return nil end
     if spec.notifyOnly then
-        if state.bars[barId] then RemoveBar(barId) end
+        if existing then RemoveBar(barId) end
         return nil
     end
-    if not IsMechanicEnabled(barId) then
-        if state.bars[barId] then RemoveBar(barId) end
+    if not IsMechanicEnabled(mechanicId) then
+        if existing then RemoveBar(barId) end
         return nil
     end
-    local bar = state.bars[barId]
+    local bar = existing
     if not bar then
-        bar = { id = barId, state = "upcoming", progress = 0 }
+        bar = { id = barId, mechanicId = mechanicId, state = "upcoming", progress = 0 }
         state.bars[barId] = bar
     end
+    bar.mechanicId = mechanicId
     bar.spec = spec
     return bar
 end
 
 local function SetUpcoming(barId, durationSec, opts)
     opts = opts or {}
-    local bar = EnsureBar(barId)
+    local bar = EnsureBar(barId, opts.mechanicId)
     if not bar then return nil end
+    if opts.titleSuffix then bar.titleSuffix = opts.titleSuffix end
     durationSec = tonumber(durationSec) or 0
     bar.state = "upcoming"
     bar.timeMode = durationSec > 0
@@ -317,9 +321,11 @@ local function EnsureUpcoming(barId, durationSec)
     return SetUpcoming(barId, durationSec, { loop = true })
 end
 
-local function SetUpcomingPercent(barId, percent)
-    local bar = EnsureBar(barId)
+local function SetUpcomingPercent(barId, percent, opts)
+    opts = opts or {}
+    local bar = EnsureBar(barId, opts.mechanicId)
     if not bar then return nil end
+    if opts.titleSuffix then bar.titleSuffix = opts.titleSuffix end
     bar.state = "upcoming"
     bar.timeMode = false
     bar.durationMs = nil
@@ -338,11 +344,13 @@ end
 
 local function SetActive(barId, percent, opts)
     opts = opts or {}
-    local bar = EnsureBar(barId)
+    local bar = EnsureBar(barId, opts.mechanicId)
     if not bar then return nil end
+    if opts.titleSuffix then bar.titleSuffix = opts.titleSuffix end
     local wasActive = bar.state == "active"
     bar.state = "active"
     bar.loggedUpcoming = false
+    bar.persistCooldown = nil
     if opts.durationSec and tonumber(opts.durationSec) and tonumber(opts.durationSec) > 0 then
         local now = NowMs() or 0
         bar.timeMode = true
@@ -400,8 +408,32 @@ local function CompleteBar(barId, cooldownSec)
     bar.progress = 100
     bar.expireAction = "remove"
     bar.expireCooldown = nil
+    bar.persistCooldown = false
     bar.loggedUpcoming = false
     Common.LogInfo(string.format("cooldown on: %s (%.0fs)", tostring(barId), cooldown))
+end
+
+local function SetCooldown(barId, cooldownSec, opts)
+    opts = opts or {}
+    local bar = EnsureBar(barId, opts.mechanicId)
+    if not bar then return nil end
+    if opts.titleSuffix then bar.titleSuffix = opts.titleSuffix end
+    local cooldown = tonumber(cooldownSec) or 0
+    if cooldown <= 0 then return bar end
+    local now = NowMs() or 0
+    bar.state = "cooldown"
+    bar.timeMode = true
+    bar.durationMs = cooldown * 1000
+    bar.startAtMs = now
+    bar.endAtMs = now + bar.durationMs
+    bar.loop = false
+    bar.progress = 100
+    bar.expireAction = "remove"
+    bar.expireCooldown = nil
+    bar.persistCooldown = opts.persist == true
+    bar.loggedUpcoming = false
+    Common.LogInfo(string.format("cooldown on: %s (%.0fs)", tostring(barId), cooldown))
+    return bar
 end
 
 local function UpdateBarTime(now)
@@ -438,7 +470,10 @@ local function UpdateBarTime(now)
             local remaining = bar.endAtMs - now
             if remaining <= 0 then
                 bar.progress = 0
-                actions[#actions + 1] = { id = barId, action = "remove" }
+                actions[#actions + 1] = {
+                    id = barId,
+                    action = bar.persistCooldown and "ready" or "remove",
+                }
             else
                 bar.progress = ClampPercent(remaining / bar.durationMs * 100)
             end
@@ -449,6 +484,8 @@ local function UpdateBarTime(now)
         if bar then
             if act.action == "cooldown" then
                 CompleteBar(act.id, act.cooldown or 0)
+            elseif act.action == "ready" then
+                SetActive(act.id, 100, { silent = true, mechanicId = bar.mechanicId })
             else
                 RemoveBar(act.id)
             end
@@ -464,21 +501,31 @@ RefreshSteps = function()
     local now = NowMs() or 0
     local entries = {}
     for barId, bar in pairs(state.bars) do
-        local spec = bar.spec or GetMechanic(barId)
+        local mechanicId = bar.mechanicId or barId
+        local spec = bar.spec or GetMechanic(mechanicId)
         if spec and not spec.notifyOnly then
             local remainingSec = nil
             if bar.state == "cooldown" and bar.endAtMs then
                 remainingSec = math.max(0, (bar.endAtMs - now) / 1000)
             end
+            local title = Locale.Get(spec.titleKey)
+            if bar.titleSuffix and bar.titleSuffix ~= "" then
+                title = title .. bar.titleSuffix
+            end
+            local color = spec.color
+            if not color and spec.colorType and FightBosses.GetColor then
+                color = FightBosses.GetColor(spec.colorType)
+            end
             entries[#entries + 1] = {
                 id = barId,
                 key = spec.titleKey,
                 titleKey = spec.titleKey,
+                text = title,
                 state = bar.state,
                 progress = bar.progress or 0,
-                color = spec.color,
+                color = color,
                 remainingSec = remainingSec,
-                order = state.mechanicOrder[barId] or 999,
+                order = state.mechanicOrder[mechanicId] or 999,
             }
         end
     end
@@ -619,12 +666,16 @@ function ctx:EnsureUpcoming(barId, durationSec)
     return EnsureUpcoming(barId, durationSec)
 end
 
-function ctx:SetUpcomingPercent(barId, percent)
-    return SetUpcomingPercent(barId, percent)
+function ctx:SetUpcomingPercent(barId, percent, opts)
+    return SetUpcomingPercent(barId, percent, opts)
 end
 
 function ctx:SetActive(barId, percent, opts)
     return SetActive(barId, percent, opts)
+end
+
+function ctx:SetCooldown(barId, cooldownSec, opts)
+    return SetCooldown(barId, cooldownSec, opts)
 end
 
 function ctx:Complete(barId, cooldownSec)
@@ -898,11 +949,16 @@ end
 function Encounter.OnSettingsChanged()
     if not state.profileActive then return end
     local changed = false
-    for barId in pairs(state.bars) do
-        if not IsMechanicEnabled(barId) then
-            RemoveBar(barId)
-            changed = true
+    local toRemove = {}
+    for barId, bar in pairs(state.bars) do
+        local mechanicId = bar.mechanicId or barId
+        if not IsMechanicEnabled(mechanicId) then
+            toRemove[#toRemove + 1] = barId
         end
+    end
+    for _, barId in ipairs(toRemove) do
+        RemoveBar(barId)
+        changed = true
     end
     if state.module then
         CallModule(state.module, "OnTick", NowMs())
