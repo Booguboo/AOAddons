@@ -12,6 +12,7 @@
     <Item href="Scripts/Sound.lua" />
     <Item href="Scripts/Panel.lua" />
     <Item href="Scripts/FightPanel.lua" />
+    <Item href="Scripts/FightBosses.lua" />
     <Item href="Scripts/Encounter.lua" />
     <Item href="Scripts/UI.lua" />
     <Item href="Scripts/Main.lua" />

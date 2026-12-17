@@ -11,7 +11,7 @@
     <Y>
       <Align>WIDGET_ALIGN_LOW</Align>
       <Pos>0</Pos>
-      <Size>250</Size>
+      <Size>340</Size>
     </Y>
   </Placement>
   <Visible>true</Visible>

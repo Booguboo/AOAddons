@@ -64,26 +64,6 @@ Data.notifications = {
     { id = "sound3", titleKey = "sound3", sound = "Kick" },
 }
 
-Data.fightBosses = {
-    sadrok_brichka = {
-        mechanics = {
-            { id = "start", titleKey = "mechStart", sound = "Tick" },
-            { id = "rukaki", titleKey = "mechRukaki", sound = "Tick" },
-            { id = "topot", titleKey = "mechTopot", sound = "Def" },
-            { id = "charoplety", titleKey = "mechCharoplety", sound = "Tick" },
-            { id = "ignition", titleKey = "mechIgnition", sound = "Kick" },
-            { id = "mobs", titleKey = "mechMobs", sound = "Tick" },
-            { id = "column70", titleKey = "mechColumn70", sound = "Tick" },
-            { id = "gromily", titleKey = "mechGromily", sound = "Kick" },
-            { id = "smash", titleKey = "mechSmash", sound = "Def" },
-            { id = "saboteur", titleKey = "mechSaboteur", sound = "Kick" },
-            { id = "addlater", titleKey = "mechAddlater", sound = "Kick" },
-            { id = "column30", titleKey = "mechColumn30", sound = "Def" },
-            { id = "crystals", titleKey = "mechCrystals", sound = "Kick" },
-        },
-    },
-}
-
 Data.bosses = {}
 
 local function Collect(nodes)
@@ -104,8 +84,11 @@ function Data.GetBoss(id)
 end
 
 function Data.GetMechanics(bossId)
-    local fight = bossId and Data.fightBosses[bossId] or nil
-    return fight and fight.mechanics or nil
+    local fightBosses = BCFightBosses
+    if fightBosses and fightBosses.GetMechanics then
+        return fightBosses.GetMechanics(bossId)
+    end
+    return nil
 end
 
 Global("BCData", Data)

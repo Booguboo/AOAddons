@@ -1,4 +1,4 @@
--- BossCaller: movable fight HUD window (timer, boss HP, boss mechanics).
+-- BossCaller: movable fight HUD window (timer, boss HP, mechanic bars).
 
 local Core = BooAddonsCore
 local Common = BCCommon
@@ -7,10 +7,18 @@ local Data = BCData
 local FightPanel = {}
 
 local WINDOW_WIDTH = 380
-local WINDOW_HEIGHT = 320
+local WINDOW_HEIGHT = 340
+local ROW_HEIGHT = 50
+local ROW_BACK = { r = 0.085, g = 0.095, b = 0.115, a = 1 }
 local DND_CONFIG_KEY = "BossCaller.FightWindow"
 local TIMER_PLACEHOLDER = "00:00"
 local HP_PLACEHOLDER = "100%"
+
+local COLORS = {
+    upcoming = { r = 0.16, g = 0.22, b = 0.32, a = 0.85 },
+    cooldown = { r = 0.16, g = 0.17, b = 0.19, a = 0.95 },
+    defaultActive = { r = 0.25, g = 0.55, b = 0.95, a = 0.82 },
+}
 
 local state = {
     root = nil,
@@ -24,7 +32,10 @@ local state = {
     timerText = TIMER_PLACEHOLDER,
     hpText = HP_PLACEHOLDER,
     mechanics = {},
-    mechanicRows = {},
+    rows = {},
+    order = {},
+    rowW = 0,
+    rowSeq = 0,
 }
 
 local function FormatTime(totalSeconds)
@@ -51,43 +62,140 @@ local function UpdateMechanicsTexts()
     end
 end
 
-local function RenderMechanics()
-    for _, row in ipairs(state.mechanicRows) do
-        if Common.IsValid(row) then
+local function ClearMechanicRows()
+    for _, row in pairs(state.rows) do
+        if Common.IsValid(row.root) then
             if Common.IsValid(state.mechanicsScroll) then
-                pcall(function() state.mechanicsScroll:Remove(row) end)
+                pcall(function() state.mechanicsScroll:Remove(row.root) end)
             end
-            pcall(function() row:DestroyWidget() end)
+            pcall(function() row.root:DestroyWidget() end)
         end
     end
-    state.mechanicRows = {}
+    state.rows = {}
+    state.order = {}
+end
+
+local function ColorFor(item, stateName, color)
+    if stateName == "cooldown" then
+        return COLORS.cooldown
+    elseif stateName == "active" then
+        color = color or COLORS.defaultActive
+        return {
+            r = color.r or COLORS.defaultActive.r,
+            g = color.g or COLORS.defaultActive.g,
+            b = color.b or COLORS.defaultActive.b,
+            a = color.a or COLORS.defaultActive.a,
+        }
+    end
+    return COLORS.upcoming
+end
+
+local function UpdateMechanicRow(row, item, width)
+    if not row or not Common.IsValid(row.root) then return end
+    local progress = math.max(0, math.min(100, tonumber(item.progress) or 0))
+    local fillW = math.floor(width * progress / 100 + 0.5)
+    if progress > 0 and fillW < 1 then fillW = 1 end
+    if fillW < 0 then fillW = 0 end
+    if fillW > width then fillW = width end
+    Common.SetRect(row.fill, 0, 0, fillW, ROW_HEIGHT)
+
+    local color = ColorFor(item, item.state, item.color)
+    if Common.IsValid(row.fill) then
+        pcall(function() row.fill:SetBackgroundColor(color) end)
+    end
+    if Common.IsValid(row.root) then
+        if item.state == "cooldown" then
+            pcall(function() row.root:SetBackgroundColor({ r = 0.06, g = 0.065, b = 0.075, a = 1 }) end)
+        else
+            pcall(function() row.root:SetBackgroundColor(ROW_BACK) end)
+        end
+    end
+
+    local title = item.text
+    if not title and item.key then
+        title = Locale.Get(item.key)
+    elseif not title and item.titleKey then
+        title = Locale.Get(item.titleKey)
+    end
+    Common.SetWidgetText(row.label, title or item.id or "")
+
+    local rightText
+    if item.state == "cooldown" then
+        rightText = FormatTime(item.remainingSec or 0)
+    else
+        rightText = string.format("%d%%", math.floor(progress + 0.5))
+    end
+    Common.SetWidgetText(row.timer, rightText)
+end
+
+local function CreateMechanicRow(item, index, width)
+    state.rowSeq = state.rowSeq + 1
+    local seq = tostring(state.rowSeq)
+    local safeId = Core.SafeId(item.id or ("step" .. seq))
+    local root = Core.CreateWidget(
+        "BossCallerWidgets", "SolidPanel", state.mechanicsScroll,
+        "BCFightStep_" .. safeId .. "_" .. seq, 0, 0, width, ROW_HEIGHT
+    )
+    if not root then return nil end
+    Common.SetRect(root, 0, 0, width, ROW_HEIGHT)
+    pcall(function() root:SetBackgroundColor(ROW_BACK) end)
+
+    local fill = Core.CreateWidget(
+        "BossCallerWidgets", "SolidPanel", root,
+        "BCFightFill_" .. safeId .. "_" .. seq, 0, 0, 0, ROW_HEIGHT
+    )
+    local label = Core.CreateWidget(
+        "BooCoreWidgets", "Text", root,
+        "BCFightStepText_" .. safeId .. "_" .. seq,
+        10, 4, math.max(60, width - 98), ROW_HEIGHT - 8
+    )
+    local timer = Core.CreateWidget(
+        "BooCoreWidgets", "Text", root,
+        "BCFightStepTimer_" .. safeId .. "_" .. seq,
+        math.max(60, width - 86), 5, 78, 20
+    )
+    if not fill or not label or not timer then
+        pcall(function() root:DestroyWidget() end)
+        return nil
+    end
+    local row = { id = item.id, root = root, fill = fill, label = label, timer = timer }
+    UpdateMechanicRow(row, item, width)
+    pcall(function() state.mechanicsScroll:PushBack(root) end)
+    state.rows[item.id] = row
+    state.order[index] = item.id
+    return row
+end
+
+local function SameOrder(entries)
+    if #entries ~= #state.order then return false end
+    for index, item in ipairs(entries) do
+        if state.order[index] ~= item.id or not state.rows[item.id] then
+            return false
+        end
+    end
+    return true
+end
+
+local function RenderMechanics()
+    if not Common.IsValid(state.mechanicsScroll) then return end
     local entries = state.mechanics or {}
     Common.ShowWidget(state.placeholder, #entries == 0)
-    if not Common.IsValid(state.mechanicsScroll) then return end
 
-    local rowW = math.max(100, WINDOW_WIDTH - 24 - 44)
-    for index, entry in ipairs(entries) do
-        local row = Core.CreateWidget(
-            "BooCoreWidgets", "ComponentRoot", state.mechanicsScroll,
-            "BCFightStep" .. tostring(index), 0, 0, rowW, 44
-        )
-        if row then
-            Common.SetRect(row, 0, 0, rowW, 44)
-            local label = Core.CreateWidget(
-                "BooCoreWidgets", "Text", row,
-                "BCFightStepText" .. tostring(index), 10, 4, rowW - 20, 36
-            )
-            local text = entry.text
-            if entry.key then
-                text = Locale.Get(entry.key)
-            end
-            Common.SetWidgetText(label, text or entry.id or "")
-            pcall(function() state.mechanicsScroll:PushBack(row) end)
-            state.mechanicRows[#state.mechanicRows + 1] = row
+    local width = math.max(100, state.rowW > 0 and state.rowW or (WINDOW_WIDTH - 24 - 44))
+
+    if not SameOrder(entries) then
+        ClearMechanicRows()
+        for index, item in ipairs(entries) do
+            CreateMechanicRow(item, index, width)
+        end
+        pcall(function() state.mechanicsScroll:ForceReposition() end)
+        Core.UpdateScrollBarVisibility(state.mechanicsScroll)
+    else
+        for _, item in ipairs(entries) do
+            local row = state.rows[item.id]
+            UpdateMechanicRow(row, item, width)
         end
     end
-    pcall(function() state.mechanicsScroll:ForceReposition() end)
-    Core.UpdateScrollBarVisibility(state.mechanicsScroll)
 end
 
 local function UpdateHeaderText()
@@ -145,9 +253,10 @@ local function EnsureWindow()
         "BooCoreWidgets", "Text", root, "BossCallerFightMechanicsTitle",
         16, 50, WINDOW_WIDTH - 32, 24
     )
+    local scrollW = WINDOW_WIDTH - 24 - 44
     local mechanicsScroll = Core.CreateWidget(
         "BooCoreWidgets", "Scroll", root, "BossCallerFightMechanicsScroll",
-        12, 80, WINDOW_WIDTH - 24, WINDOW_HEIGHT - 92
+        12, 80, scrollW, WINDOW_HEIGHT - 92
     )
     local placeholder = Core.CreateWidget(
         "BooCoreWidgets", "Text", root, "BossCallerFightPlaceholder",
@@ -164,6 +273,7 @@ local function EnsureWindow()
     state.mechanicsTitle = mechanicsTitle
     state.mechanicsScroll = mechanicsScroll
     state.placeholder = placeholder
+    state.rowW = scrollW
     UpdateTexts()
 
     if DnD and DnD.Init and Common.IsValid(header) then
@@ -270,7 +380,8 @@ function FightPanel.ResetUi()
     state.mechanicsScroll = nil
     state.placeholder = nil
     state.dndHandle = nil
-    state.mechanicRows = {}
+    state.rows = {}
+    state.order = {}
     state.positioning = false
 end
 
