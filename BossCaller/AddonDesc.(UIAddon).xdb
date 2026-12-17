@@ -11,6 +11,7 @@
     <Item href="Scripts/Settings.lua" />
     <Item href="Scripts/Sound.lua" />
     <Item href="Scripts/Panel.lua" />
+    <Item href="Scripts/FightPanel.lua" />
     <Item href="Scripts/FightBosses.lua" />
     <Item href="Scripts/Encounter.lua" />
     <Item href="Scripts/UI.lua" />
@@ -23,6 +24,10 @@
     <Item>
       <groupName>BooCoreWidgets</groupName>
       <widgets href="/Mods/Addons/BooAddonsCore/Widgets/Templates.(UIRelatedWidgets).xdb" />
+    </Item>
+    <Item>
+      <groupName>BossCallerWidgets</groupName>
+      <widgets href="Widgets/BossCallerWidgets.(UIRelatedWidgets).xdb" />
     </Item>
   </widgetGroups>
   <soundsGroups>

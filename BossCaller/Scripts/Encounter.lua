@@ -6,6 +6,7 @@ local Locale = BCLocale
 local Data = BCData
 local Settings = BCSettings
 local Sound = BCSound
+local FightPanel = BCFightPanel
 local FightBosses = BCFightBosses
 local Encounter = {}
 
@@ -40,15 +41,6 @@ local function Try(fn)
     local ok, result = pcall(fn)
     if ok then return result end
     return nil
-end
-
--- The fight window UI lives in its own script/branch; the encounter engine
--- works without it and forwards updates only when BCFightPanel is loaded.
-local function FightPanelCall(method, ...)
-    local panel = BCFightPanel
-    if panel and type(panel[method]) == "function" then
-        pcall(panel[method], ...)
-    end
 end
 
 local function NowMs()
@@ -163,7 +155,7 @@ local function UpdateUnitHp(unitId)
     if meta.cat == "boss" then
         state.bossHpPercent = percent
         if state.profileActive then
-            FightPanelCall("SetBossHpPercent", percent)
+            FightPanel.SetBossHpPercent(percent)
         end
     end
     return percent
@@ -503,7 +495,7 @@ end
 
 RefreshSteps = function()
     if not state.profileActive or not state.module then
-        FightPanelCall("SetMechanics", {})
+        FightPanel.SetMechanics({})
         return
     end
     local now = NowMs() or 0
@@ -544,7 +536,7 @@ RefreshSteps = function()
         if a.order ~= b.order then return a.order < b.order end
         return tostring(a.id) < tostring(b.id)
     end)
-    FightPanelCall("SetMechanics", entries)
+    FightPanel.SetMechanics(entries)
 end
 
 -- Module dispatch ------------------------------------------------------------
@@ -634,7 +626,7 @@ function ctx:SetBossHpPercent(percent)
     end
     state.bossHpPercent = percent
     if state.profileActive then
-        FightPanelCall("SetBossHpPercent", percent)
+        FightPanel.SetBossHpPercent(percent)
     end
 end
 
@@ -714,7 +706,7 @@ ActivateProfile = function(module, playInitialSound)
         state.mechanicOrder[mechanic.id] = index
     end
     ReclassifyUnits(module)
-    FightPanelCall("SetBoss", module.id)
+    FightPanel.SetBoss(module.id)
     CallModule(module, "OnFightStart")
     state.profileInitDone = true
     local snapshot = {}
@@ -908,8 +900,8 @@ function Encounter.StartFight()
     for _, meta in pairs(state.units) do
         meta.counted = false
     end
-    FightPanelCall("SetMechanics", {})
-    FightPanelCall("SetBossHpPercent", nil)
+    FightPanel.SetMechanics({})
+    FightPanel.SetBossHpPercent(nil)
 
     local module = FightBosses.GetBoss(state.selectedBossId) or FindModuleForUnits()
     if module then
@@ -932,9 +924,9 @@ function Encounter.StopFight()
     state.bars = {}
     state.bossHpPercent = nil
     state.mechanicOrder = {}
-    FightPanelCall("SetMechanics", {})
-    FightPanelCall("SetBossHpPercent", nil)
-    FightPanelCall("SetBoss", state.selectedBossId)
+    FightPanel.SetMechanics({})
+    FightPanel.SetBossHpPercent(nil)
+    FightPanel.SetBoss(state.selectedBossId)
 end
 
 function Encounter.SetSelectedBoss(bossId)
@@ -947,10 +939,10 @@ function Encounter.SetSelectedBoss(bossId)
             end
         end
         if state.profileActive and state.module then
-            FightPanelCall("SetBoss", state.module.id)
+            FightPanel.SetBoss(state.module.id)
         end
     else
-        FightPanelCall("SetBoss", bossId)
+        FightPanel.SetBoss(bossId)
     end
 end
 
@@ -982,8 +974,8 @@ function Encounter.OnZoneChanged()
         state.module = nil
         state.bars = {}
         state.bossHpPercent = nil
-        FightPanelCall("SetMechanics", {})
-        FightPanelCall("SetBossHpPercent", nil)
+        FightPanel.SetMechanics({})
+        FightPanel.SetBossHpPercent(nil)
     end
 end
 

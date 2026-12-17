@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>FightWindow</name>
+      <widget href="FightWindow.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>SolidPanel</name>
+      <widget href="SolidPanel.(WidgetPanel).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>
