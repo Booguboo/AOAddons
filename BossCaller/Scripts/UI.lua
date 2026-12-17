@@ -7,7 +7,6 @@ local Data = BCData
 local Settings = BCSettings
 local Sound = BCSound
 local Panel = BCPanel
-local FightPanel = BCFightPanel
 local Encounter = BCEncounter
 local UI = {}
 
@@ -21,8 +20,6 @@ local state = {
     bossTitle = nil,
     showPanelCheck = nil,
     showPanelLabel = nil,
-    showFightCheck = nil,
-    showFightLabel = nil,
     notifTitle = nil,
     notifScroll = nil,
     placeholder = nil,
@@ -237,7 +234,6 @@ end
 
 local function UpdateStaticTexts()
     Common.SetWidgetText(state.showPanelLabel, Locale.Get("showPanel"))
-    Common.SetWidgetText(state.showFightLabel, Locale.Get("showFightWindow"))
     Common.SetWidgetText(state.placeholder, Locale.Get("selectBoss"))
     if state.selectedBossId then
         local boss = Data.GetBoss(state.selectedBossId)
@@ -259,14 +255,6 @@ local function ApplyPanelPositioning(enabled)
     end
 end
 
-local function ApplyFightPositioning(enabled)
-    enabled = enabled == true
-    FightPanel.SetPositioning(enabled)
-    if state.showFightCheck then
-        state.showFightCheck:SetChecked(FightPanel.IsPositioning(), true)
-    end
-end
-
 local function DisableOverlayPositioning()
     if Panel.IsPositioning() then
         ApplyPanelPositioning(false)
@@ -275,10 +263,6 @@ end
 
 function UI.SetPanelPositioning(enabled)
     ApplyPanelPositioning(enabled)
-end
-
-function UI.SetFightPositioning(enabled)
-    ApplyFightPositioning(enabled)
 end
 
 local function BuildUi()
@@ -315,20 +299,6 @@ local function BuildUi()
         "BooCoreWidgets", "Text", state.leftPanel,
         "BCShowPanelLabel", 42, 0, 180, 24
     )
-    state.showFightCheck = Common.CreateCheckbox(state.leftPanel, {
-        name = "BCShowFightCheck",
-        x = 0, y = 0, size = 18,
-        checked = FightPanel.IsPositioning(),
-        onChange = function(checked)
-            Settings.SetFightWindowVisible(checked)
-            ApplyFightPositioning(checked)
-            Common.LogInfo("show fight window = " .. tostring(checked))
-        end,
-    })
-    state.showFightLabel = Core.CreateWidget(
-        "BooCoreWidgets", "Text", state.leftPanel,
-        "BCShowFightLabel", 42, 0, 180, 24
-    )
     state.bossTitle = Core.CreateWidget(
         "BooCoreWidgets", "Text", state.rightPanel,
         "BCBossTitle", 18, 12, 400, 32
@@ -347,8 +317,7 @@ local function BuildUi()
     )
 
     if not state.treeScroll or not state.bossTitle or not state.showPanelCheck
-        or not state.showPanelLabel or not state.showFightCheck
-        or not state.showFightLabel or not state.notifTitle
+        or not state.showPanelLabel or not state.notifTitle
         or not state.notifScroll or not state.placeholder then
         Core.LogError("BossCaller UI: failed to create required widgets")
         return false
@@ -399,10 +368,6 @@ local function ApplyLayout(layout)
         state.showPanelCheck:SetBounds(0, panelH - 62, 18)
     end
     Common.SetRect(state.showPanelLabel, 42, panelH - 54, math.max(80, leftW - 48), 24)
-    if state.showFightCheck then
-        state.showFightCheck:SetBounds(0, panelH - 34, 18)
-    end
-    Common.SetRect(state.showFightLabel, 42, panelH - 26, math.max(80, leftW - 48), 24)
 
     Common.SetRect(state.bossTitle, 18, 12, math.max(120, rightW - 36), 32)
     Common.SetRect(state.notifTitle, 18, 54, math.max(120, rightW - 36), 26)
@@ -427,7 +392,6 @@ end
 function UI.SetLanguage(language)
     Locale.SetLanguage(language)
     Panel.UpdateTexts()
-    FightPanel.UpdateTexts()
     UpdateStaticTexts()
     if Common.IsValid(state.treeScroll) then
         RenderTree()
@@ -476,8 +440,6 @@ function UI.ResetUi()
     state.bossTitle = nil
     state.showPanelCheck = nil
     state.showPanelLabel = nil
-    state.showFightCheck = nil
-    state.showFightLabel = nil
     state.notifTitle = nil
     state.notifScroll = nil
     state.placeholder = nil

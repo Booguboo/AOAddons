@@ -21,17 +21,6 @@ function Settings.IsNotificationEnabled(bossId, notificationId)
     return perBoss[notificationId] ~= false
 end
 
-function Settings.GetFightWindowVisible()
-    local cfg = ReadConfig()
-    return cfg.fightWindowVisible == true
-end
-
-function Settings.SetFightWindowVisible(visible)
-    local cfg = ReadConfig()
-    cfg.fightWindowVisible = visible == true
-    pcall(userMods.SetGlobalConfigSection, CONFIG_SECTION, cfg)
-end
-
 function Settings.SetNotificationEnabled(bossId, notificationId, enabled)
     if not bossId or not notificationId then return end
     local cfg = ReadConfig()
