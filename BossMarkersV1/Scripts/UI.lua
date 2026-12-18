@@ -56,8 +56,7 @@ local state = {
 local function PlayAction(name, ...)
     local action = state.actions[name]
     if type(action) == "function" then
-        local ok, result = pcall(action, ...)
-        if ok then return result end
+        return action(...)
     end
     return nil
 end
@@ -159,7 +158,7 @@ local function OpenNameModal(mode, elementId, defaultName)
     Common.ShowWidget(state.nameModal.overlay, true)
     if state.nameModal.input then
         state.nameModal.input:Focus()
-        pcall(common.DelayedCall, 60, function()
+        common.DelayedCall(60, function()
             if state.nameModalOpen and state.nameModal.input then
                 state.nameModal.input:Focus()
             end
@@ -229,7 +228,7 @@ local function ClearElementRows()
             local row = state.elementRows[id]
             if row then
                 UIKit.ScrollRemove(state.elementsScroll, row)
-                if Common.IsValid(row) then pcall(function() row:DestroyWidget() end) end
+                if Common.IsValid(row) then row:DestroyWidget() end
             end
         end
         UIKit.ScrollReposition(state.elementsScroll)
@@ -252,7 +251,7 @@ end
 
 local function CloseContextMenu()
     if Common.IsValid(state.contextMenu) then
-        pcall(function() state.contextMenu:DestroyWidget() end)
+        state.contextMenu:DestroyWidget()
     end
     state.contextMenu = nil
     state.contextElementId = nil
@@ -283,9 +282,9 @@ local function OpenElementContextMenu(elementId)
     local x, y = LEFT_X + 30, LEFT_Y + 30
     local row = state.elementRows[elementId]
     if Common.IsValid(row) then
-        local rowRect = Common.Try(function() return row:GetRealRect() end)
-        local winRect = Common.Try(function() return state.window:GetRealRect() end)
-        local place = Common.Try(function() return state.window:GetPlacementPlain() end)
+        local rowRect = row:GetRealRect()
+        local winRect = state.window:GetRealRect()
+        local place = state.window:GetPlacementPlain()
         if type(rowRect) == "table" and type(winRect) == "table" and type(place) == "table" then
             local rw = (tonumber(winRect.x2) or 0) - (tonumber(winRect.x1) or 0)
             local rh = (tonumber(winRect.y2) or 0) - (tonumber(winRect.y1) or 0)
@@ -301,7 +300,7 @@ local function OpenElementContextMenu(elementId)
     if y > WINDOW_H - menuH - 8 then y = WINDOW_H - menuH - 8 end
     local menu = UIKit.Panel(state.window, "BMElementsContextMenu", x, y, menuW, menuH)
     if not menu then return end
-    pcall(function() menu:SetPriority(900) end)
+    menu:SetPriority(900)
     state.contextMenu = menu
     for index, item in ipairs(items) do
         UIKit.Button(menu, "BMElementsCtxButton_" .. tostring(index),
@@ -350,7 +349,7 @@ local function ClearMarkerRows()
     if Common.IsValid(state.markersScroll) then
         for _, row in ipairs(state.markerRows) do
             UIKit.ScrollRemove(state.markersScroll, row)
-            if Common.IsValid(row) then pcall(function() row:DestroyWidget() end) end
+            if Common.IsValid(row) then row:DestroyWidget() end
         end
         UIKit.ScrollReposition(state.markersScroll)
     end
@@ -418,7 +417,7 @@ local function BuildWindow()
 
     local window = UIKit.Create("Panel", nil, "BMMainWindow", x, y, WINDOW_W, WINDOW_H)
     if not window then return false end
-    pcall(function() window:SetPriority(500) end)
+    window:SetPriority(500)
     Common.ShowWidget(window, false)
     state.window = window
 
@@ -434,7 +433,7 @@ local function BuildWindow()
     state.leftPanel = UIKit.Panel(window, "BMLeftPanel", LEFT_X, LEFT_Y, LEFT_W, LEFT_H, true)
     state.rightPanel = UIKit.Panel(window, "BMRightPanel", RIGHT_X, RIGHT_Y, RIGHT_W, RIGHT_H, true)
     if not state.leftPanel or not state.rightPanel then
-        pcall(function() window:DestroyWidget() end)
+        window:DestroyWidget()
         state.window = nil
         return false
     end
@@ -472,8 +471,7 @@ local function BuildWindow()
     end
 
     if DnD and type(DnD.Init) == "function" then
-        local ok, err = pcall(DnD.Init, window, state.dragHandle, DND_CFG_NAME, true)
-        if not ok then Common.LogError("main window: DnD.Init failed: " .. tostring(err)) end
+        DnD.Init(window, state.dragHandle, DND_CFG_NAME, true)
     end
 
     UpdateWindowTexts()
@@ -623,12 +621,12 @@ function UI.ResetUi()
     CloseContextMenu()
     for _, modal in ipairs({ state.settings, state.nameModal }) do
         if type(modal) == "table" and Common.IsValid(modal.overlay) then
-            pcall(function() modal.overlay:DestroyWidget() end)
+            modal.overlay:DestroyWidget()
         end
     end
     if Common.IsValid(state.window) then
-        if DnD and type(DnD.Remove) == "function" then pcall(DnD.Remove, state.window) end
-        pcall(function() state.window:DestroyWidget() end)
+        if DnD and type(DnD.Remove) == "function" then DnD.Remove(state.window) end
+        state.window:DestroyWidget()
     end
     state.window = nil
     state.dragHandle = nil

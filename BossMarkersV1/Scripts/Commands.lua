@@ -6,7 +6,6 @@ local Commands = {}
 
 local MARKER_IDS = BMStorage.MARKER_IDS
 local COLOR_SET = Common.COLOR_SET
-local Try = Common.Try
 
 local function ParseMarkerId(value)
     if type(value) ~= "string" then return nil end
@@ -215,9 +214,7 @@ end
 
 local function OnSlashCommand(params)
     if type(params) ~= "table" then return end
-    local raw = Try(function()
-        return Common.FromWide(params.text)
-    end)
+    local raw = Common.FromWide(params.text)
     if type(raw) ~= "string" then return end
 
     local body = string.match(raw, "^[/\\][Bb][Mm]%s*(.*)$")

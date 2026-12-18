@@ -16,11 +16,7 @@ local pendingLegacy = {}
 Storage.MARKER_IDS = MARKER_IDS
 
 local function Log(message)
-    pcall(common.LogInfo, "BossMarkersV1", "storage: " .. tostring(message))
-end
-
-local function LogError(message)
-    pcall(common.LogError, "BossMarkersV1", "storage: " .. tostring(message))
+    common.LogInfo("BossMarkersV1", "storage: " .. tostring(message))
 end
 
 local function IsFiniteNumber(value)
@@ -206,10 +202,7 @@ end
 local function BuildFromLegacy()
     local result = NewData()
     local pending = {}
-    local legacy = nil
-    pcall(function()
-        legacy = userMods.GetGlobalConfigSection(LEGACY_SECTION)
-    end)
+    local legacy = userMods.GetGlobalConfigSection(LEGACY_SECTION)
     if type(legacy) ~= "table" or type(legacy.zones) ~= "table" then
         return result, pending
     end
@@ -248,19 +241,13 @@ end
 
 function Storage.Save()
     if type(data) ~= "table" then return false end
-    local ok, err = pcall(userMods.SetGlobalConfigSection, DATA_SECTION, data)
-    if not ok then
-        LogError("save failed: " .. tostring(err))
-    end
-    return ok
+    userMods.SetGlobalConfigSection(DATA_SECTION, data)
+    return true
 end
 
 function Storage.Load()
-    local raw = nil
-    local ok = pcall(function()
-        raw = userMods.GetGlobalConfigSection(DATA_SECTION)
-    end)
-    if ok and type(raw) == "table" and tonumber(raw.version) == DATA_VERSION then
+    local raw = userMods.GetGlobalConfigSection(DATA_SECTION)
+    if type(raw) == "table" and tonumber(raw.version) == DATA_VERSION then
         data = NormalizeData(raw)
         pendingLegacy = {}
         if data.activeId ~= nil then

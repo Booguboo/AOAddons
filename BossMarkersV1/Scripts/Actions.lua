@@ -43,25 +43,17 @@ end
 local function ResolveMainForm()
     local form = rawget(_G, "mainForm")
     if form then return form end
-    local ok, result = pcall(common.GetAddonMainForm, ADDON_NAME)
-    if ok then return result end
-    return nil
+    return common.GetAddonMainForm(ADDON_NAME)
 end
 
 local function ResolveSharePanel()
     local form = ResolveMainForm()
     if not form then return nil, nil end
     if not shareState.sharePanel then
-        pcall(function()
-            shareState.sharePanel = form:GetChildUnchecked("SharePanel", false)
-        end)
+        shareState.sharePanel = form:GetChildUnchecked("SharePanel", false)
         if shareState.sharePanel then
-            pcall(function()
-                shareState.shareCode = shareState.sharePanel:GetChildUnchecked("ShareCode", true)
-            end)
-            pcall(function()
-                shareState.shareTitle = shareState.sharePanel:GetChildUnchecked("ShareTitle", true)
-            end)
+            shareState.shareCode = shareState.sharePanel:GetChildUnchecked("ShareCode", true)
+            shareState.shareTitle = shareState.sharePanel:GetChildUnchecked("ShareTitle", true)
         end
     end
     return shareState.sharePanel, shareState.shareCode
@@ -74,27 +66,23 @@ local function UpdateShareTitle()
         title = shareState.shareTitle
     end
     if not Common.IsValid(title) then return end
-    pcall(function()
-        title:SetVal("value", Common.Wide(Locale.Get("shareTitle")))
-    end)
+    title:SetVal("value", Common.Wide(Locale.Get("shareTitle")))
 end
 
 local function ShowShareCode(code)
     local panel, edit = ResolveSharePanel()
     if not panel or not edit then return false end
     UpdateShareTitle()
-    local ok = pcall(function()
-        edit:SetText(Common.Wide(code))
-        panel:Show(true)
-        edit:SetFocus(true)
-    end)
-    return ok
+    edit:SetText(Common.Wide(code))
+    panel:Show(true)
+    edit:SetFocus(true)
+    return true
 end
 
 function Actions.HideSharePanel()
     local panel = ResolveSharePanel()
     if Common.IsValid(panel) then
-        pcall(function() panel:Show(false) end)
+        panel:Show(false)
     end
 end
 
@@ -317,9 +305,7 @@ function Actions.OnChatMessage(params)
     elseif not BMSettings.GetReceiveParty() then
         return
     end
-    local text = Common.Try(function()
-        return Common.FromWide(params.msg)
-    end)
+    local text = Common.FromWide(params.msg)
     if type(text) ~= "string" then return end
     local zoneKey, mode, data, elementName = BMShare.ExtractCode(text)
     if not zoneKey then return end

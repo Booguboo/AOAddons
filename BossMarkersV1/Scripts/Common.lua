@@ -119,16 +119,16 @@ function Common.Wide(value)
     if type(value) == "number" or type(value) == "boolean" then value = tostring(value) end
     if type(value) ~= "string" then return value end
     local native = Utf8ToCp1251(value)
-    local ok, res = pcall(userMods.ToWString, native)
-    if ok and res ~= nil then return res end
+    local res = userMods.ToWString(native)
+    if res ~= nil then return res end
     return value
 end
 
 function Common.FromWide(value)
     if value == nil then return "" end
     if type(value) == "string" then return Cp1251ToUtf8(value) end
-    local ok, res = pcall(userMods.FromWString, value)
-    if ok and type(res) == "string" then
+    local res = userMods.FromWString(value)
+    if type(res) == "string" then
         return Cp1251ToUtf8(res)
     end
     return tostring(value)
@@ -156,67 +156,48 @@ Common.MARKER_IDS = MARKER_IDS
 Common.MARKER_SET = MARKER_SET
 Common.COLOR_SET = COLOR_SET
 
-local function Try(fn)
-    if type(fn) ~= "function" then return nil end
-    local ok, result = pcall(fn)
-    if ok then return result end
-    return nil
-end
-Common.Try = Try
-
 function Common.IsValid(widget)
-    return widget ~= nil and Try(function()
-        return widget:IsValid()
-    end) == true
+    if not widget then return false end
+    return widget:IsValid() == true
 end
 
 function Common.LogInfo(message)
-    pcall(common.LogInfo, ADDON_NAME, tostring(message))
+    common.LogInfo(ADDON_NAME, tostring(message))
 end
 
 function Common.LogError(message)
-    pcall(common.LogError, ADDON_NAME, tostring(message))
+    common.LogError(ADDON_NAME, tostring(message))
 end
 
 function Common.Notify(message, level)
     local text = "[" .. ADDON_NAME .. "] " .. tostring(message or "")
-    pcall(function()
-        userMods.SendSelfChatMessage(Common.Wide(text), level or "notice")
-    end)
+    userMods.SendSelfChatMessage(Common.Wide(text), level or "notice")
 end
 
 function Common.SetRect(widget, x, y, w, h)
     if not Common.IsValid(widget) then return end
-    pcall(function()
-        widget:SetPlacementPlain({
-            alignX = WIDGET_ALIGN_LOW,
-            alignY = WIDGET_ALIGN_LOW,
-            posX = x or 0,
-            posY = y or 0,
-            sizeX = w or 100,
-            sizeY = h or 32,
-        })
-    end)
+    widget:SetPlacementPlain({
+        alignX = WIDGET_ALIGN_LOW,
+        alignY = WIDGET_ALIGN_LOW,
+        posX = x or 0,
+        posY = y or 0,
+        sizeX = w or 100,
+        sizeY = h or 32,
+    })
 end
 
 function Common.SetWidgetText(widget, text)
     if not Common.IsValid(widget) then return end
-    pcall(function()
-        widget:SetVal("value", Common.Wide(text or ""))
-    end)
+    widget:SetVal("value", Common.Wide(text or ""))
 end
 
 function Common.ShowWidget(widget, visible)
     if not Common.IsValid(widget) then return end
-    pcall(function()
-        widget:Show(visible == true)
-    end)
+    widget:Show(visible == true)
 end
 
 function Common.GetScreenSize()
-    local params = Try(function()
-        return common.GetPosConverterParams()
-    end)
+    local params = common.GetPosConverterParams()
     if type(params) == "table" then
         return tonumber(params.fullVirtualSizeX) or 1600,
             tonumber(params.fullVirtualSizeY) or 900
@@ -234,10 +215,10 @@ local function OnButtonClick(params)
     if type(params) ~= "table" or params.active == false then return end
     local widget = params.widget
     if not Common.IsValid(widget) then return end
-    local id = Try(function() return widget:GetId() end)
+    local id = widget:GetId()
     local callback = id and buttons[id]
     if callback then
-        pcall(callback)
+        callback()
     end
 end
 
@@ -245,16 +226,16 @@ local function OnButtonRightClick(params)
     if type(params) ~= "table" or params.active == false then return end
     local widget = params.widget
     if not Common.IsValid(widget) then return end
-    local id = Try(function() return widget:GetId() end)
+    local id = widget:GetId()
     local callback = id and rightButtons[id]
     if callback then
-        pcall(callback, params)
+        callback(params)
     end
 end
 
 function Common.RegisterButton(widget, callback)
     if not widget then return end
-    local id = Try(function() return widget:GetId() end)
+    local id = widget:GetId()
     if id then
         buttons[id] = callback
     end
@@ -262,7 +243,7 @@ end
 
 function Common.RegisterRightClick(widget, callback)
     if not widget then return end
-    local id = Try(function() return widget:GetId() end)
+    local id = widget:GetId()
     if id then
         rightButtons[id] = callback
     end
@@ -275,11 +256,9 @@ end
 
 function Common.InitButtons()
     if buttonHandlerRegistered then return end
-    local ok = pcall(common.RegisterReactionHandler, OnButtonClick, "bmv1_button_click")
-    if ok then
-        buttonHandlerRegistered = true
-        pcall(common.RegisterReactionHandler, OnButtonRightClick, "bmv1_button_right_click")
-    end
+    buttonHandlerRegistered = true
+    common.RegisterReactionHandler(OnButtonClick, "bmv1_button_click")
+    common.RegisterReactionHandler(OnButtonRightClick, "bmv1_button_right_click")
 end
 
 Global("BMCommon", Common)
