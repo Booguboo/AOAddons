@@ -44,6 +44,7 @@ local function SetLanguage(language)
     BMUI.SetLanguage(language)
     BMDialogs.SetLanguage(language)
     BMActions.SetLanguage()
+    BMQuickMenu.SetLanguage(language)
 end
 
 local function TryLegacyActivation()
@@ -100,6 +101,7 @@ local function OnUiReloaded()
     BMActions.ResetUi()
     BMMarkers.ResetUi()
     BMUI.ResetUi()
+    BMQuickMenu.ResetUi()
     BMDialogs.ResetUi()
 
     local token = {}
@@ -154,6 +156,12 @@ local function Init()
         onShare = BMActions.ShareElement,
     })
     BMUI.SetLanguage(language)
+    BMQuickMenu.Init({
+        onMarker = BMActions.ToggleMarkerAtAvatar,
+        onSave = BMActions.SaveCurrentFromQuickMenu,
+        onShare = BMActions.ShareCurrentFromQuickMenu,
+    })
+    BMQuickMenu.SetLanguage(language)
 
     pcall(common.RegisterEventHandler, OnCoreReady, Core.EVENTS.CORE_READY)
     pcall(common.RegisterEventHandler, OnTabReady, Core.EVENTS.TAB_READY)

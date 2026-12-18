@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Name>QuickMarkerButton</Name>
+	<Priority>120</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>40</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>40</Size>
+		</Y>
+	</Placement>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>false</PickChildrenOnly>
+	<Variants>
+		<Item>
+			<StateHighlighted>
+				<LayerMain href="../Textures/QuickSlotHover.(WidgetLayerSimpleTexture).xdb" />
+			</StateHighlighted>
+			<StatePushed>
+				<LayerMain href="../Textures/QuickSlotPressed.(WidgetLayerSimpleTexture).xdb" />
+			</StatePushed>
+			<Reaction>bm_quick_marker</Reaction>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+	</Variants>
+</WidgetButton>

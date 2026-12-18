@@ -5,5 +5,17 @@
       <name>SettingsButton</name>
       <widget href="SettingsButton.(WidgetButton).xdb" />
     </Item>
+    <Item>
+      <name>QuickMarkerButton</name>
+      <widget href="QuickMarkerButton.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>QuickSlotEdge</name>
+      <widget href="QuickSlotEdge.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>QuickToggleButton</name>
+      <widget href="QuickToggleButton.(WidgetButton).xdb" />
+    </Item>
   </items>
 </UIRelatedWidgets>

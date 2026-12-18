@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetButton>
+  <Name>IncButton</Name>
+  <Placement>
+    <X>
+      <Size>12</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_HIGH</Align>
+      <Size>16</Size>
+    </Y>
+  </Placement>
+  <Variants>
+    <Item>
+      <StateNormal>
+        <LayerMain href="../../Assets/UI/ScrollBar/Textures/IncButtonNormal.(WidgetLayerSimpleTexture).xdb" />
+      </StateNormal>
+    </Item>
+  </Variants>
+</WidgetButton>

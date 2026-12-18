@@ -124,6 +124,104 @@ end
 
 -- Element and sharing actions ------------------------------------------------
 
+function Actions.ToggleMarkerAtAvatar(id)
+    if type(id) ~= "string" or not Common.MARKER_SET[id] then
+        return false
+    end
+    if not avatar.IsExist() then
+        Common.Notify(Locale.Get("characterNotInGame"), "error")
+        return false
+    end
+    local zoneKey = BMZone.GetCurrent()
+    if not zoneKey then
+        Common.Notify(Locale.Get("errorNoZone"), "error")
+        return false
+    end
+
+    local placed = BMStorage.GetDisplayMarkers(zoneKey)
+    local label = Locale.MarkerCommandLabel(id)
+    if placed[id] then
+        if not BMStorage.RemoveWorkingMarker(zoneKey, id) then
+            Common.Notify(Locale.Get("markerSaveFailed"), "error")
+            return false
+        end
+        BMMarkers.Refresh()
+        BMUI.RefreshElements()
+        Common.Notify(string.format(Locale.Get("markerDeleted"), label), "notice")
+        Common.LogInfo(string.format("marker %s removed in %s", id, zoneKey))
+        return true
+    end
+
+    local avatarPos = avatar.GetPos()
+    local pos = {
+        posX = avatarPos.posX,
+        posY = avatarPos.posY,
+        posZ = avatarPos.posZ,
+    }
+    if not BMStorage.SetWorkingMarker(zoneKey, id, pos) then
+        Common.Notify(Locale.Get("markerSaveFailed"), "error")
+        return false
+    end
+    BMMarkers.Refresh()
+    BMUI.RefreshElements()
+    Common.Notify(string.format(
+        Locale.Get("markerSet"),
+        label, pos.posX, pos.posY, pos.posZ
+    ), "notice")
+    Common.LogInfo(string.format("marker %s set at %.3f %.3f %.3f in %s", id,
+        pos.posX, pos.posY, pos.posZ, zoneKey))
+    return true
+end
+
+function Actions.SaveCurrentFromQuickMenu()
+    if not avatar.IsExist() then
+        Common.Notify(Locale.Get("inGameOnlySave"), "error")
+        return nil
+    end
+    local zoneKey, zoneDisplay = BMZone.GetCurrent()
+    if not zoneKey then
+        Common.Notify(Locale.ErrorText("NO_ZONE"), "error")
+        return nil
+    end
+    local active = BMStorage.GetActiveElement()
+    local base
+    if active and active.zoneKey == zoneKey then
+        base = active.name
+    else
+        local display = tostring(zoneDisplay or zoneKey)
+        base = string.format(Locale.Get("markersZoneName"), display)
+    end
+    local name = BMStorage.UniqueName(base)
+    return Actions.SaveCurrent(name, "Quick")
+end
+
+function Actions.ShareCurrentFromQuickMenu()
+    local zoneKey, zoneDisplay = BMZone.GetCurrent()
+    if not zoneKey then
+        Common.Notify(Locale.Get("errorNoZone"), "error")
+        return
+    end
+    local entries = BMStorage.GetCurrentEntries(zoneKey)
+    if #entries == 0 then
+        Common.Notify(Locale.Get("errorNoMarkers"), "warning")
+        return
+    end
+    local active = BMStorage.GetActiveElement()
+    local elementName
+    if active and active.zoneKey == zoneKey then
+        elementName = active.name
+    else
+        elementName = string.format(Locale.Get("markersZoneName"), tostring(zoneDisplay or zoneKey))
+    end
+    local code = BMShare.BuildCode(zoneKey, "A", entries, elementName)
+    if not code then
+        Common.Notify(Locale.Get("shareBuildFailed"), "error")
+        return
+    end
+    ShowCodeAndNotify(code, Locale.Get("shareCodeShown"))
+    Common.LogInfo("Share code: " .. code)
+end
+
 function Actions.ShareElement(element)
     if type(element) ~= "table" then return end
     local entries = BuildEnabledEntries(element)

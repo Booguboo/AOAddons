@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIAddon>
+	<Name>BossMarkersV1</Name>
+	<AutoStart>true</AutoStart>
+	<ScriptFileRefs>
+		<Item href="Scripts/LibDnD.lua" />
+		<Item href="Scripts/Common.lua" />
+		<Item href="Scripts/Locale.lua" />
+		<Item href="Scripts/Zone.lua" />
+		<Item href="Scripts/Storage.lua" />
+		<Item href="Scripts/Share.lua" />
+		<Item href="Scripts/Settings.lua" />
+		<Item href="Scripts/Markers.lua" />
+		<Item href="Scripts/UIKit.lua" />
+		<Item href="Scripts/Dialogs.lua" />
+		<Item href="Scripts/UI.lua" />
+		<Item href="Scripts/Actions.lua" />
+		<Item href="Scripts/Commands.lua" />
+		<Item href="Scripts/QuickMenu.lua" />
+		<Item href="Scripts/Main.lua" />
+	</ScriptFileRefs>
+	<Form href="Widgets/MainForm.(WidgetForm).xdb" />
+	<localizedNameFileRef href="name.txt" />
+	<localizedDescFileRef href="desc.txt" />
+	<widgetGroups>
+		<Item>
+			<groupName>BMV1Widgets</groupName>
+			<widgets href="Widgets/Templates.(UIRelatedWidgets).xdb" />
+		</Item>
+	</widgetGroups>
+	<userAddonInfo>
+		<name href="name.txt" />
+		<description href="desc.txt" />
+		<author>boogu</author>
+		<version>1.0.0</version>
+		<apiVersion>18000000</apiVersion>
+		<buildTime>0</buildTime>
+		<useCommonScripts>false</useCommonScripts>
+	</userAddonInfo>
+</UIAddon>

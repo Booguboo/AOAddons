@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetPanel>
+	<Name>MarkerTemplate</Name>
+	<Priority>100</Priority>
+	<Children>
+		<Item href="MarkerBadge.(WidgetPanel).xdb" />
+		<Item href="MarkerDigit1.(WidgetPanel).xdb" />
+		<Item href="MarkerDigit2.(WidgetPanel).xdb" />
+		<Item href="MarkerDigit3.(WidgetPanel).xdb" />
+		<Item href="MarkerDigit4.(WidgetPanel).xdb" />
+		<Item href="MarkerDigit5.(WidgetPanel).xdb" />
+		<Item href="MarkerDigit6.(WidgetPanel).xdb" />
+		<Item href="MarkerDigit7.(WidgetPanel).xdb" />
+		<Item href="MarkerDigit8.(WidgetPanel).xdb" />
+		<Item href="MarkerDigit9.(WidgetPanel).xdb" />
+		<Item href="MarkerDigit10.(WidgetPanel).xdb" />
+		<Item href="MarkerDigit11.(WidgetPanel).xdb" />
+		<Item href="MarkerDigit12.(WidgetPanel).xdb" />
+	</Children>
+	<BackLayer href="../Textures/Beam.(WidgetLayerSimpleTexture).xdb" />
+	<Placement>
+		<X>
+			<Pos>0</Pos>
+			<Size>128</Size>
+		</X>
+		<Y>
+			<Pos>0</Pos>
+			<Size>512</Size>
+		</Y>
+	</Placement>
+	<Visible>false</Visible>
+	<TransparentInput>true</TransparentInput>
+	<PickChildrenOnly>true</PickChildrenOnly>
+</WidgetPanel>

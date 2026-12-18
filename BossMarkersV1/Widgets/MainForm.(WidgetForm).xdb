@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetForm>
+	<Name>BossMarkersV1</Name>
+	<Priority>9010</Priority>
+	<Children>
+		<Item href="MarkerTemplate.(WidgetPanel).xdb" />
+		<Item href="MarkerPreview.(WidgetPanel).xdb" />
+		<Item href="SharePanel.(WidgetPanel).xdb" />
+	</Children>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_BOTH</Align>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>true</PickChildrenOnly>
+</WidgetForm>
