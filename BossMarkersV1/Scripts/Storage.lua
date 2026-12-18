@@ -1,6 +1,5 @@
--- BossMarkers: persistent elements, drafts and legacy migration.
+-- BossMarkersV1: persistent elements, drafts and legacy migration.
 
-local Core = BMCommon
 local Common = BMCommon
 local Storage = {}
 
@@ -17,11 +16,11 @@ local pendingLegacy = {}
 Storage.MARKER_IDS = MARKER_IDS
 
 local function Log(message)
-    pcall(common.LogInfo, "BossMarkers", "storage: " .. tostring(message))
+    pcall(common.LogInfo, "BossMarkersV1", "storage: " .. tostring(message))
 end
 
 local function LogError(message)
-    pcall(common.LogError, "BossMarkers", "storage: " .. tostring(message))
+    pcall(common.LogError, "BossMarkersV1", "storage: " .. tostring(message))
 end
 
 local function IsFiniteNumber(value)
@@ -79,8 +78,8 @@ local function NormalizeData(raw)
         for key, source in pairs(raw.elements) do
             if type(source) == "table" then
                 local id = tostring(source.id or key)
-                local name = Core.Trim(source.name or "")
-                local zoneKey = Core.Trim(source.zoneKey or "")
+                local name = Common.Trim(source.name or "")
+                local zoneKey = Common.Trim(source.zoneKey or "")
                 if id ~= "" and name ~= "" and zoneKey ~= ""
                     and result.elements[id] == nil then
                     local seq = math.floor(tonumber(source.seq) or 0)
@@ -90,7 +89,7 @@ local function NormalizeData(raw)
                     elseif seq > result.nextSeq then
                         result.nextSeq = seq
                     end
-                    local zoneName = Core.Trim(source.zoneName or "")
+                    local zoneName = Common.Trim(source.zoneName or "")
                     if zoneName == "" then zoneName = zoneKey end
                     result.elements[id] = {
                         id = id,
@@ -137,7 +136,7 @@ local function FindByNameIn(elements, name)
 end
 
 local function UniqueNameIn(elements, baseName)
-    local base = Core.Trim(baseName or "")
+    local base = Common.Trim(baseName or "")
     if base == "" then base = "BossMarkers" end
     local candidate = base
     local index = 2
@@ -149,7 +148,7 @@ local function UniqueNameIn(elements, baseName)
 end
 
 local function ResolveZoneDisplay(zoneKey, zoneDisplay)
-    local display = Core.Trim(zoneDisplay or "")
+    local display = Common.Trim(zoneDisplay or "")
     if display == "" then
         display = BMZone.GetDisplayNameForKey(zoneKey)
     end
@@ -171,6 +170,21 @@ local function BuildElementMarkers(markers)
         end
     end
     return result
+end
+
+local function BuildEnabledDraft(element)
+    local draft = {}
+    if type(element) ~= "table" or type(element.markers) ~= "table" then
+        return draft
+    end
+    for _, id in ipairs(MARKER_IDS) do
+        local marker = element.markers[id]
+        if type(marker) == "table" and marker.enabled ~= false then
+            local normalized = NormalizeMarker(marker, false)
+            if normalized then draft[id] = normalized end
+        end
+    end
+    return draft
 end
 
 local function AllocateElement(zoneKey, zoneDisplay, elementName, elementMarkers)
@@ -216,15 +230,7 @@ local function BuildFromLegacy()
             local id = "e" .. tostring(result.nextId)
             local zoneName = BMZone.GetDisplayNameForKey(zoneKey)
             local name = UniqueNameIn(result.elements, zoneName)
-            local elementMarkers = {}
-            for markerId, marker in pairs(markers) do
-                elementMarkers[markerId] = {
-                    posX = marker.posX,
-                    posY = marker.posY,
-                    posZ = marker.posZ,
-                    enabled = true,
-                }
-            end
+            local elementMarkers = BuildElementMarkers(markers)
             result.elements[id] = {
                 id = id,
                 name = name,
@@ -260,14 +266,7 @@ function Storage.Load()
         if data.activeId ~= nil then
             local active = data.elements[data.activeId]
             if active and data.drafts[active.zoneKey] == nil then
-                local draft = {}
-                for _, id in ipairs(MARKER_IDS) do
-                    local marker = active.markers[id]
-                    if type(marker) == "table" and marker.enabled ~= false then
-                        local normalized = NormalizeMarker(marker, false)
-                        if normalized then draft[id] = normalized end
-                    end
-                end
+                local draft = BuildEnabledDraft(active)
                 if next(draft) ~= nil then
                     data.drafts[active.zoneKey] = draft
                 end
@@ -299,18 +298,9 @@ function Storage.ActivateLegacyForZone(zoneKey)
     return nil
 end
 
-function Storage.GetActiveId()
-    return data and data.activeId or nil
-end
-
 function Storage.GetElement(id)
     if not data or id == nil then return nil end
     return data.elements[tostring(id)]
-end
-
-function Storage.GetActiveElement()
-    if not data or data.activeId == nil then return nil end
-    return data.elements[data.activeId]
 end
 
 function Storage.ListElements()
@@ -329,7 +319,7 @@ function Storage.ListElements()
 end
 
 function Storage.FindElementByName(name)
-    local normalized = Core.Trim(name or "")
+    local normalized = Common.Trim(name or "")
     if normalized == "" or not data then return nil end
     return FindByNameIn(data.elements, normalized)
 end
@@ -339,7 +329,7 @@ function Storage.UniqueName(baseName)
 end
 
 function Storage.ValidateName(name)
-    local normalized = Core.Trim(name or "")
+    local normalized = Common.Trim(name or "")
     if normalized == "" then
         return nil, "EMPTY_NAME"
     end
@@ -351,9 +341,9 @@ end
 
 -- Working set ---------------------------------------------------------------
 
-function Storage.GetWorking(zoneKey, createDraft)
+local function GetDraft(zoneKey, createDraft)
     if not data or type(zoneKey) ~= "string" or zoneKey == "" then
-        return nil, nil, false
+        return nil
     end
     local draft = data.drafts[zoneKey]
     if type(draft) ~= "table" then
@@ -364,7 +354,7 @@ function Storage.GetWorking(zoneKey, createDraft)
             draft = nil
         end
     end
-    return nil, draft, false
+    return draft
 end
 
 function Storage.SetDraftMarkers(zoneKey, markers)
@@ -384,14 +374,7 @@ function Storage.CopyElementToDraft(elementId)
     if not data then return false end
     local element = Storage.GetElement(elementId)
     if not element then return false end
-    local draft = {}
-    for _, id in ipairs(MARKER_IDS) do
-        local marker = element.markers[id]
-        if type(marker) == "table" and marker.enabled ~= false then
-            local normalized = NormalizeMarker(marker, false)
-            if normalized then draft[id] = normalized end
-        end
-    end
+    local draft = BuildEnabledDraft(element)
     if next(draft) ~= nil then
         data.drafts[element.zoneKey] = draft
     else
@@ -404,11 +387,11 @@ end
 
 function Storage.GetCurrentEntries(zoneKey)
     local entries = {}
-    local active, markers = Storage.GetWorking(zoneKey, false)
+    local markers = GetDraft(zoneKey, false)
     if not markers then return entries end
     for _, id in ipairs(MARKER_IDS) do
         local marker = markers[id]
-        if type(marker) == "table" and not (active and marker.enabled == false) then
+        if type(marker) == "table" then
             entries[#entries + 1] = { id = id, marker = marker }
         end
     end
@@ -417,11 +400,11 @@ end
 
 function Storage.GetDisplayMarkers(zoneKey)
     local result = {}
-    local active, markers = Storage.GetWorking(zoneKey, false)
+    local markers = GetDraft(zoneKey, false)
     if not markers then return result end
     for _, id in ipairs(MARKER_IDS) do
         local marker = markers[id]
-        if type(marker) == "table" and not (active and marker.enabled == false) then
+        if type(marker) == "table" then
             result[id] = {
                 posX = marker.posX,
                 posY = marker.posY,
@@ -436,7 +419,7 @@ function Storage.SetWorkingMarker(zoneKey, markerId, marker)
     if not data or not MARKER_SET[markerId] then return nil end
     local normalized = NormalizeMarker(marker, false)
     if not normalized then return nil end
-    local _, markers = Storage.GetWorking(zoneKey, true)
+    local markers = GetDraft(zoneKey, true)
     if not markers then return nil end
     markers[markerId] = normalized
     Storage.Save()
@@ -445,7 +428,7 @@ end
 
 function Storage.RemoveWorkingMarker(zoneKey, markerId)
     if not data or not MARKER_SET[markerId] then return false end
-    local _, markers = Storage.GetWorking(zoneKey, false)
+    local markers = GetDraft(zoneKey, false)
     if not markers or type(markers[markerId]) ~= "table" then
         return false
     end
@@ -461,7 +444,7 @@ function Storage.ClearWorking(zoneKey)
     if not data or type(zoneKey) ~= "string" or zoneKey == "" then
         return false
     end
-    local _, markers = Storage.GetWorking(zoneKey, false)
+    local markers = GetDraft(zoneKey, false)
     if not markers then return false end
     data.drafts[zoneKey] = nil
     Storage.Save()
@@ -501,56 +484,6 @@ function Storage.SaveAsElement(name, zoneKey, zoneDisplay)
     data.activeId = nil
     Storage.Save()
     return element
-end
-
-local function CreateElementRecord(zoneKey, zoneDisplay, markers, name, duplicateError)
-    if not data then return nil, "NOT_LOADED" end
-    if type(zoneKey) ~= "string" or zoneKey == "" then return nil, "NO_ZONE" end
-    local normalizedName, nameError = Storage.ValidateName(name)
-    if not normalizedName then return nil, nameError end
-    if duplicateError and Storage.FindElementByName(normalizedName) ~= nil then
-        return nil, "DUPLICATE_NAME"
-    end
-    local normalizedMarkers = NormalizeMarkers(markers, false)
-    if next(normalizedMarkers) == nil then return nil, "NO_MARKERS" end
-
-    local elementMarkers = BuildElementMarkers(normalizedMarkers)
-    local element = AllocateElement(zoneKey, zoneDisplay, normalizedName, elementMarkers)
-    Storage.Save()
-    return element
-end
-
-function Storage.SaveReceivedElement(zoneKey, zoneDisplay, markers, name)
-    return CreateElementRecord(zoneKey, zoneDisplay, markers, name, true)
-end
-
-function Storage.OverwriteElement(id, zoneKey, zoneDisplay, markers)
-    local element = Storage.GetElement(id)
-    if not element then return nil, "NOT_FOUND" end
-    if type(zoneKey) ~= "string" or zoneKey == "" then return nil, "NO_ZONE" end
-    local normalizedMarkers = NormalizeMarkers(markers, false)
-    if next(normalizedMarkers) == nil then return nil, "NO_MARKERS" end
-
-    local elementMarkers = BuildElementMarkers(normalizedMarkers)
-    local display = ResolveZoneDisplay(zoneKey, zoneDisplay)
-    element.zoneKey = zoneKey
-    element.zoneName = display
-    element.markers = elementMarkers
-    Storage.Save()
-    return element
-end
-
-function Storage.SetActiveElement(id)
-    if not data then return false end
-    if id == nil then
-        if data.activeId == nil then return true end
-        data.activeId = nil
-        Storage.Save()
-        return true
-    end
-    local element = Storage.GetElement(id)
-    if not element then return false end
-    return Storage.CopyElementToDraft(element.id)
 end
 
 function Storage.DeleteElement(id)

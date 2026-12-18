@@ -1,6 +1,5 @@
 -- BossMarkersV1: floating quick-marker button and popup menu (standalone).
 
-local Core = BMCommon
 local Common = BMCommon
 local Locale = BMLocale
 local UIKit = BMUIKit
@@ -107,7 +106,7 @@ local function CreateSlot(markerId, index)
     local row = math.floor((index - 1) / GRID_COLS)
     local x = MENU_PAD_X + column * (SLOT_SIZE + SLOT_GAP)
     local y = MENU_PAD_TOP + row * (SLOT_SIZE + SLOT_GAP)
-    local safe = Core.SafeId(markerId)
+    local safe = Common.SafeId(markerId)
 
     local button = UIKit.Create("QuickMarkerButton", state.menu, "BMQuickMarker_" .. safe,
         x, y, SLOT_SIZE, SLOT_SIZE)
@@ -277,7 +276,7 @@ function QuickMenu.Init(actions)
     QuickMenu.Refresh()
 end
 
-function QuickMenu.SetLanguage(language)
+function QuickMenu.SetLanguage()
     UpdateActionTexts()
 end
 
