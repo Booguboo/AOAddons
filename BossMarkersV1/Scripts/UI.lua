@@ -20,7 +20,6 @@ local DND_CFG_NAME = "BossMarkersV1.MainWindow"
 local MARKER_IDS = BMStorage.MARKER_IDS
 
 local state = {
-    initialized = false,
     actions = {},
     window = nil,
     dragHandle = nil,
@@ -33,10 +32,6 @@ local state = {
     elementRows = {},
     elementOrder = {},
     elementsById = {},
-    createButton = nil,
-    renameButton = nil,
-    deleteButton = nil,
-    placeholder = nil,
     detailsTitle = nil,
     detailsZone = nil,
     settingsButton = nil,
@@ -92,13 +87,8 @@ local function SubmitNameModal()
         Common.SetWidgetText(m.errorText, Locale.Get("errorEmptyName"))
         return
     end
-    if state.nameMode == "create" or state.nameMode == "quickSave" then
-        local element
-        if state.nameMode == "create" then
-            element = PlayAction("onCreate", name)
-        else
-            element = PlayAction("onSaveCurrent", name)
-        end
+    if state.nameMode == "quickSave" then
+        local element = PlayAction("onSaveCurrent", name)
         if not element then
             Common.SetWidgetText(m.errorText, Locale.Get("errorSaveFailed"))
             return
@@ -151,12 +141,7 @@ local function UpdateNameModalTexts()
     local m = state.nameModal
     if not Common.IsValid(m.panel) then return end
     local L = Locale.Table()
-    local title = L.actionCreate
-    if state.nameMode == "rename" then
-        title = L.actionRename
-    elseif state.nameMode == "quickSave" then
-        title = L.actionSave
-    end
+    local title = state.nameMode == "quickSave" and L.actionSave or L.actionRename
     Common.SetWidgetText(m.title, title)
     Common.SetWidgetText(m.label, L.elementsNameTitle)
     Common.SetWidgetText(m.saveButton, state.nameMode == "rename" and L.actionRename or L.actionSave)
@@ -237,10 +222,6 @@ local function OpenSettings()
 end
 
 -- Elements list -------------------------------------------------------------
-
-local function RowWidth(scrollW)
-    return math.max(60, (scrollW or 204) - 28)
-end
 
 local function ClearElementRows()
     if Common.IsValid(state.elementsScroll) then
@@ -332,25 +313,6 @@ local function OpenElementContextMenu(elementId)
     end
 end
 
-local function OnCreateClicked()
-    OpenNameModal("create", nil, GetSuggestedName())
-end
-
-local function OnRenameClicked()
-    local id = state.selectedId
-    local element = id and BMStorage.GetElement(id) or nil
-    if not element then return end
-    OpenNameModal("rename", element.id, element.name)
-end
-
-local function OnDeleteClicked()
-    local id = state.selectedId
-    if not id then return end
-    PlayAction("onDelete", id)
-    state.selectedId = nil
-    UI.RefreshElements(false)
-end
-
 local function OnLoadClicked()
     local id = state.selectedId
     local element = id and BMStorage.GetElement(id) or nil
@@ -422,6 +384,15 @@ end
 
 -- Window construction -------------------------------------------------------
 
+local function ShowDetails(visible)
+    Common.ShowWidget(state.detailsTitle, visible)
+    Common.ShowWidget(state.detailsZone, visible)
+    Common.ShowWidget(state.markersScroll, visible)
+    Common.ShowWidget(state.loadButton, visible)
+    Common.ShowWidget(state.clearButton, visible)
+    Common.ShowWidget(state.shareButton, visible)
+end
+
 local function UpdateWindowTexts()
     local L = Locale.Table()
     if Common.IsValid(state.title) then
@@ -431,7 +402,6 @@ local function UpdateWindowTexts()
         Common.SetWidgetText(state.langButton, Locale.GetLanguage() == "ru" and "RU" or "EN")
     end
     Common.SetWidgetText(state.closeButton, "X")
-    Common.SetWidgetText(state.placeholder, "")
     Common.SetWidgetText(state.emptyHint, L.noMarkers)
     Common.SetWidgetText(state.loadButton, L.actionLoad)
     Common.SetWidgetText(state.clearButton, L.actionClear)
@@ -463,13 +433,16 @@ local function BuildWindow()
 
     state.leftPanel = UIKit.Panel(window, "BMLeftPanel", LEFT_X, LEFT_Y, LEFT_W, LEFT_H, true)
     state.rightPanel = UIKit.Panel(window, "BMRightPanel", RIGHT_X, RIGHT_Y, RIGHT_W, RIGHT_H, true)
-    if not state.leftPanel or not state.rightPanel then return false end
+    if not state.leftPanel or not state.rightPanel then
+        pcall(function() window:DestroyWidget() end)
+        state.window = nil
+        return false
+    end
 
     local scrollW = LEFT_W - 16
     local scrollH = LEFT_H - 16
     state.elementsScroll = UIKit.CreateScroll(state.leftPanel, "BMElementsScroll", 8, 8, scrollW, scrollH)
 
-    state.placeholder = UIKit.Text(state.rightPanel, "BMNoSelection", 20, 44, RIGHT_W - 40, 80, "")
     state.detailsTitle = UIKit.Text(state.rightPanel, "BMElementTitle", 16, 10, RIGHT_W - 70, 28, "", "title")
     state.detailsZone = UIKit.Text(state.rightPanel, "BMElementZone", 16, 40, RIGHT_W - 70, 24, "")
     state.settingsButton = UIKit.Create("SettingsButton", state.rightPanel, "BMSettingsButton",
@@ -504,14 +477,8 @@ local function BuildWindow()
     end
 
     UpdateWindowTexts()
-    Common.ShowWidget(state.placeholder, false)
-    Common.ShowWidget(state.detailsTitle, false)
-    Common.ShowWidget(state.detailsZone, false)
-    Common.ShowWidget(state.markersScroll, false)
+    ShowDetails(false)
     Common.ShowWidget(state.emptyHint, false)
-    Common.ShowWidget(state.loadButton, false)
-    Common.ShowWidget(state.clearButton, false)
-    Common.ShowWidget(state.shareButton, false)
     return true
 end
 
@@ -527,28 +494,16 @@ function UI.RenderDetails(id)
         state.selectedId = nil
         UpdateElementSelection()
         CloseNameModal()
-        Common.ShowWidget(state.placeholder, false)
-        Common.ShowWidget(state.detailsTitle, false)
-        Common.ShowWidget(state.detailsZone, false)
-        Common.ShowWidget(state.markersScroll, false)
         ClearMarkerRows()
+        ShowDetails(false)
         Common.ShowWidget(state.emptyHint, false)
-        Common.ShowWidget(state.loadButton, false)
-        Common.ShowWidget(state.clearButton, false)
-        Common.ShowWidget(state.shareButton, false)
         return
     end
 
     state.selectedId = element.id
     UpdateElementSelection()
     local L = Locale.Table()
-    Common.ShowWidget(state.placeholder, false)
-    Common.ShowWidget(state.detailsTitle, true)
-    Common.ShowWidget(state.detailsZone, true)
-    Common.ShowWidget(state.markersScroll, true)
-    Common.ShowWidget(state.loadButton, true)
-    Common.ShowWidget(state.clearButton, true)
-    Common.ShowWidget(state.shareButton, true)
+    ShowDetails(true)
 
     Common.SetWidgetText(state.detailsTitle, element.name)
     local zoneDisplay = element.zoneName
@@ -603,7 +558,6 @@ end
 
 function UI.Init(actions)
     state.actions = type(actions) == "table" and actions or {}
-    state.initialized = true
     UIKit.Init()
     Common.InitButtons()
 end
@@ -687,10 +641,6 @@ function UI.ResetUi()
     state.elementRows = {}
     state.elementOrder = {}
     state.elementsById = {}
-    state.createButton = nil
-    state.renameButton = nil
-    state.deleteButton = nil
-    state.placeholder = nil
     state.detailsTitle = nil
     state.detailsZone = nil
     state.settingsButton = nil

@@ -1,6 +1,5 @@
--- BossMarkers: 3D marker widgets in the world.
+-- BossMarkersV1: 3D marker widgets in the world.
 
-local Core = BMCommon
 local Common = BMCommon
 local Markers = {}
 

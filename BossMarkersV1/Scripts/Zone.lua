@@ -1,19 +1,19 @@
--- BossMarkers: current zone detection and display names.
+-- BossMarkersV1: current zone detection and display names.
 
-local Core = BMCommon
-local Try = BMCommon.Try
+local Common = BMCommon
+local Try = Common.Try
 local Zone = {}
 
 local function ToPlain(value)
     if value == nil then return nil end
     if type(value) == "string" then
-        local plain = Core.Trim(value)
+        local plain = Common.Trim(value)
         if plain ~= "" then return plain end
         return nil
     end
-    local ok, plain = pcall(Core.FromWide, value)
+    local ok, plain = pcall(Common.FromWide, value)
     if ok and type(plain) == "string" then
-        plain = Core.Trim(plain)
+        plain = Common.Trim(plain)
         if plain ~= "" then return plain end
     end
     return nil
@@ -88,7 +88,7 @@ end
 function Zone.GetCurrent()
     local key, display, diagnostics = ResolveCurrentZone()
     if not key then
-        pcall(common.LogInfo, "BossMarkers",
+        pcall(common.LogInfo, "BossMarkersV1",
             "zone: could not determine current zone: " .. table.concat(diagnostics, ", "))
     end
     return key, display or key

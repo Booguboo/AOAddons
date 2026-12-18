@@ -12,7 +12,6 @@
 		<Item href="Scripts/Settings.lua" />
 		<Item href="Scripts/Markers.lua" />
 		<Item href="Scripts/UIKit.lua" />
-		<Item href="Scripts/Dialogs.lua" />
 		<Item href="Scripts/UI.lua" />
 		<Item href="Scripts/Actions.lua" />
 		<Item href="Scripts/Commands.lua" />
