@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Name>DeleteButton</Name>
+	<Priority>10</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>28</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>28</Size>
+		</Y>
+	</Placement>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<TextTag>value</TextTag>
+	<Variants>
+		<Item>
+			<StateNormal>
+				<LayerMain href="../Textures/UiButtonNormal.(WidgetLayerTiledTexture).xdb" />
+				<FormatFileRef href="DeleteTextFormat.txt" />
+			</StateNormal>
+			<StateHighlighted>
+				<LayerMain href="../Textures/UiButtonHover.(WidgetLayerTiledTexture).xdb" />
+				<FormatFileRef href="DeleteTextFormat.txt" />
+			</StateHighlighted>
+			<StatePushed>
+				<LayerMain href="../Textures/UiButtonPressed.(WidgetLayerTiledTexture).xdb" />
+				<FormatFileRef href="DeleteTextFormat.txt" />
+			</StatePushed>
+			<StateDisabled>
+				<LayerMain href="../Textures/UiButtonNormal.(WidgetLayerTiledTexture).xdb" />
+				<FormatFileRef href="DeleteTextFormat.txt" />
+			</StateDisabled>
+			<Reaction>bmv1_button_click</Reaction>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+	</Variants>
+	<TextStyle>
+		<Align>ALIGNY_MIDDLE</Align>
+	</TextStyle>
+</WidgetButton>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Name>QuickToggleButton</Name>
+	<Priority>120</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>30</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>30</Size>
+		</Y>
+	</Placement>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<Variants>
+		<Item>
+			<LayerHighlight href="../Textures/QuickToggleHover.(WidgetLayerSimpleTexture).xdb" />
+			<StateNormal>
+				<LayerMain href="../Textures/QuickToggleNormal.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<Reaction>bmv1_button_click</Reaction>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+	</Variants>
+</WidgetButton>

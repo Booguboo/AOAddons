@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetEditLine>
+	<Name>ShareCode</Name>
+	<Priority>10</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>24</Pos>
+			<Size>672</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>42</Pos>
+			<Size>28</Size>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<Enabled>true</Enabled>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>false</PickChildrenOnly>
+	<Cursor1Layer href="../Textures/UiCursorLayer.(WidgetLayerSimpleTexture).xdb" />
+	<Cursor2Layer href="../Textures/UiCursorLayer.(WidgetLayerSimpleTexture).xdb" />
+	<selectionLayer href="../Textures/UiSelectLayer.(WidgetLayerSimpleTexture).xdb" />
+	<CursorWidth>2</CursorWidth>
+	<CursorChangeTimeMs>500</CursorChangeTimeMs>
+	<ReactionEsc>BossMarkersShareEsc</ReactionEsc>
+	<TextStyle>
+		<multiline>false</multiline>
+		<wrapText>false</wrapText>
+		<showClippedSymbol>true</showClippedSymbol>
+		<showClippedLine>true</showClippedLine>
+		<ellipsis>false</ellipsis>
+		<Align>ALIGNY_MIDDLE</Align>
+	</TextStyle>
+	<isPassword>false</isPassword>
+	<maxSymbolsCount>-1</maxSymbolsCount>
+	<canPaste>true</canPaste>
+	<globalClassName />
+	<selectionClassName />
+</WidgetEditLine>

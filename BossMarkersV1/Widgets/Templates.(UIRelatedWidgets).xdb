@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>Panel</name>
+      <widget href="Panel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>PanelInset</name>
+      <widget href="PanelInset.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>Row</name>
+      <widget href="Row.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>Overlay</name>
+      <widget href="Overlay.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>DragHandle</name>
+      <widget href="DragHandle.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>Text</name>
+      <widget href="Text.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>TextCenter</name>
+      <widget href="TextCenter.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>Title</name>
+      <widget href="Title.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>Button</name>
+      <widget href="Button.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>DeleteButton</name>
+      <widget href="DeleteButton.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>Checkbox</name>
+      <widget href="Checkbox.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>EditLine</name>
+      <widget href="EditLine.(WidgetEditLine).xdb" />
+    </Item>
+    <Item>
+      <name>Scroll</name>
+      <widget href="Scroll.(WidgetScrollableContainer).xdb" />
+    </Item>
+    <Item>
+      <name>QuickMarkerButton</name>
+      <widget href="QuickMarkerButton.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>QuickSlotEdge</name>
+      <widget href="QuickSlotEdge.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>QuickToggleButton</name>
+      <widget href="QuickToggleButton.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>SettingsButton</name>
+      <widget href="SettingsButton.(WidgetButton).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

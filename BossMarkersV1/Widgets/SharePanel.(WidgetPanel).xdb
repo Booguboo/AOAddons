@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetPanel>
+	<Name>SharePanel</Name>
+	<Priority>12000</Priority>
+	<Children>
+		<Item href="ShareTitle.(WidgetTextView).xdb" />
+		<Item href="ShareCodeBg.(WidgetPanel).xdb" />
+		<Item href="ShareCode.(WidgetEditLine).xdb" />
+	</Children>
+	<BackLayer href="../Textures/UiPanelBg.(WidgetLayerTiledTexture).xdb" />
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_CENTER</Align>
+			<Size>720</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>120</Pos>
+			<Size>100</Size>
+		</Y>
+	</Placement>
+	<Visible>false</Visible>
+	<TransparentInput>false</TransparentInput>
+</WidgetPanel>

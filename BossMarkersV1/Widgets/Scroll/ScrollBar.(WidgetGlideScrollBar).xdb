@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetGlideScrollBar>
+  <Name>ScrollBar</Name>
+  <BackLayer href="../../Assets/UI/ScrollBar/Textures/ScrollBarBack.(WidgetLayerTiledTexture).xdb" />
+  <Placement>
+    <X>
+      <Align>WIDGET_ALIGN_HIGH</Align>
+      <Size>12</Size>
+    </X>
+    <Y>
+      <Align>WIDGET_ALIGN_BOTH</Align>
+    </Y>
+  </Placement>
+  <slider href="Slider.(WidgetGlideSlider).xdb" />
+  <decButton href="DecButton.(WidgetButton).xdb" />
+  <incButton href="IncButton.(WidgetButton).xdb" />
+  <TransparentInput>false</TransparentInput>
+  <PickChildrenOnly>false</PickChildrenOnly>
+  <Priority>8</Priority>
+</WidgetGlideScrollBar>

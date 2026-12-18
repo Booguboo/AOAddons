@@ -153,6 +153,15 @@ local function ApplyPreviewLayout(widget)
     end
 end
 
+function Markers.GetColor(id)
+    local style = STYLES[tostring(id)]
+    local color = style and style.badge or nil
+    if not color then
+        return { r = 1.0, g = 1.0, b = 1.0, a = 1.0 }
+    end
+    return { r = color.r, g = color.g, b = color.b, a = 1.0 }
+end
+
 function Markers.CreatePreview(id, parent, x, y, w, h)
     local form = ResolveMainForm()
     local desc = ResolvePreviewTemplate()
@@ -294,15 +303,23 @@ local function ScheduleRetry()
     end)
 end
 
+local function NotifyQuickMenuChanged()
+    if BMQuickMenu and type(BMQuickMenu.Refresh) == "function" then
+        pcall(BMQuickMenu.Refresh)
+    end
+end
+
 Refresh = function()
     if not avatar.IsExist() then
         ClearActiveWidgets()
+        NotifyQuickMenuChanged()
         return
     end
     local zoneKey = BMZone.GetKey()
     if not zoneKey then
         ClearActiveWidgets()
         ScheduleRetry()
+        NotifyQuickMenuChanged()
         return
     end
     local control3D = ResolveControl3D()
@@ -311,6 +328,7 @@ Refresh = function()
     if not control3D or not desc or not form then
         ClearActiveWidgets()
         ScheduleRetry()
+        NotifyQuickMenuChanged()
         return
     end
     retryCount = 0
@@ -318,6 +336,7 @@ Refresh = function()
     if not Sync(markers) then
         ScheduleRetry()
     end
+    NotifyQuickMenuChanged()
 end
 
 function Markers.ScheduleRefresh(delayMs)

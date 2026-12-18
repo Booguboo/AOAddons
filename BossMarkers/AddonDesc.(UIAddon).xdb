@@ -4,6 +4,7 @@
 	<AutoStart>true</AutoStart>
 	<ScriptFileRefs>
 		<Item href="/Mods/Addons/BooAddonsCore/Lib/Core.lua" />
+		<Item href="/Mods/Addons/BooAddonsCore/Lib/LibDnD.lua" />
 		<Item href="Scripts/Common.lua" />
 		<Item href="Scripts/Locale.lua" />
 		<Item href="Scripts/Zone.lua" />
@@ -15,6 +16,7 @@
 		<Item href="Scripts/UI.lua" />
 		<Item href="Scripts/Actions.lua" />
 		<Item href="Scripts/Commands.lua" />
+		<Item href="Scripts/QuickMenu.lua" />
 		<Item href="Scripts/Main.lua" />
 	</ScriptFileRefs>
 	<Form href="Widgets/MainForm.(WidgetForm).xdb" />
