@@ -1,6 +1,6 @@
--- BossMarkers: BMS2 share code encoding/decoding.
+-- BossMarkersV1: BMS2 share code encoding/decoding.
 
-local Core = BMCommon
+local Common = BMCommon
 local Share = {}
 
 local MARKER_IDS = BMStorage.MARKER_IDS
@@ -159,7 +159,7 @@ function Share.BuildCode(zoneKey, mode, entries, elementName)
     if mode ~= "A" and mode ~= "M" then mode = "M" end
     if type(entries) ~= "table" or #entries == 0 then return nil end
     if type(elementName) ~= "string" then return nil end
-    elementName = Core.Trim(elementName)
+    elementName = Common.Trim(elementName)
     if elementName == "" then return nil end
 
     local data = PackMarkers(entries)

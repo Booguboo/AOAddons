@@ -1,11 +1,10 @@
--- BossMarkers: element actions, sharing panel and incoming share handling.
+-- BossMarkersV1: element actions, sharing panel and incoming share handling.
 
-local Core = BMCommon
 local Common = BMCommon
 local Locale = BMLocale
 local Actions = {}
 
-local ADDON_NAME = "BossMarkers"
+local ADDON_NAME = "BossMarkersV1"
 local MARKER_IDS = BMStorage.MARKER_IDS
 
 local shareState = {
@@ -44,25 +43,17 @@ end
 local function ResolveMainForm()
     local form = rawget(_G, "mainForm")
     if form then return form end
-    local ok, result = pcall(common.GetAddonMainForm, ADDON_NAME)
-    if ok then return result end
-    return nil
+    return common.GetAddonMainForm(ADDON_NAME)
 end
 
 local function ResolveSharePanel()
     local form = ResolveMainForm()
     if not form then return nil, nil end
     if not shareState.sharePanel then
-        pcall(function()
-            shareState.sharePanel = form:GetChildUnchecked("SharePanel", false)
-        end)
+        shareState.sharePanel = form:GetChildUnchecked("SharePanel", false)
         if shareState.sharePanel then
-            pcall(function()
-                shareState.shareCode = shareState.sharePanel:GetChildUnchecked("ShareCode", true)
-            end)
-            pcall(function()
-                shareState.shareTitle = shareState.sharePanel:GetChildUnchecked("ShareTitle", true)
-            end)
+            shareState.shareCode = shareState.sharePanel:GetChildUnchecked("ShareCode", true)
+            shareState.shareTitle = shareState.sharePanel:GetChildUnchecked("ShareTitle", true)
         end
     end
     return shareState.sharePanel, shareState.shareCode
@@ -75,27 +66,23 @@ local function UpdateShareTitle()
         title = shareState.shareTitle
     end
     if not Common.IsValid(title) then return end
-    pcall(function()
-        title:SetVal("value", Core.Wide(Locale.Get("shareTitle")))
-    end)
+    title:SetVal("value", Common.Wide(Locale.Get("shareTitle")))
 end
 
 local function ShowShareCode(code)
     local panel, edit = ResolveSharePanel()
     if not panel or not edit then return false end
     UpdateShareTitle()
-    local ok = pcall(function()
-        edit:SetText(Core.Wide(code))
-        panel:Show(true)
-        edit:SetFocus(true)
-    end)
-    return ok
+    edit:SetText(Common.Wide(code))
+    panel:Show(true)
+    edit:SetFocus(true)
+    return true
 end
 
 function Actions.HideSharePanel()
     local panel = ResolveSharePanel()
     if Common.IsValid(panel) then
-        pcall(function() panel:Show(false) end)
+        panel:Show(false)
     end
 end
 
@@ -173,22 +160,6 @@ function Actions.ToggleMarkerAtAvatar(id)
     return true
 end
 
-function Actions.SaveCurrentFromQuickMenu()
-    if not avatar.IsExist() then
-        Common.Notify(Locale.Get("inGameOnlySave"), "error")
-        return nil
-    end
-    local zoneKey, zoneDisplay = BMZone.GetCurrent()
-    if not zoneKey then
-        Common.Notify(Locale.ErrorText("NO_ZONE"), "error")
-        return nil
-    end
-    local display = tostring(zoneDisplay or zoneKey)
-    local base = string.format(Locale.Get("markersZoneName"), display)
-    local name = BMStorage.UniqueName(base)
-    return Actions.SaveCurrent(name, "Quick")
-end
-
 function Actions.ShareCurrentFromQuickMenu()
     local zoneKey, zoneDisplay = BMZone.GetCurrent()
     if not zoneKey then
@@ -226,7 +197,7 @@ function Actions.ShareElement(element)
     Common.LogInfo("Share code (" .. tostring(element.name) .. "): " .. code)
 end
 
-function Actions.SaveCurrent(name, source)
+function Actions.SaveCurrent(name)
     if not avatar.IsExist() then
         Common.Notify(Locale.Get("inGameOnlySave"), "error")
         return nil
@@ -247,15 +218,11 @@ function Actions.SaveCurrent(name, source)
         Locale.Get("elementSaved"),
         element.name, CountMarkers(element.markers)
     ), "notice")
-    if source == "UI" then
-        Common.LogInfo("element saved from UI: " .. element.id .. " " .. element.name)
-    else
-        Common.LogInfo("element saved: " .. element.id .. " " .. element.name)
-    end
+    Common.LogInfo("element saved: " .. element.id .. " " .. element.name)
     return element
 end
 
-function Actions.LoadElement(id, silent)
+function Actions.LoadElement(id)
     local element = BMStorage.GetElement(id)
     if not element then return end
 
@@ -266,12 +233,10 @@ function Actions.LoadElement(id, silent)
     BMUI.RefreshElements(element.id)
 
     local loadedCount = #BuildEnabledEntries(element)
-    if not silent then
-        Common.Notify(string.format(
-            Locale.Get("elementLoaded"),
-            element.name, loadedCount
-        ), "notice")
-    end
+    Common.Notify(string.format(
+        Locale.Get("elementLoaded"),
+        element.name, loadedCount
+    ), "notice")
     Common.LogInfo("element loaded into draft: " .. element.id .. " " .. element.name
         .. " markers=" .. tostring(loadedCount))
 end
@@ -292,10 +257,6 @@ function Actions.ClearCurrentMarkers()
     else
         Common.Notify(Locale.Get("draftEmpty"), "warning")
     end
-end
-
-function Actions.GoToDraft()
-    BMMarkers.Refresh()
 end
 
 function Actions.RenameElement(id, newName)
@@ -331,79 +292,6 @@ end
 
 -- Incoming shared markers ----------------------------------------------------
 
-local function FinishReceivedSave(element)
-    Common.Notify(string.format(Locale.Get("receivedSavedLoaded"), element.name), "notice")
-    Actions.LoadElement(element.id, true)
-    Common.LogInfo("received markers saved as " .. element.id .. " " .. element.name)
-end
-
-function Actions.OnSharedAccept(offer)
-    local trimmedName = Core.Trim(offer.name or "")
-    if trimmedName == "" then
-        Common.Notify(Locale.ErrorText("EMPTY_NAME"), "error")
-        BMDialogs.ResolveCurrent()
-        return
-    end
-    local existing = BMStorage.FindElementByName(trimmedName)
-    if existing then
-        BMDialogs.PromptConflict(offer, existing)
-        return
-    end
-    local element, errorCode = BMStorage.SaveReceivedElement(
-        offer.zoneKey, offer.zoneDisplay, offer.markers, trimmedName
-    )
-    if not element then
-        Common.Notify(Locale.ErrorText(errorCode), "error")
-        BMDialogs.ResolveCurrent()
-        return
-    end
-    FinishReceivedSave(element)
-    BMDialogs.ResolveCurrent()
-end
-
-function Actions.OnSharedLoadExisting(offer, existing)
-    if not existing then return end
-    Actions.LoadElement(existing.id)
-    Common.LogInfo("shared conflict: loaded existing " .. tostring(existing.id)
-        .. " " .. tostring(existing.name))
-end
-
-function Actions.OnSharedOverwrite(offer, existing)
-    if not existing then return end
-    local element, errorCode = BMStorage.OverwriteElement(
-        existing.id, offer.zoneKey, offer.zoneDisplay, offer.markers
-    )
-    if not element then
-        Common.Notify(Locale.ErrorText(errorCode), "error")
-        return
-    end
-    Common.Notify(string.format(Locale.Get("receivedOverwrittenLoaded"), element.name), "notice")
-    Actions.LoadElement(element.id, true)
-    Common.LogInfo("shared conflict: overwritten " .. element.id .. " " .. element.name)
-end
-
-function Actions.OnSharedSaveAs(offer, name)
-    local element, errorCode = BMStorage.SaveReceivedElement(
-        offer.zoneKey, offer.zoneDisplay, offer.markers, name
-    )
-    if not element then
-        return false, Locale.ErrorText(errorCode)
-    end
-    FinishReceivedSave(element)
-    return true
-end
-
-function Actions.OnSharedSaveAsDefault(offer)
-    local base = Core.Trim(offer.name or "")
-    if base == "" then
-        local display = Core.Trim(offer.zoneDisplay or "")
-        if display == "" then display = tostring(offer.zoneKey or "BossMarkers") end
-        local label = Locale.Get("sharedSuffix")
-        base = display .. " — " .. label
-    end
-    return BMStorage.UniqueName(base)
-end
-
 function Actions.OnChatMessage(params)
     if type(params) ~= "table" then return end
     if params.isEcho == true then return end
@@ -417,9 +305,7 @@ function Actions.OnChatMessage(params)
     elseif not BMSettings.GetReceiveParty() then
         return
     end
-    local text = Common.Try(function()
-        return Core.FromWide(params.msg)
-    end)
+    local text = Common.FromWide(params.msg)
     if type(text) ~= "string" then return end
     local zoneKey, mode, data, elementName = BMShare.ExtractCode(text)
     if not zoneKey then return end

@@ -1,6 +1,5 @@
 -- BossMarkersV1: floating quick-marker button and popup menu (standalone).
 
-local Core = BMCommon
 local Common = BMCommon
 local Locale = BMLocale
 local UIKit = BMUIKit
@@ -47,7 +46,7 @@ local state = {
 
 local function GetButtonPosition()
     if not Common.IsValid(state.button) then return nil, nil end
-    local place = Common.Try(function() return state.button:GetPlacementPlain() end)
+    local place = state.button:GetPlacementPlain()
     if type(place) ~= "table" then return nil, nil end
     local x, y = tonumber(place.posX), tonumber(place.posY)
     if not x or not y then return nil, nil end
@@ -57,12 +56,12 @@ end
 local function DropWidgets()
     if Common.IsValid(state.button) then
         if DnD and type(DnD.Remove) == "function" then
-            pcall(DnD.Remove, state.button)
+            DnD.Remove(state.button)
         end
-        pcall(function() state.button:DestroyWidget() end)
+        state.button:DestroyWidget()
     end
     if Common.IsValid(state.menu) then
-        pcall(function() state.menu:DestroyWidget() end)
+        state.menu:DestroyWidget()
     end
     state.button = nil
     state.menu = nil
@@ -107,13 +106,13 @@ local function CreateSlot(markerId, index)
     local row = math.floor((index - 1) / GRID_COLS)
     local x = MENU_PAD_X + column * (SLOT_SIZE + SLOT_GAP)
     local y = MENU_PAD_TOP + row * (SLOT_SIZE + SLOT_GAP)
-    local safe = Core.SafeId(markerId)
+    local safe = Common.SafeId(markerId)
 
     local button = UIKit.Create("QuickMarkerButton", state.menu, "BMQuickMarker_" .. safe,
         x, y, SLOT_SIZE, SLOT_SIZE)
     if not button then return nil end
 
-    local buttonId = Common.Try(function() return button:GetId() end)
+    local buttonId = button:GetId()
     if buttonId then state.markerButtons[buttonId] = markerId end
 
     if BMMarkers and type(BMMarkers.CreatePreview) == "function" then
@@ -159,8 +158,8 @@ local function EnsureUi()
         Common.LogError("quick menu: failed to create toggle button")
         return false
     end
-    pcall(function() button:SetPriority(700) end)
-    pcall(function() button:Show(true) end)
+    button:SetPriority(700)
+    button:Show(true)
     state.button = button
 
     Common.InitButtons()
@@ -175,8 +174,7 @@ local function EnsureUi()
     end)
 
     if DnD and type(DnD.Init) == "function" then
-        local ok, err = pcall(DnD.Init, button, button, DND_CFG_NAME, true)
-        if not ok then Common.LogError("quick menu: DnD.Init failed: " .. tostring(err)) end
+        DnD.Init(button, button, DND_CFG_NAME, true)
     end
 
     local menu = UIKit.Create("Panel", nil, "BMQuickMenu", 0, 0, MENU_W, MENU_H)
@@ -185,7 +183,7 @@ local function EnsureUi()
         DropWidgets()
         return false
     end
-    pcall(function() menu:SetPriority(701) end)
+    menu:SetPriority(701)
     Common.ShowWidget(menu, false)
     state.menu = menu
 
@@ -199,17 +197,17 @@ local function EnsureUi()
     state.saveButton = UIKit.Button(menu, "BMQuickSaveButton",
         MENU_PAD_X, actionY, actionW, ACTION_BUTTON_H, "", function()
             local action = state.actions.onSave
-            if type(action) == "function" then pcall(action) end
+            if type(action) == "function" then action() end
         end)
     state.shareButton = UIKit.Button(menu, "BMQuickShareButton",
         MENU_PAD_X + actionW + ACTION_GAP, actionY, actionW, ACTION_BUTTON_H, "", function()
             local action = state.actions.onShare
-            if type(action) == "function" then pcall(action) end
+            if type(action) == "function" then action() end
         end)
     state.menuButton = UIKit.Button(menu, "BMQuickOpenMainButton",
         MENU_PAD_X + actionW * 2 + ACTION_GAP * 2, actionY, MENU_BUTTON_W, ACTION_BUTTON_H, "", function()
             local action = state.actions.onMenu
-            if type(action) == "function" then pcall(action) end
+            if type(action) == "function" then action() end
         end)
     UpdateActionTexts()
 
@@ -234,7 +232,7 @@ end
 
 local function FindButtonMarkerId(widget)
     if not Common.IsValid(widget) then return nil end
-    local id = Common.Try(function() return widget:GetId() end)
+    local id = widget:GetId()
     return id and state.markerButtons[id] or nil
 end
 
@@ -243,7 +241,7 @@ local function OnMarkerClick(params)
     local markerId = FindButtonMarkerId(params.widget)
     if not markerId then return end
     local action = state.actions.onMarker
-    if type(action) == "function" then pcall(action, markerId) end
+    if type(action) == "function" then action(markerId) end
     RefreshHighlights()
 end
 
@@ -270,14 +268,14 @@ function QuickMenu.Init(actions)
     state.actions = type(actions) == "table" and actions or {}
     if not state.initialized then
         state.initialized = true
-        pcall(common.RegisterReactionHandler, OnMarkerClick, "bmv1_quick_marker")
-        pcall(common.RegisterEventHandler, OnLayoutChanged, "EVENT_POS_CONVERTER_CHANGED")
+        common.RegisterReactionHandler(OnMarkerClick, "bmv1_quick_marker")
+        common.RegisterEventHandler(OnLayoutChanged, "EVENT_POS_CONVERTER_CHANGED")
         if DnD then DnD.OnLayoutChanged = OnLayoutChanged end
     end
     QuickMenu.Refresh()
 end
 
-function QuickMenu.SetLanguage(language)
+function QuickMenu.SetLanguage()
     UpdateActionTexts()
 end
 

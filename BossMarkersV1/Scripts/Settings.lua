@@ -11,7 +11,7 @@ local state = {
 }
 
 local function Log(message)
-    pcall(common.LogInfo, "BossMarkersV1", "settings: " .. tostring(message))
+    common.LogInfo("BossMarkersV1", "settings: " .. tostring(message))
 end
 
 local function ResolveFlag(cfg, key, legacyValue)
@@ -25,8 +25,8 @@ function Settings.Load()
     local receivePrivate = true
     local receiveParty = true
     local language = "ru"
-    local ok, cfg = pcall(userMods.GetGlobalConfigSection, SECTION)
-    if ok and type(cfg) == "table" then
+    local cfg = userMods.GetGlobalConfigSection(SECTION)
+    if type(cfg) == "table" then
         local legacyValue = cfg.receiveCodes ~= false
         receivePrivate = ResolveFlag(cfg, "receivePrivate", legacyValue)
         receiveParty = ResolveFlag(cfg, "receiveParty", legacyValue)
@@ -42,16 +42,13 @@ function Settings.Load()
 end
 
 function Settings.Save()
-    local ok, err = pcall(userMods.SetGlobalConfigSection, SECTION, {
+    userMods.SetGlobalConfigSection(SECTION, {
         receivePrivate = state.receivePrivate ~= false,
         receiveParty = state.receiveParty ~= false,
         language = state.language,
         languageV1 = state.language,
     })
-    if not ok then
-        Log("save failed: " .. tostring(err))
-    end
-    return ok
+    return true
 end
 
 function Settings.GetReceivePrivate()

@@ -1,6 +1,5 @@
--- BossMarkers: 3D marker widgets in the world.
+-- BossMarkersV1: 3D marker widgets in the world.
 
-local Core = BMCommon
 local Common = BMCommon
 local Markers = {}
 
@@ -45,19 +44,15 @@ local function ResolveMainForm()
     if not addonForm then
         addonForm = rawget(_G, "mainForm")
         if not addonForm then
-            local ok, result = pcall(common.GetAddonMainForm, "BossMarkersV1")
-            if ok then addonForm = result end
+            addonForm = common.GetAddonMainForm("BossMarkersV1")
         end
     end
     return addonForm
 end
 
 local function GetChild(widget, name)
-    local child = nil
-    pcall(function()
-        child = widget:GetChildUnchecked(name, false)
-    end)
-    return child
+    if not widget then return nil end
+    return widget:GetChildUnchecked(name, false)
 end
 
 local function ResolveTemplate()
@@ -66,9 +61,7 @@ local function ResolveTemplate()
     if not form then return nil end
     local widget = GetChild(form, "MarkerTemplate")
     if widget then
-        pcall(function()
-            templateDesc = widget:GetWidgetDesc()
-        end)
+        templateDesc = widget:GetWidgetDesc()
     end
     return templateDesc
 end
@@ -79,9 +72,7 @@ local function ResolvePreviewTemplate()
     if not form then return nil end
     local widget = GetChild(form, "MarkerPreview")
     if widget then
-        pcall(function()
-            previewDesc = widget:GetWidgetDesc()
-        end)
+        previewDesc = widget:GetWidgetDesc()
     end
     return previewDesc
 end
@@ -102,13 +93,9 @@ local function DestroyActiveWidget(id)
     activeWidgets[id] = nil
     local control3D = ResolveControl3D()
     if control3D then
-        pcall(function()
-            control3D:RemoveWidget3D(widget)
-        end)
+        control3D:RemoveWidget3D(widget)
     end
-    pcall(function()
-        widget:DestroyWidget()
-    end)
+    widget:DestroyWidget()
 end
 
 local function ClearActiveWidgets()
@@ -124,18 +111,18 @@ end
 local function ApplyStyle(widget, id)
     local style = STYLES[id]
     if not style then return end
-    pcall(function() widget:SetBackgroundColor(style.beam) end)
+    widget:SetBackgroundColor(style.beam)
 
     local badge = GetChild(widget, "Badge")
     if badge then
-        pcall(function() badge:SetBackgroundColor(style.badge) end)
-        pcall(function() badge:Show(style.digit == nil) end)
+        badge:SetBackgroundColor(style.badge)
+        badge:Show(style.digit == nil)
     end
 
     for i = 1, NUMERIC_MARKERS do
         local digit = GetChild(widget, "Digit" .. tostring(i))
         if digit then
-            pcall(function() digit:Show(style.digit == i) end)
+            digit:Show(style.digit == i)
         end
     end
 end
@@ -167,25 +154,18 @@ function Markers.CreatePreview(id, parent, x, y, w, h)
     local desc = ResolvePreviewTemplate()
     if not form or not desc or not parent then return nil end
 
-    local widget = nil
-    local okCreate, createError = pcall(function()
-        widget = form:CreateChildByDesc(desc)
-    end)
-    if not okCreate or not widget then
-        Common.LogError("preview CreateChildByDesc failed: " .. tostring(createError))
+    local widget = form:CreateChildByDesc(desc)
+    if not widget then
+        Common.LogError("preview CreateChildByDesc failed")
         return nil
     end
 
     ApplyStyle(widget, id)
     ApplyPreviewLayout(widget)
-    pcall(function()
-        widget:SetName("BMMarkerPreview_" .. tostring(id):gsub("[^%w_]", "_"))
-    end)
-    pcall(function()
-        parent:AddChild(widget)
-    end)
+    widget:SetName("BMMarkerPreview_" .. tostring(id):gsub("[^%w_]", "_"))
+    parent:AddChild(widget)
     Common.SetRect(widget, x or 0, y or 0, w or 26, h or 32)
-    pcall(function() widget:Show(true) end)
+    widget:Show(true)
     return widget
 end
 
@@ -201,38 +181,28 @@ local function CreateMarkerWidget(id, marker)
         return nil
     end
 
-    local widget = nil
-    local okCreate, createError = pcall(function()
-        widget = form:CreateChildByDesc(desc)
-    end)
-    if not okCreate or not widget then
-        Common.LogError("CreateChildByDesc failed: " .. tostring(createError))
+    local widget = form:CreateChildByDesc(desc)
+    if not widget then
+        Common.LogError("CreateChildByDesc failed")
         return nil
     end
 
     ApplyStyle(widget, id)
 
     local pos = { posX = marker.posX, posY = marker.posY, posZ = marker.posZ }
-    local okAdd, addError = pcall(function()
-        control3D:AddWidget3D(
-            widget,
-            MARKER_SIZE,
-            pos,
-            false,
-            false,
-            CUT_DISTANCE,
-            WIDGET_3D_BIND_POINT_HIGH,
-            MIN_SIZE_LIMIT,
-            MAX_SIZE_LIMIT
-        )
-        control3D:SetWidget3DVisibleUnattached(widget, true)
-        widget:Show(true)
-    end)
-    if not okAdd then
-        Common.LogError("AddWidget3D failed: " .. tostring(addError))
-        pcall(function() widget:DestroyWidget() end)
-        return nil
-    end
+    control3D:AddWidget3D(
+        widget,
+        MARKER_SIZE,
+        pos,
+        false,
+        false,
+        CUT_DISTANCE,
+        WIDGET_3D_BIND_POINT_HIGH,
+        MIN_SIZE_LIMIT,
+        MAX_SIZE_LIMIT
+    )
+    control3D:SetWidget3DVisibleUnattached(widget, true)
+    widget:Show(true)
 
     activeWidgets[id] = widget
     return widget
@@ -258,15 +228,14 @@ local function Sync(markers)
             if widget then
                 local control3D = ResolveControl3D()
                 if control3D then
-                    updated = pcall(function()
-                        control3D:SetWidget3DPos(widget, {
-                            posX = marker.posX,
-                            posY = marker.posY,
-                            posZ = marker.posZ,
-                        })
-                        control3D:SetWidget3DVisibleUnattached(widget, true)
-                        widget:Show(true)
-                    end)
+                    control3D:SetWidget3DPos(widget, {
+                        posX = marker.posX,
+                        posY = marker.posY,
+                        posZ = marker.posZ,
+                    })
+                    control3D:SetWidget3DVisibleUnattached(widget, true)
+                    widget:Show(true)
+                    updated = true
                 end
             end
             if not updated then
@@ -282,14 +251,14 @@ end
 
 local function CancelRefreshCall()
     if refreshCall then
-        pcall(common.CancelDelayedCall, refreshCall)
+        common.CancelDelayedCall(refreshCall)
         refreshCall = nil
     end
 end
 
 local function CancelRetryCall()
     if retryCall then
-        pcall(common.CancelDelayedCall, retryCall)
+        common.CancelDelayedCall(retryCall)
         retryCall = nil
     end
 end
@@ -305,7 +274,7 @@ end
 
 local function NotifyQuickMenuChanged()
     if BMQuickMenu and type(BMQuickMenu.Refresh) == "function" then
-        pcall(BMQuickMenu.Refresh)
+        BMQuickMenu.Refresh()
     end
 end
 

@@ -1,13 +1,11 @@
--- BossMarkers: /bm slash commands.
+-- BossMarkersV1: /bm slash commands.
 
-local Core = BMCommon
 local Common = BMCommon
 local Locale = BMLocale
 local Commands = {}
 
 local MARKER_IDS = BMStorage.MARKER_IDS
 local COLOR_SET = Common.COLOR_SET
-local Try = Common.Try
 
 local function ParseMarkerId(value)
     if type(value) ~= "string" then return nil end
@@ -161,10 +159,6 @@ local function DoList()
         Common.Notify(Locale.Get("errorNoMarkers"), "message")
         return
     end
-    local active = BMStorage.GetActiveElement()
-    if active and active.zoneKey == zoneKey then
-        Common.Notify(string.format(Locale.Get("activeElement"), active.name), "message")
-    end
     for _, entry in ipairs(entries) do
         local marker = entry.marker
         Common.Notify(string.format(
@@ -204,14 +198,7 @@ local function DoShareCommand(tokens)
     end
 
     local mode = isAll and "A" or "M"
-    local active = BMStorage.GetActiveElement()
-    local elementName = nil
-    if active and active.zoneKey == zoneKey then
-        elementName = active.name
-    else
-        local zoneLabel = tostring(zoneDisplay or zoneKey)
-        elementName = string.format(Locale.Get("markersZoneName"), zoneLabel)
-    end
+    local elementName = string.format(Locale.Get("markersZoneName"), tostring(zoneDisplay or zoneKey))
     local code = BMShare.BuildCode(zoneKey, mode, entries, elementName)
     if not code then
         Common.Notify(Locale.Get("shareBuildFailed"), "error")
@@ -227,9 +214,7 @@ end
 
 local function OnSlashCommand(params)
     if type(params) ~= "table" then return end
-    local raw = Try(function()
-        return Core.FromWide(params.text)
-    end)
+    local raw = Common.FromWide(params.text)
     if type(raw) ~= "string" then return end
 
     local body = string.match(raw, "^[/\\][Bb][Mm]%s*(.*)$")

@@ -13,9 +13,8 @@ local function SetLanguage(language)
     if language ~= "ru" and language ~= "en" then return end
     Locale.SetLanguage(language)
     BMUI.SetLanguage(language)
-    BMDialogs.SetLanguage(language)
     BMActions.SetLanguage()
-    BMQuickMenu.SetLanguage(language)
+    BMQuickMenu.SetLanguage()
 end
 
 local function ToggleLanguage()
@@ -54,7 +53,6 @@ local function OnUiReloaded()
     BMMarkers.ResetUi()
     BMUI.ResetUi()
     BMQuickMenu.ResetUi()
-    BMDialogs.ResetUi()
     BMMarkers.ScheduleRefresh(300)
 end
 
@@ -72,29 +70,16 @@ local function Init()
     Locale.SetLanguage(language)
     BMUIKit.Init()
     BMMarkers.Init()
-    BMDialogs.Init()
-    BMDialogs.SetLanguage(language)
-    BMDialogs.SetHandlers({
-        onAccept = BMActions.OnSharedAccept,
-        onLoadExisting = BMActions.OnSharedLoadExisting,
-        onOverwrite = BMActions.OnSharedOverwrite,
-        onSaveAs = BMActions.OnSharedSaveAs,
-        getSaveAsDefault = BMActions.OnSharedSaveAsDefault,
-    })
     BMUI.Init({
-        onCreate = function(name)
-            return BMActions.SaveCurrent(name, "UI")
-        end,
         onRename = BMActions.RenameElement,
         onLoad = BMActions.LoadElement,
         onClear = BMActions.ClearCurrentMarkers,
-        onDraft = BMActions.GoToDraft,
         onToggleMarker = BMActions.ToggleElementMarker,
         onDeleteMarker = BMActions.DeleteElementMarker,
         onDelete = BMActions.DeleteElement,
         onShare = BMActions.ShareElement,
         onSaveCurrent = function(name)
-            return BMActions.SaveCurrent(name, "Quick")
+            return BMActions.SaveCurrent(name)
         end,
         onToggleLanguage = ToggleLanguage,
     })
@@ -110,17 +95,17 @@ local function Init()
             BMUI.Open()
         end,
     })
-    BMQuickMenu.SetLanguage(language)
+    BMQuickMenu.SetLanguage()
 
-    pcall(common.RegisterEventHandler, BMCommands.Handle, "EVENT_UNKNOWN_SLASH_COMMAND")
-    pcall(common.RegisterEventHandler, BMActions.OnChatMessage, "EVENT_CHAT_MESSAGE")
-    pcall(common.RegisterEventHandler, OnAvatarCreated, "EVENT_AVATAR_CREATED")
-    pcall(common.RegisterEventHandler, OnZoneChanged, "EVENT_AVATAR_CLIENT_ZONE_CHANGED")
-    pcall(common.RegisterEventHandler, OnZoneChanged, "EVENT_AVATAR_ZONE_CHANGED")
-    pcall(common.RegisterEventHandler, OnZoneChanged, "EVENT_AVATAR_MAP_INFO_AVAILABLE")
-    pcall(common.RegisterEventHandler, OnZoneChanged, "EVENT_AVATAR_MAP_CHANGED")
-    pcall(common.RegisterEventHandler, OnUiReloaded, "EVENT_UI_RELOADED")
-    pcall(common.RegisterReactionHandler, OnShareEsc, "BossMarkersShareEsc")
+    common.RegisterEventHandler(BMCommands.Handle, "EVENT_UNKNOWN_SLASH_COMMAND")
+    common.RegisterEventHandler(BMActions.OnChatMessage, "EVENT_CHAT_MESSAGE")
+    common.RegisterEventHandler(OnAvatarCreated, "EVENT_AVATAR_CREATED")
+    common.RegisterEventHandler(OnZoneChanged, "EVENT_AVATAR_CLIENT_ZONE_CHANGED")
+    common.RegisterEventHandler(OnZoneChanged, "EVENT_AVATAR_ZONE_CHANGED")
+    common.RegisterEventHandler(OnZoneChanged, "EVENT_AVATAR_MAP_INFO_AVAILABLE")
+    common.RegisterEventHandler(OnZoneChanged, "EVENT_AVATAR_MAP_CHANGED")
+    common.RegisterEventHandler(OnUiReloaded, "EVENT_UI_RELOADED")
+    common.RegisterReactionHandler(OnShareEsc, "BossMarkersShareEsc")
 
     TryLegacyActivation()
     if avatar.IsExist() then
