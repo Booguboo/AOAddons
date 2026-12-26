@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel>
+	<Name>Hud</Name>
+	<Priority>100</Priority>
+	<Children>
+		<Item href="HudTitle.(WidgetTextView).xdb" />
+		<Item href="HudBalance.(WidgetTextView).xdb" />
+		<Item href="HudCurrencyIcon.(WidgetPanel).xdb" />
+		<Item href="HudToggle.(WidgetButton).xdb" />
+		<Item href="HudTimer.(WidgetTextView).xdb" />
+		<Item href="HudReset.(WidgetTextView).xdb" />
+		<Item href="HudGainLabel.(WidgetTextView).xdb" />
+		<Item href="HudGainValue.(WidgetTextView).xdb" />
+		<Item href="HudGainIcon.(WidgetPanel).xdb" />
+		<Item href="HudMobs.(WidgetTextView).xdb" />
+		<Item href="HudRareLabel.(WidgetTextView).xdb" />
+		<Item href="HudRareValue.(WidgetTextView).xdb" />
+		<Item href="HudChestIcon.(WidgetPanel).xdb" />
+		<Item href="HudStatsTitle.(WidgetTextView).xdb" />
+		<Item href="HudTotal.(WidgetTextView).xdb" />
+		<Item href="HudClear.(WidgetButton).xdb" />
+	</Children>
+	<BackLayer href="../Textures/HudBg.(WidgetLayerSimpleTexture).xdb" />
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>32</Pos>
+			<Size>380</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>190</Pos>
+			<Size>152</Size>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>false</PickChildrenOnly>
+</WidgetPanel>

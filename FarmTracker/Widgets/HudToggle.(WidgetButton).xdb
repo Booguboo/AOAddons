@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetButton>
+	<Name>HudToggle</Name>
+	<Priority>10</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>346</Pos>
+			<Size>24</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>6</Pos>
+			<Size>24</Size>
+		</Y>
+	</Placement>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<TextTag>value</TextTag>
+	<Variants>
+		<Item>
+			<StateNormal>
+				<LayerMain href="../Textures/ButtonNormal.(WidgetLayerSimpleTexture).xdb" />
+				<FormatFileRef href="ButtonTextFormat.txt" />
+			</StateNormal>
+			<StateHighlighted>
+				<LayerMain href="../Textures/ButtonHover.(WidgetLayerSimpleTexture).xdb" />
+				<FormatFileRef href="ButtonTextFormat.txt" />
+			</StateHighlighted>
+			<StatePushed>
+				<LayerMain href="../Textures/ButtonPressed.(WidgetLayerSimpleTexture).xdb" />
+				<FormatFileRef href="ButtonTextFormat.txt" />
+			</StatePushed>
+			<StateDisabled>
+				<LayerMain href="../Textures/ButtonNormal.(WidgetLayerSimpleTexture).xdb" />
+				<FormatFileRef href="ButtonTextFormat.txt" />
+			</StateDisabled>
+			<Reaction>FarmTrackerToggle</Reaction>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+	</Variants>
+	<TextStyle>
+		<Align>ALIGNY_MIDDLE</Align>
+	</TextStyle>
+</WidgetButton>
