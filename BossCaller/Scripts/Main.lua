@@ -3,7 +3,9 @@
 local Core = BooAddonsCore
 local Common = BCCommon
 local Locale = BCLocale
+local Settings = BCSettings
 local Panel = BCPanel
+local FightPanel = BCFightPanel
 local Encounter = BCEncounter
 local UI = BCUI
 local ADDON_NAME = "BossCaller"
@@ -15,16 +17,45 @@ local state = {
     uiRebuildToken = nil,
     avatarId = nil,
     inCombat = false,
+    combatStartMs = nil,
 }
 
+local function NowMs()
+    local value = Try(function()
+        return mission.GetPlayTimeMs()
+    end)
+    if type(value) == "number" then
+        return value
+    end
+    return nil
+end
+
+local function UpdateCombatTimer()
+    if not state.inCombat then return end
+    local now = NowMs()
+    if not now then return end
+    if not state.combatStartMs then
+        state.combatStartMs = now
+    end
+    local elapsed = math.max(0, now - state.combatStartMs)
+    FightPanel.SetTimerSeconds(elapsed / 1000)
+end
+
 local function StartCombatTimer()
-    if state.inCombat then return end
+    if state.inCombat and state.combatStartMs then
+        UpdateCombatTimer()
+        return
+    end
     state.inCombat = true
+    state.combatStartMs = NowMs()
+    FightPanel.SetTimerSeconds(0)
     Encounter.StartFight()
 end
 
 local function StopCombatTimer()
     state.inCombat = false
+    state.combatStartMs = nil
+    FightPanel.ResetTimer()
     Encounter.StopFight()
 end
 
@@ -56,6 +87,7 @@ local function SetLanguage(language)
     if language ~= "ru" and language ~= "en" then return end
     Locale.SetLanguage(language)
     Panel.UpdateTexts()
+    FightPanel.UpdateTexts()
     UI.SetLanguage(language)
 end
 
@@ -101,6 +133,12 @@ local function OnCombatChanged(params)
     end
 end
 
+local function OnSecondTimer()
+    if state.inCombat then
+        UpdateCombatTimer()
+    end
+end
+
 local function OnAvatarCreated()
     local avatarId = Try(function() return avatar.GetId() end)
     state.avatarId = avatarId
@@ -132,7 +170,9 @@ local function OnZoneChanged()
 end
 
 local function OnUiReloaded()
+    local fightVisible = FightPanel.IsPositioning() or Settings.GetFightWindowVisible()
     Panel.ResetUi()
+    FightPanel.ResetUi()
     UI.ResetUi()
     local token = {}
     state.uiRebuildToken = token
@@ -140,7 +180,15 @@ local function OnUiReloaded()
         if state.uiRebuildToken ~= token then return end
         state.uiRebuildToken = nil
         Panel.UpdateTexts()
+        FightPanel.UpdateTexts()
         UI.Rebuild()
+        if fightVisible then
+            FightPanel.SetPositioning(true)
+            UI.SetFightPositioning(true)
+        end
+        if state.inCombat then
+            UpdateCombatTimer()
+        end
     end)
 end
 
@@ -159,6 +207,7 @@ local function Init()
     Encounter.Init()
     UI.SetLanguage(language)
     Panel.UpdateTexts()
+    FightPanel.UpdateTexts()
 
     pcall(common.RegisterEventHandler, OnCoreReady, Core.EVENTS.CORE_READY)
     pcall(common.RegisterEventHandler, OnTabReady, Core.EVENTS.TAB_READY)
@@ -167,8 +216,13 @@ local function Init()
     pcall(common.RegisterEventHandler, OnLayout, Core.EVENTS.LAYOUT)
     pcall(common.RegisterEventHandler, OnUiReloaded, "EVENT_UI_RELOADED")
     pcall(common.RegisterEventHandler, OnCombatChanged, "EVENT_OBJECT_COMBAT_STATUS_CHANGED")
+    pcall(common.RegisterEventHandler, OnSecondTimer, "EVENT_SECOND_TIMER")
     pcall(common.RegisterEventHandler, OnAvatarCreated, "EVENT_AVATAR_CREATED")
     pcall(common.RegisterEventHandler, OnZoneChanged, "EVENT_AVATAR_CLIENT_ZONE_CHANGED")
+
+    if Settings.GetFightWindowVisible() then
+        FightPanel.SetPositioning(true)
+    end
 
     local avatarId = Try(function() return avatar.GetId() end)
     if avatarId then
