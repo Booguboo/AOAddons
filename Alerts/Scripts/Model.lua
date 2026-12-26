@@ -283,8 +283,20 @@ function A.DeletePanel(panel)
     return false
 end
 
+local function RepairSettingsStrings(value)
+    if type(value) ~= "table" then return end
+    for key, item in pairs(value) do
+        if type(item) == "string" then
+            value[key] = A.RepairText(item)
+        elseif type(item) == "table" then
+            RepairSettingsStrings(item)
+        end
+    end
+end
+
 function A.Normalize(settings)
     currentSettings = settings
+    RepairSettingsStrings(settings)
     if type(settings.rules) ~= "table" then settings.rules = {} end
     if type(settings.panels) ~= "table" then settings.panels = {} end
     local nextId = math.floor(tonumber(settings.nextId) or 2)

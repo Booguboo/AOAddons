@@ -123,7 +123,21 @@ local function Cp1251ToUtf8(value)
     return table.concat(out)
 end
 
-local NativeEncoding = "utf8"
+local function IsValidUtf8(value)
+    local index = 1
+    local length = #value
+    while index <= length do
+        local seqLen = Utf8SequenceLength(value, index)
+        if not seqLen then return false end
+        index = index + seqLen
+    end
+    return true
+end
+
+-- FromWString and ToWString do not always use the same encoding. Detect both
+-- directions independently using the "Я" text resource.
+local FromIsUtf8 = true
+local ToIsUtf8 = true
 do
     local okGroup, group = pcall(function()
         if type(common.GetAddonRelatedTextGroup) ~= "function" then return nil end
@@ -135,11 +149,20 @@ do
             local okPlain, plain = pcall(userMods.FromWString, wt)
             if okPlain and type(plain) == "string" then
                 if plain == "\208\175" then
-                    NativeEncoding = "utf8"
+                    FromIsUtf8 = true
                 elseif plain == "\223" then
-                    NativeEncoding = "cp1251"
+                    FromIsUtf8 = false
+                end
+                if FromIsUtf8 then
+                    local okRound, back = pcall(function()
+                        return userMods.FromWString(userMods.ToWString(plain))
+                    end)
+                    ToIsUtf8 = okRound and back == plain
                 else
-                    NativeEncoding = "other"
+                    local okRound, back = pcall(function()
+                        return userMods.FromWString(userMods.ToWString("\208\175"))
+                    end)
+                    ToIsUtf8 = okRound and back == "\223"
                 end
             end
         end
@@ -147,24 +170,55 @@ do
 end
 
 local function ToNative(value)
-    if NativeEncoding == "cp1251" then
-        return Utf8ToCp1251(value)
+    if ToIsUtf8 then
+        return value
     end
-    return value
+    return Utf8ToCp1251(value)
 end
 
 local function FromNative(value)
-    if NativeEncoding == "cp1251" then
-        return Cp1251ToUtf8(value)
+    if FromIsUtf8 then
+        return value
+    end
+    return Cp1251ToUtf8(value)
+end
+
+-- Repairs strings that were double-encoded as UTF-8 -> cp1251 -> UTF-8 by an
+-- earlier version of the addon. Clean UTF-8 text is returned unchanged.
+local function RepairMojibake(value)
+    if not FromIsUtf8 or type(value) ~= "string" or not value:find("[\128-\255]") then
+        return value
+    end
+    local out = {}
+    local index = 1
+    local length = #value
+    while index <= length do
+        local seqLen = Utf8SequenceLength(value, index)
+        if not seqLen then return value end
+        if seqLen == 1 then
+            out[#out + 1] = value:sub(index, index)
+        else
+            local char = value:sub(index, index + seqLen - 1)
+            local byte = utf8ToCp1251[char]
+            if not byte then return value end
+            out[#out + 1] = string.char(byte)
+        end
+        index = index + seqLen
+    end
+    local candidate = table.concat(out)
+    if candidate ~= value and IsValidUtf8(candidate) and candidate:find("[\194-\244]") then
+        return candidate
     end
     return value
 end
 
 A.Encoding = {
-    kind = NativeEncoding,
+    kind = FromIsUtf8 and (ToIsUtf8 and "utf8" or "utf8-cp1251") or (ToIsUtf8 and "cp1251-utf8" or "cp1251"),
     ToNative = ToNative,
     FromNative = FromNative,
 }
+
+A.RepairText = RepairMojibake
 
 local function ValidWidget(w)
     if not w then return false end
