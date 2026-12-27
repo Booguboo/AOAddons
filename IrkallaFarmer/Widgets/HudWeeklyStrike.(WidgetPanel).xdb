@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetPanel>
+	<Name>HudWeeklyStrike</Name>
+	<Priority>20</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>10</Pos>
+			<Size>232</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>124</Pos>
+			<Size>2</Size>
+		</Y>
+	</Placement>
+	<Visible>false</Visible>
+	<TransparentInput>true</TransparentInput>
+	<BackLayer href="../Textures/StrikeLine.(WidgetLayerSimpleTexture).xdb" />
+</WidgetPanel>

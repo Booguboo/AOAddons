@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WidgetButton>
+	<Name>HudButton</Name>
+	<Priority>700</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>32</Pos>
+			<Size>30</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>190</Pos>
+			<Size>30</Size>
+		</Y>
+	</Placement>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>false</PickChildrenOnly>
+	<Children>
+		<Item href="HudButtonIcon.(WidgetPanel).xdb" />
+	</Children>
+	<Variants>
+		<Item>
+			<LayerHighlight href="../Textures/QuickToggleHover.(WidgetLayerSimpleTexture).xdb" />
+			<StateNormal>
+				<LayerMain href="../Textures/QuickToggleNormal.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<Reaction>IrkallaFarmerToggle</Reaction>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+	</Variants>
+</WidgetButton>
