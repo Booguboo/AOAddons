@@ -7,12 +7,19 @@
 		<Item href="Scripts/Util.lua" />
 		<Item href="Scripts/Schedule.lua" />
 		<Item href="Scripts/Model.lua" />
+		<Item href="Modules/TrackerHud/Scripts/example.lua" />
 		<Item href="Scripts/UI.lua" />
 		<Item href="Scripts/Main.lua" />
 	</ScriptFileRefs>
 	<Form href="Widgets/MainForm.(WidgetForm).xdb" />
 	<localizedNameFileRef href="name.txt" />
 	<localizedDescFileRef href="desc.txt" />
+	<widgetGroups>
+		<Item>
+			<groupName>IrkallaFarmerTrackerHud</groupName>
+			<widgets href="Modules/TrackerHud/Widgets/TrackerTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+	</widgetGroups>
 	<userAddonInfo>
 		<name href="name.txt" />
 		<description href="desc.txt" />

@@ -2,11 +2,6 @@
 <WidgetForm>
 	<Name>IrkallaFarmer</Name>
 	<Priority>9000</Priority>
-	<Children>
-		<Item href="HudButton.(WidgetButton).xdb" />
-		<Item href="Hud.(WidgetPanel).xdb" />
-		<Item href="ButtonReminder.(WidgetPanel).xdb" />
-	</Children>
 	<Placement>
 		<X>
 			<Align>WIDGET_ALIGN_BOTH</Align>
