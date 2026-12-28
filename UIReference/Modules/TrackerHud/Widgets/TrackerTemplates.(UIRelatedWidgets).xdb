@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>TrackerPanel</name>
+      <widget href="TrackerPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerDivider</name>
+      <widget href="TrackerDivider.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerStrike</name>
+      <widget href="TrackerStrike.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerProgressTrack</name>
+      <widget href="TrackerProgressTrack.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerProgressFill</name>
+      <widget href="TrackerProgressFill.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerButton</name>
+      <widget href="TrackerButton.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerTitle</name>
+      <widget href="TrackerTitle.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerBalance</name>
+      <widget href="TrackerBalance.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerEvent</name>
+      <widget href="TrackerEvent.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerRowLabel</name>
+      <widget href="TrackerRowLabel.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerRowStatus</name>
+      <widget href="TrackerRowStatus.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerNextRun</name>
+      <widget href="TrackerNextRun.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerReminder</name>
+      <widget href="TrackerReminder.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerReminderText</name>
+      <widget href="TrackerReminderText.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerReminderAccentSoon</name>
+      <widget href="TrackerReminderAccentSoon.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerReminderAccentActive</name>
+      <widget href="TrackerReminderAccentActive.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerReminderAccentInfo</name>
+      <widget href="TrackerReminderAccentInfo.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerReminderAccentBad</name>
+      <widget href="TrackerReminderAccentBad.(WidgetPanel).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

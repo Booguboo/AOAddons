@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>TabsRoot</name>
+      <widget href="TabsRoot.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TabsBar</name>
+      <widget href="TabsBar.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TabsContent</name>
+      <widget href="TabsContent.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TabButton</name>
+      <widget href="TabButton.(WidgetButton).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

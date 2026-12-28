@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Name>TooltipHelp</Name>
+	<Priority>500</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>20</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>20</Size>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<reactionOnPointing>ui_tooltip_pointing</reactionOnPointing>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>false</PickChildrenOnly>
+	<Children>
+		<Item href="TooltipHelpGlyph.(WidgetTextView).xdb" />
+	</Children>
+	<Variants>
+		<Item>
+			<StateNormal>
+				<LayerMain href="../Textures/TooltipHelpIdle.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<StateHighlighted>
+				<LayerMain href="../Textures/TooltipHelpHover.(WidgetLayerSimpleTexture).xdb" />
+			</StateHighlighted>
+			<StatePushed>
+				<LayerMain href="../Textures/TooltipHelpPressed.(WidgetLayerSimpleTexture).xdb" />
+			</StatePushed>
+			<StateDisabled>
+				<LayerMain href="../Textures/TooltipHelpIdle.(WidgetLayerSimpleTexture).xdb" />
+			</StateDisabled>
+		</Item>
+	</Variants>
+</WidgetButton>

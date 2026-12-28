@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>RadioRoot</name>
+      <widget href="RadioRoot.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>RadioRow</name>
+      <widget href="RadioRow.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>RadioMark</name>
+      <widget href="RadioMark.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>RadioLabel</name>
+      <widget href="RadioLabel.(WidgetTextView).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

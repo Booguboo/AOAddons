@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>ProgressRoot</name>
+      <widget href="ProgressRoot.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ProgressLabel</name>
+      <widget href="ProgressLabel.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>ProgressValue</name>
+      <widget href="ProgressValue.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>ProgressTrack</name>
+      <widget href="ProgressTrack.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ProgressFillInfo</name>
+      <widget href="ProgressFillInfo.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ProgressFillSuccess</name>
+      <widget href="ProgressFillSuccess.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ProgressFillWarning</name>
+      <widget href="ProgressFillWarning.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ProgressFillDanger</name>
+      <widget href="ProgressFillDanger.(WidgetPanel).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

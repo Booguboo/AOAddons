@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Name>SliderThumb</Name>
+	<Priority>10</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>22</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>22</Size>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>false</PickChildrenOnly>
+	<Variants>
+		<Item>
+			<StateNormal>
+				<LayerMain href="../Assets/UI/Slider/Textures/ThumbNormal.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<StateHighlighted>
+				<LayerMain href="../Assets/UI/Slider/Textures/ThumbHover.(WidgetLayerSimpleTexture).xdb" />
+			</StateHighlighted>
+			<StatePushed>
+				<LayerMain href="../Assets/UI/Slider/Textures/ThumbPressed.(WidgetLayerSimpleTexture).xdb" />
+			</StatePushed>
+			<StateDisabled>
+				<LayerMain href="../Assets/UI/Slider/Textures/ThumbNormal.(WidgetLayerSimpleTexture).xdb" />
+			</StateDisabled>
+		</Item>
+	</Variants>
+</WidgetButton>

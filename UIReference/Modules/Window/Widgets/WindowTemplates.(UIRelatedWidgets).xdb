@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>Window</name>
+      <widget href="Window.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>WindowHeader</name>
+      <widget href="WindowHeader.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>WindowTitle</name>
+      <widget href="WindowTitle.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>WindowLanguageButton</name>
+      <widget href="WindowLanguageButton.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>WindowCloseButton</name>
+      <widget href="WindowCloseButton.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>WindowContent</name>
+      <widget href="WindowContent.(WidgetPanel).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>IconButton32</name>
+      <widget href="IconButton32.(WidgetButton).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>AccordionRoot</name>
+      <widget href="AccordionRoot.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>AccordionHeader</name>
+      <widget href="AccordionHeader.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>AccordionBody</name>
+      <widget href="AccordionBody.(WidgetPanel).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

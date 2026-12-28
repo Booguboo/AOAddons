@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>TextButton</name>
+      <widget href="TextButton.(WidgetButton).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

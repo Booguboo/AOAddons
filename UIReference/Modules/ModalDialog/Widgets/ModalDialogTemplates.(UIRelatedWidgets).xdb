@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>ModalOverlay</name>
+      <widget href="ModalOverlay.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ModalPanel</name>
+      <widget href="ModalPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ModalTitle</name>
+      <widget href="ModalTitle.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>ModalText</name>
+      <widget href="ModalText.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>ModalError</name>
+      <widget href="ModalError.(WidgetTextView).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

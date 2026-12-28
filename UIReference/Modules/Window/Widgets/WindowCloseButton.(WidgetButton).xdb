@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Name>WindowCloseButton</Name>
+	<Priority>10</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>824</Pos>
+			<Size>32</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>6</Pos>
+			<Size>36</Size>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<reactionOnPointing>ui_window_pointing</reactionOnPointing>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>false</PickChildrenOnly>
+	<Children>
+		<Item href="WindowCloseText.(WidgetTextView).xdb" />
+		<Item href="WindowCloseTextActive.(WidgetTextView).xdb" />
+		<Item href="WindowCloseAccent.(WidgetPanel).xdb" />
+	</Children>
+	<Variants>
+		<Item>
+			<StateNormal>
+				<LayerMain href="../Textures/WindowUnderlineIdle.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<StateHighlighted>
+				<LayerMain href="../Textures/WindowUnderlineIdle.(WidgetLayerSimpleTexture).xdb" />
+			</StateHighlighted>
+			<StatePushed>
+				<LayerMain href="../Textures/WindowUnderlinePressed.(WidgetLayerSimpleTexture).xdb" />
+			</StatePushed>
+			<StateDisabled>
+				<LayerMain href="../Textures/WindowUnderlineIdle.(WidgetLayerSimpleTexture).xdb" />
+			</StateDisabled>
+			<Reaction>ui_window_close_click</Reaction>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+	</Variants>
+</WidgetButton>

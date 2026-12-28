@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>DropdownField</name>
+      <widget href="DropdownField.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>DropdownValue</name>
+      <widget href="DropdownValue.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>DropdownArrow</name>
+      <widget href="DropdownArrow.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>DropdownHit</name>
+      <widget href="DropdownHit.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>DropdownPopup</name>
+      <widget href="DropdownPopup.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>DropdownOption</name>
+      <widget href="DropdownOption.(WidgetButton).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

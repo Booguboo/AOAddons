@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetPanel>
+	<Name>DemoTimerPanel</Name>
+	<Priority>100</Priority>
+	<Children>
+		<Item href="DemoTimerPanelTitle.(WidgetTextView).xdb" />
+		<Item href="DemoTimerPanelHint.(WidgetTextView).xdb" />
+	</Children>
+	<BackLayer href="../Textures/UiPanelBg.(WidgetLayerTiledTexture).xdb" />
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>812</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>118</Size>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>false</PickChildrenOnly>
+</WidgetPanel>

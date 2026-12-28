@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>SearchRoot</name>
+      <widget href="SearchRoot.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>SearchIcon</name>
+      <widget href="SearchIcon.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>SearchFocus</name>
+      <widget href="SearchFocus.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>SearchEdit</name>
+      <widget href="SearchEdit.(WidgetEditLine).xdb" />
+    </Item>
+    <Item>
+      <name>SearchPlaceholder</name>
+      <widget href="SearchPlaceholder.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>SearchClearButton</name>
+      <widget href="SearchClearButton.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>SearchClearGlyph</name>
+      <widget href="SearchClearGlyph.(WidgetTextView).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

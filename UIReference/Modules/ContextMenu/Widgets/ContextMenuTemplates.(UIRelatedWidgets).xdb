@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>ContextMenuPanel</name>
+      <widget href="ContextMenuPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ContextMenuRow</name>
+      <widget href="ContextMenuRow.(WidgetButton).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

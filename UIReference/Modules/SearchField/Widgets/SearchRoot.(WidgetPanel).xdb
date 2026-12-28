@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetPanel>
+	<Name>SearchRoot</Name>
+	<Priority>10</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>280</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>32</Size>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>true</PickChildrenOnly>
+	<Children>
+		<Item href="SearchIcon.(WidgetPanel).xdb" />
+		<Item href="SearchFocus.(WidgetPanel).xdb" />
+		<Item href="SearchEdit.(WidgetEditLine).xdb" />
+		<Item href="SearchPlaceholder.(WidgetTextView).xdb" />
+		<Item href="SearchClearButton.(WidgetButton).xdb" />
+	</Children>
+	<BackLayer href="../Textures/UiInsetBg.(WidgetLayerTiledTexture).xdb" />
+</WidgetPanel>

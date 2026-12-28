@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>ToastCard</name>
+      <widget href="ToastCard.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ToastAccentInfo</name>
+      <widget href="ToastAccentInfo.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ToastAccentSuccess</name>
+      <widget href="ToastAccentSuccess.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ToastAccentWarning</name>
+      <widget href="ToastAccentWarning.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ToastAccentError</name>
+      <widget href="ToastAccentError.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ToastTitle</name>
+      <widget href="ToastTitle.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>ToastMessage</name>
+      <widget href="ToastMessage.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>ToastCloseButton</name>
+      <widget href="ToastCloseButton.(WidgetButton).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

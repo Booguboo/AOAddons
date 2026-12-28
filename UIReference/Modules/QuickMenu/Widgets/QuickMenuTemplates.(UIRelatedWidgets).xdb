@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>QuickMenuToggle</name>
+      <widget href="QuickMenuToggle.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>QuickMenuPanel</name>
+      <widget href="QuickMenuPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>QuickMenuItem</name>
+      <widget href="QuickMenuItem.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>QuickMenuAction</name>
+      <widget href="QuickMenuAction.(WidgetButton).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

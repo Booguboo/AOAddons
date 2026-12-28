@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>TooltipPopup</name>
+      <widget href="TooltipPopup.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TooltipTitle</name>
+      <widget href="TooltipTitle.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>TooltipMessage</name>
+      <widget href="TooltipMessage.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>TooltipHelp</name>
+      <widget href="TooltipHelp.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>TooltipArea</name>
+      <widget href="TooltipArea.(WidgetButton).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

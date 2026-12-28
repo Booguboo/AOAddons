@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetPanel>
+	<Name>DemoTrackerPanel</Name>
+	<Priority>100</Priority>
+	<Children>
+		<Item href="DemoTrackerPanelTitle.(WidgetTextView).xdb" />
+		<Item href="DemoTrackerPanelHint.(WidgetTextView).xdb" />
+	</Children>
+	<BackLayer href="../Textures/UiPanelBg.(WidgetLayerTiledTexture).xdb" />
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>540</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>126</Size>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>false</PickChildrenOnly>
+</WidgetPanel>

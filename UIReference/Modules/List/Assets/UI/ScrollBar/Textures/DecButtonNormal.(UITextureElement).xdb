@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<UITextureElement>
+	<singleTexture href="DecButtonNormal.(UITexture).xdb#xpointer(/UITexture)" />
+	<permanentCache>0</permanentCache>
+	<sourceFile href="DecButtonNormal.tga" />
+	<sourceFileCRC>930252886</sourceFileCRC>
+</UITextureElement>
