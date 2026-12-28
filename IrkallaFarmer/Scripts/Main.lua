@@ -14,7 +14,7 @@ end
 
 local function OnAvatarCreated()
     M.OnAvatarCreated()
-    UI.Refresh()
+    UI.ResetForAvatar()
 end
 
 local function OnSecondTimer(params)
@@ -61,7 +61,7 @@ local hasAvatar = false
 pcall(function() hasAvatar = avatar.IsExist() == true end)
 if hasAvatar then
     M.OnAvatarCreated()
-    UI.Refresh()
+    UI.ResetForAvatar()
 else
     UI.Refresh()
 end
