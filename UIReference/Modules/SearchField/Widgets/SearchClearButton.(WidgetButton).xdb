@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Name>SearchClearButton</Name>
+	<Priority>10</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>252</Pos>
+			<Size>20</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>6</Pos>
+			<Size>20</Size>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>false</PickChildrenOnly>
+	<Children>
+		<Item href="SearchClearGlyph.(WidgetTextView).xdb" />
+	</Children>
+	<Variants>
+		<Item>
+			<StateNormal>
+				<LayerMain href="../Textures/SearchClearIdle.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<StateHighlighted>
+				<LayerMain href="../Textures/SearchClearHover.(WidgetLayerSimpleTexture).xdb" />
+			</StateHighlighted>
+			<StatePushed>
+				<LayerMain href="../Textures/SearchClearPressed.(WidgetLayerSimpleTexture).xdb" />
+			</StatePushed>
+			<StateDisabled>
+				<LayerMain href="../Textures/SearchClearIdle.(WidgetLayerSimpleTexture).xdb" />
+			</StateDisabled>
+			<Reaction>ui_search_clear_click</Reaction>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+	</Variants>
+</WidgetButton>

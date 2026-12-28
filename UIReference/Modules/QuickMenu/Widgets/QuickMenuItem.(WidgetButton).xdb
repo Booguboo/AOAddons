@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Name>QuickMenuItem</Name>
+	<Priority>120</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>40</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>40</Size>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>false</PickChildrenOnly>
+	<Children>
+		<Item href="QuickMenuItemText.(WidgetTextView).xdb" />
+		<Item href="QuickMenuItemEdgeTop.(WidgetPanel).xdb" />
+		<Item href="QuickMenuItemEdgeBottom.(WidgetPanel).xdb" />
+		<Item href="QuickMenuItemEdgeLeft.(WidgetPanel).xdb" />
+		<Item href="QuickMenuItemEdgeRight.(WidgetPanel).xdb" />
+	</Children>
+	<Variants>
+		<Item>
+			<StateNormal>
+				<LayerMain href="../Textures/QuickSlotNormal.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<StateHighlighted>
+				<LayerMain href="../Textures/QuickSlotHover.(WidgetLayerSimpleTexture).xdb" />
+			</StateHighlighted>
+			<StatePushed>
+				<LayerMain href="../Textures/QuickSlotPressed.(WidgetLayerSimpleTexture).xdb" />
+			</StatePushed>
+			<StateDisabled>
+				<LayerMain href="../Textures/QuickSlotNormal.(WidgetLayerSimpleTexture).xdb" />
+			</StateDisabled>
+			<Reaction>ui_quick_menu_item</Reaction>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+	</Variants>
+</WidgetButton>

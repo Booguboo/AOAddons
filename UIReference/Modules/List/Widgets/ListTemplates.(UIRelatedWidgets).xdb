@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>Scroll</name>
+      <widget href="Scroll.(WidgetScrollableContainer).xdb" />
+    </Item>
+    <Item>
+      <name>ListRow</name>
+      <widget href="ListRow.(WidgetButton).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

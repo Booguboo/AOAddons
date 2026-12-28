@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>HudPanel</name>
+      <widget href="HudPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>HudHeader</name>
+      <widget href="HudHeader.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>HudTitle</name>
+      <widget href="HudTitle.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>HudToggleButton</name>
+      <widget href="HudToggleButton.(WidgetButton).xdb" />
+    </Item>
+    <Item>
+      <name>HudContent</name>
+      <widget href="HudContent.(WidgetPanel).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

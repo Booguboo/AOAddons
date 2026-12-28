@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<UITextureElement>
+	<singleTexture href="SettingsIcon.(UITexture).xdb#xpointer(/UITexture)" />
+	<permanentCache>0</permanentCache>
+	<sourceFile href="SettingsIcon.tga" />
+	<sourceFileCRC>1043027743</sourceFileCRC>
+</UITextureElement>

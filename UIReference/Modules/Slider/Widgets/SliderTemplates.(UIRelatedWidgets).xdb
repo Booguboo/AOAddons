@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>SliderRoot</name>
+      <widget href="SliderRoot.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>SliderLabel</name>
+      <widget href="SliderLabel.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>SliderValue</name>
+      <widget href="SliderValue.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>SliderControl</name>
+      <widget href="SliderControl.(WidgetDiscreteSlider).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

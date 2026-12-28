@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>TimerRoot</name>
+      <widget href="TimerRoot.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TimerRow</name>
+      <widget href="TimerRow.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TimerIcon</name>
+      <widget href="TimerIcon.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TimerTitle</name>
+      <widget href="TimerTitle.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>TimerTime</name>
+      <widget href="TimerTime.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>TimerTrack</name>
+      <widget href="TimerTrack.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TimerFillInfo</name>
+      <widget href="TimerFillInfo.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TimerFillSuccess</name>
+      <widget href="TimerFillSuccess.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TimerFillWarning</name>
+      <widget href="TimerFillWarning.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TimerFillDanger</name>
+      <widget href="TimerFillDanger.(WidgetPanel).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

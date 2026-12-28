@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Name>RadioRow</Name>
+	<Priority>10</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>280</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>32</Size>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>false</PickChildrenOnly>
+	<reactionOnPointing>ui_radio_pointing</reactionOnPointing>
+	<Variants>
+		<Item>
+			<StateNormal>
+				<LayerMain href="../Textures/RadioRowIdle.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<StateHighlighted>
+				<LayerMain href="../Textures/RadioRowHover.(WidgetLayerSimpleTexture).xdb" />
+			</StateHighlighted>
+			<StatePushed>
+				<LayerMain href="../Textures/RadioRowPressed.(WidgetLayerSimpleTexture).xdb" />
+			</StatePushed>
+			<StateDisabled>
+				<LayerMain href="../Textures/RadioRowIdle.(WidgetLayerSimpleTexture).xdb" />
+			</StateDisabled>
+			<Reaction>ui_radio_select</Reaction>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+		<Item>
+			<StateNormal>
+				<LayerMain href="../Textures/RadioRowSelected.(WidgetLayerSimpleTexture).xdb" />
+			</StateNormal>
+			<StateHighlighted>
+				<LayerMain href="../Textures/RadioRowSelectedHover.(WidgetLayerSimpleTexture).xdb" />
+			</StateHighlighted>
+			<StatePushed>
+				<LayerMain href="../Textures/RadioRowPressed.(WidgetLayerSimpleTexture).xdb" />
+			</StatePushed>
+			<StateDisabled>
+				<LayerMain href="../Textures/RadioRowSelected.(WidgetLayerSimpleTexture).xdb" />
+			</StateDisabled>
+			<Reaction>ui_radio_select</Reaction>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+	</Variants>
+</WidgetButton>

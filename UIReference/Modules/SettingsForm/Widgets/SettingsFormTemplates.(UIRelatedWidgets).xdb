@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>SettingsFormRoot</name>
+      <widget href="SettingsFormRoot.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>SettingsFormSection</name>
+      <widget href="SettingsFormSection.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>SettingsFormAccent</name>
+      <widget href="SettingsFormAccent.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>SettingsFormSectionTitle</name>
+      <widget href="SettingsFormSectionTitle.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>SettingsFormRow</name>
+      <widget href="SettingsFormRow.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>SettingsFormLabel</name>
+      <widget href="SettingsFormLabel.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>SettingsFormDescription</name>
+      <widget href="SettingsFormDescription.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>SettingsFormStatus</name>
+      <widget href="SettingsFormStatus.(WidgetTextView).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

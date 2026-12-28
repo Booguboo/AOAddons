@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetDiscreteSlider>
+	<Header>
+		<Prototype href="SliderControlPrototype.(WidgetDiscreteSlider).xdb" />
+	</Header>
+	<Name>SliderControl</Name>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>200</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>22</Size>
+		</Y>
+	</Placement>
+</WidgetDiscreteSlider>

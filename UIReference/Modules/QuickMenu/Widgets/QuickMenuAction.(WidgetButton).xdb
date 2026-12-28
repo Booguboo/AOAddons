@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetButton>
+	<Name>QuickMenuAction</Name>
+	<Priority>10</Priority>
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>100</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>30</Size>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<IgnoreDblClick>true</IgnoreDblClick>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>false</PickChildrenOnly>
+	<Children>
+		<Item href="QuickMenuActionText.(WidgetTextView).xdb" />
+	</Children>
+	<Variants>
+		<Item>
+			<StateNormal>
+				<LayerMain href="../Textures/UiButtonNormal.(WidgetLayerTiledTexture).xdb" />
+			</StateNormal>
+			<StateHighlighted>
+				<LayerMain href="../Textures/UiButtonHoverMuted.(WidgetLayerTiledTexture).xdb" />
+			</StateHighlighted>
+			<StatePushed>
+				<LayerMain href="../Textures/UiButtonPressed.(WidgetLayerTiledTexture).xdb" />
+			</StatePushed>
+			<StateDisabled>
+				<LayerMain href="../Textures/UiButtonDisabled.(WidgetLayerTiledTexture).xdb" />
+			</StateDisabled>
+			<Reaction>ui_quick_menu_action</Reaction>
+			<ReactionOnUp>true</ReactionOnUp>
+		</Item>
+	</Variants>
+</WidgetButton>

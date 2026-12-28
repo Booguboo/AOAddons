@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>Page</name>
+      <widget href="DemoPage.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>Panel</name>
+      <widget href="DemoPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TextButtonPanel</name>
+      <widget href="DemoTextPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>CheckboxPanel</name>
+      <widget href="DemoCheckPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>InputPanel</name>
+      <widget href="DemoInputPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ContextPanel</name>
+      <widget href="DemoContextPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ModalDemoPanel</name>
+      <widget href="DemoModalPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ToastPanel</name>
+      <widget href="DemoToastPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>AnnouncementPanel</name>
+      <widget href="DemoAnnouncementPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TrackerPanel</name>
+      <widget href="DemoTrackerPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TimerPanel</name>
+      <widget href="DemoTimerPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>SliderPanel</name>
+      <widget href="DemoSliderPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>SliderArea</name>
+      <widget href="DemoSliderArea.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>DropdownPanel</name>
+      <widget href="DemoDropdownPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>TooltipPanel</name>
+      <widget href="DemoTooltipPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>ListPanel</name>
+      <widget href="DemoListPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>AccordionText</name>
+      <widget href="DemoAccordionText.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>AccordionLabel</name>
+      <widget href="DemoAccordionLabel.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>Caption</name>
+      <widget href="DemoCaption.(WidgetTextView).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

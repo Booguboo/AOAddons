@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetPanel>
+	<Name>DemoDropdownPanel</Name>
+	<Priority>100</Priority>
+	<Children>
+		<Item href="DemoDropdownPanelTitle.(WidgetTextView).xdb" />
+		<Item href="DemoDropdownPanelHint.(WidgetTextView).xdb" />
+	</Children>
+	<BackLayer href="../Textures/UiPanelBg.(WidgetLayerTiledTexture).xdb" />
+	<Placement>
+		<X>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>812</Size>
+		</X>
+		<Y>
+			<Align>WIDGET_ALIGN_LOW</Align>
+			<Pos>0</Pos>
+			<Size>112</Size>
+		</Y>
+	</Placement>
+	<Visible>true</Visible>
+	<TransparentInput>false</TransparentInput>
+	<PickChildrenOnly>false</PickChildrenOnly>
+</WidgetPanel>

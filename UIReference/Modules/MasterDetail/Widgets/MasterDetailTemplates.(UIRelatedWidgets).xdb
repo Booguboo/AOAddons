@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>MasterDetailPanel</name>
+      <widget href="MasterDetailPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>MasterDetailTitle</name>
+      <widget href="MasterDetailTitle.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>MasterDetailDetailPanel</name>
+      <widget href="MasterDetailDetailPanel.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>MasterDetailDetailTitle</name>
+      <widget href="MasterDetailDetailTitle.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>MasterDetailDetailBody</name>
+      <widget href="MasterDetailDetailBody.(WidgetTextView).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

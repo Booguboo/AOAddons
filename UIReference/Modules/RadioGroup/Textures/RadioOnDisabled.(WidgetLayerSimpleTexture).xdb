@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WidgetLayerSimpleTexture>
+	<flatPlacement>false</flatPlacement>
+	<lazyLoad>false</lazyLoad>
+	<Color>0xff8f9ba5</Color>
+	<Grayed>true</Grayed>
+	<BlendEffect>BLEND_EFFECT_ALPHABLND</BlendEffect>
+	<Scaling>true</Scaling>
+	<textureItem href="RadioOn.(UITextureElement).xdb" />
+</WidgetLayerSimpleTexture>

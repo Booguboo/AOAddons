@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>AnnouncementCard</name>
+      <widget href="AnnouncementCard.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>AnnouncementAccentInfo</name>
+      <widget href="AnnouncementAccentInfo.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>AnnouncementAccentSuccess</name>
+      <widget href="AnnouncementAccentSuccess.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>AnnouncementAccentWarning</name>
+      <widget href="AnnouncementAccentWarning.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>AnnouncementAccentDanger</name>
+      <widget href="AnnouncementAccentDanger.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>AnnouncementTitle</name>
+      <widget href="AnnouncementTitle.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>AnnouncementMessage</name>
+      <widget href="AnnouncementMessage.(WidgetTextView).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

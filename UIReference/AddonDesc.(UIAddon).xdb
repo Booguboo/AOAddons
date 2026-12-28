@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIAddon>
+	<Name>UIReference</Name>
+	<AutoStart>true</AutoStart>
+	<ScriptFileRefs>
+		<Item href="Scripts/LibDnD.lua" />
+		<Item href="Modules/IconButton32/Scripts/example.lua" />
+		<Item href="Modules/TextButton/Scripts/example.lua" />
+		<Item href="Modules/Tabs/Scripts/example.lua" />
+		<Item href="Modules/ContextMenu/Scripts/example.lua" />
+		<Item href="Modules/Accordion/Scripts/example.lua" />
+		<Item href="Modules/Hud/Scripts/example.lua" />
+		<Item href="Modules/Checkbox/Scripts/example.lua" />
+		<Item href="Modules/Input/Scripts/example.lua" />
+		<Item href="Modules/SettingsForm/Scripts/example.lua" />
+		<Item href="Modules/Toast/Scripts/example.lua" />
+		<Item href="Modules/AnnouncementOverlay/Scripts/example.lua" />
+		<Item href="Modules/TrackerHud/Scripts/example.lua" />
+		<Item href="Modules/TimerBars/Scripts/example.lua" />
+		<Item href="Modules/Slider/Scripts/example.lua" />
+		<Item href="Modules/ProgressBar/Scripts/example.lua" />
+		<Item href="Modules/RadioGroup/Scripts/example.lua" />
+		<Item href="Modules/SearchField/Scripts/example.lua" />
+		<Item href="Modules/Badge/Scripts/example.lua" />
+		<Item href="Modules/Dropdown/Scripts/example.lua" />
+		<Item href="Modules/Tooltip/Scripts/example.lua" />
+		<Item href="Modules/ModalDialog/Scripts/example.lua" />
+		<Item href="Modules/List/Scripts/example.lua" />
+		<Item href="Modules/MasterDetail/Scripts/example.lua" />
+		<Item href="Modules/Window/Scripts/example.lua" />
+		<Item href="Modules/QuickMenu/Scripts/example.lua" />
+		<Item href="Scripts/Main.lua" />
+	</ScriptFileRefs>
+	<Form href="Widgets/MainForm.(WidgetForm).xdb" />
+	<localizedNameFileRef href="name.txt" />
+	<localizedDescFileRef href="desc.txt" />
+	<widgetGroups>
+		<Item>
+			<groupName>UIRefDemoWidgets</groupName>
+			<widgets href="Widgets/DemoTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefIconButton32</groupName>
+			<widgets href="Modules/IconButton32/Widgets/IconButton32Templates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefTextButton</groupName>
+			<widgets href="Modules/TextButton/Widgets/TextButtonTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefTabs</groupName>
+			<widgets href="Modules/Tabs/Widgets/TabsTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefContextMenu</groupName>
+			<widgets href="Modules/ContextMenu/Widgets/ContextMenuTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefAccordion</groupName>
+			<widgets href="Modules/Accordion/Widgets/AccordionTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefHud</groupName>
+			<widgets href="Modules/Hud/Widgets/HudTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefCheckbox</groupName>
+			<widgets href="Modules/Checkbox/Widgets/CheckboxTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefInput</groupName>
+			<widgets href="Modules/Input/Widgets/InputTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefSettingsForm</groupName>
+			<widgets href="Modules/SettingsForm/Widgets/SettingsFormTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefToast</groupName>
+			<widgets href="Modules/Toast/Widgets/ToastTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefAnnouncement</groupName>
+			<widgets href="Modules/AnnouncementOverlay/Widgets/AnnouncementTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefTrackerHud</groupName>
+			<widgets href="Modules/TrackerHud/Widgets/TrackerTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefTimerBars</groupName>
+			<widgets href="Modules/TimerBars/Widgets/TimerBarTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefSlider</groupName>
+			<widgets href="Modules/Slider/Widgets/SliderTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefProgressBar</groupName>
+			<widgets href="Modules/ProgressBar/Widgets/ProgressBarTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefRadioGroup</groupName>
+			<widgets href="Modules/RadioGroup/Widgets/RadioGroupTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefSearchField</groupName>
+			<widgets href="Modules/SearchField/Widgets/SearchFieldTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefBadge</groupName>
+			<widgets href="Modules/Badge/Widgets/BadgeTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefDropdown</groupName>
+			<widgets href="Modules/Dropdown/Widgets/DropdownTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefTooltip</groupName>
+			<widgets href="Modules/Tooltip/Widgets/TooltipTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefModal</groupName>
+			<widgets href="Modules/ModalDialog/Widgets/ModalDialogTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefWindow</groupName>
+			<widgets href="Modules/Window/Widgets/WindowTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefQuickMenu</groupName>
+			<widgets href="Modules/QuickMenu/Widgets/QuickMenuTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefList</groupName>
+			<widgets href="Modules/List/Widgets/ListTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>UIRefMasterDetail</groupName>
+			<widgets href="Modules/MasterDetail/Widgets/MasterDetailTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+	</widgetGroups>
+	<userAddonInfo>
+		<name href="name.txt" />
+		<description href="desc.txt" />
+		<author>boogu</author>
+		<version>0.3.45</version>
+		<apiVersion>18000000</apiVersion>
+		<buildTime>0</buildTime>
+		<useCommonScripts>false</useCommonScripts>
+	</userAddonInfo>
+</UIAddon>
