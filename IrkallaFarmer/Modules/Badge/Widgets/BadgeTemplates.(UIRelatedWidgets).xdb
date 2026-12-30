@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIRelatedWidgets>
+  <items>
+    <Item>
+      <name>BadgeRoot</name>
+      <widget href="BadgeRoot.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>BadgeLabel</name>
+      <widget href="BadgeLabel.(WidgetTextView).xdb" />
+    </Item>
+    <Item>
+      <name>BadgeBgNeutral</name>
+      <widget href="BadgeBgNeutral.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>BadgeDotNeutral</name>
+      <widget href="BadgeDotNeutral.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>BadgeBgInfo</name>
+      <widget href="BadgeBgInfo.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>BadgeDotInfo</name>
+      <widget href="BadgeDotInfo.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>BadgeBgSuccess</name>
+      <widget href="BadgeBgSuccess.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>BadgeDotSuccess</name>
+      <widget href="BadgeDotSuccess.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>BadgeBgWarning</name>
+      <widget href="BadgeBgWarning.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>BadgeDotWarning</name>
+      <widget href="BadgeDotWarning.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>BadgeBgDanger</name>
+      <widget href="BadgeBgDanger.(WidgetPanel).xdb" />
+    </Item>
+    <Item>
+      <name>BadgeDotDanger</name>
+      <widget href="BadgeDotDanger.(WidgetPanel).xdb" />
+    </Item>
+  </items>
+</UIRelatedWidgets>

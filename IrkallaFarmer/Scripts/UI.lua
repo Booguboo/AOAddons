@@ -15,6 +15,9 @@ local WEEKLY_TARGET = 3
 
 local ui = {
     tracker = nil,
+    badge = nil,
+    dndLayoutHooked = false,
+    badgeCreateLogged = false,
     retryScheduled = false,
     retryToken = nil,
     retryCallId = nil,
@@ -31,6 +34,10 @@ end
 
 local function GetTrackerApi()
     return rawget(_G, "UITrackerHud")
+end
+
+local function GetBadgeApi()
+    return rawget(_G, "UIBadge")
 end
 
 local function GetMainForm()
@@ -141,6 +148,107 @@ local function ScheduleInitRetry()
     end
 end
 
+-- Daily-quest badge (UIReference Badge module) --------------------------------
+
+local function DestroyBadge()
+    local api = GetBadgeApi()
+    if api and ui.badge then
+        pcall(api.Destroy, ui.badge)
+    end
+    ui.badge = nil
+end
+
+local function EnsureLayoutHook()
+    if ui.dndLayoutHooked or not DnD then return end
+    ui.dndLayoutHooked = true
+    local previous = DnD.OnLayoutChanged
+    DnD.OnLayoutChanged = function()
+        if type(previous) == "function" then pcall(previous) end
+        local api = GetBadgeApi()
+        if api and ui.badge and U.IsValid(ui.badge) then
+            pcall(api.Reposition, ui.badge)
+        end
+    end
+end
+
+local function EnsureBadge()
+    local api = GetBadgeApi()
+    if not api or not ui.tracker or not U.IsValid(ui.tracker.button) then
+        return nil
+    end
+    if ui.badge and U.IsValid(ui.badge) then
+        return ui.badge
+    end
+
+    ui.badge = nil
+    local ok, badge = pcall(api.Attach, ui.tracker.button, {
+        name = "IrkallaFarmerDailyBadge",
+        mode = "dot",
+        kind = "danger",
+        corner = "top-right",
+        offsetX = -6,
+        offsetY = 2,
+        priority = 840,
+    })
+    if ok and badge then
+        ui.badge = badge
+        ui.badgeCreateLogged = false
+        return badge
+    end
+
+    if not ui.badgeCreateLogged then
+        ui.badgeCreateLogged = true
+        U.Log("daily badge create failed")
+    end
+    return nil
+end
+
+local function RepositionBadge()
+    local api = GetBadgeApi()
+    if api and ui.badge and U.IsValid(ui.badge) then
+        pcall(api.Reposition, ui.badge)
+    end
+end
+
+local function SetBadgeVisible(visible)
+    local api = GetBadgeApi()
+    if not api or not ui.badge then return end
+    if visible then
+        RepositionBadge()
+    end
+    pcall(api.SetVisible, ui.badge, visible == true)
+end
+
+local function IsDailyBadgeNeeded(view)
+    if not view or not ui.tracker then return false end
+    if ui.tracker.open == true then return false end
+    if not (view.hasAnchor and view.dailyKnown) then return false end
+    return view.dailyTaken ~= true and view.dailyDone ~= true
+end
+
+local function UpdateBadge(view)
+    if not EnsureBadge() then return end
+    SetBadgeVisible(IsDailyBadgeNeeded(view))
+end
+
+function UI.OnTrackerToggle(open, handle)
+    if open == true then
+        SetBadgeVisible(false)
+        return
+    end
+    local model = IF.Model
+    local view = model and model.GetView and model.GetView() or nil
+    if view then
+        UpdateBadge(view)
+    else
+        SetBadgeVisible(false)
+    end
+end
+
+pcall(common.RegisterEventHandler, function()
+    RepositionBadge()
+end, "EVENT_POS_CONVERTER_CHANGED")
+
 local function CreateTracker()
     local api = GetTrackerApi()
     if not api then
@@ -157,6 +265,9 @@ local function CreateTracker()
         launcherText = "T",
         dragKey = TRACKER_DRAG_KEY,
         reminderWidth = 320,
+        onToggle = function(open, handle)
+            UI.OnTrackerToggle(open, handle)
+        end,
         data = {
             title = U.Wide(TITLE_TEXT),
             dailyLabel = U.Wide(DAILY_LABEL_TEXT),
@@ -246,8 +357,12 @@ function UI.Bind()
     if ui.tracker and api then
         if U.IsValid(ui.tracker.button) and U.IsValid(ui.tracker.panel) then
             ClearInitRetry()
+            EnsureLayoutHook()
+            EnsureBadge()
+            SetBadgeVisible(false)
             return true
         end
+        DestroyBadge()
         pcall(api.Destroy, ui.tracker)
         ui.tracker = nil
     end
@@ -256,6 +371,9 @@ function UI.Bind()
     if not ui.tracker then return false end
 
     ClearInitRetry()
+    EnsureLayoutHook()
+    EnsureBadge()
+    SetBadgeVisible(false)
     if not HasAvatar() and api then
         pcall(api.SetVisible, ui.tracker, false)
     end
@@ -269,6 +387,7 @@ function UI.Refresh()
         if api and ui.tracker and U.IsValid(ui.tracker.button) then
             pcall(api.SetVisible, ui.tracker, false)
         end
+        SetBadgeVisible(false)
         return
     end
 
@@ -309,12 +428,14 @@ function UI.Refresh()
         reminderState = reminderState,
     })
     pcall(api.SetIcon, ui.tracker, view.currencyIcon)
+    UpdateBadge(view)
 end
 
 function UI.Init()
     ClearInitRetry()
     ui.layerPriorityApplied = false
     local api = GetTrackerApi()
+    DestroyBadge()
     if ui.tracker and api then
         pcall(api.Destroy, ui.tracker)
     end

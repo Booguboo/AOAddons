@@ -8,6 +8,7 @@
 		<Item href="Scripts/Schedule.lua" />
 		<Item href="Scripts/Model.lua" />
 		<Item href="Modules/TrackerHud/Scripts/example.lua" />
+		<Item href="Modules/Badge/Scripts/example.lua" />
 		<Item href="Scripts/UI.lua" />
 		<Item href="Scripts/Main.lua" />
 	</ScriptFileRefs>
@@ -18,6 +19,10 @@
 		<Item>
 			<groupName>IrkallaFarmerTrackerHud</groupName>
 			<widgets href="Modules/TrackerHud/Widgets/TrackerTemplates.(UIRelatedWidgets).xdb" />
+		</Item>
+		<Item>
+			<groupName>IrkallaFarmerBadge</groupName>
+			<widgets href="Modules/Badge/Widgets/BadgeTemplates.(UIRelatedWidgets).xdb" />
 		</Item>
 	</widgetGroups>
 	<userAddonInfo>

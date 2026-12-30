@@ -23,7 +23,7 @@ local EVENT_DURATION_MS = 10 * MINUTE_MS
 local TYPES = {
     {
         key = "storm",
-        name = "Буря",
+        name = "Суслангерская буря",
         offsets = { 300, 540, 720, 900, 1020, 1140, 1260 },
     },
     {
